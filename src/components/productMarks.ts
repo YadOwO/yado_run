@@ -24,7 +24,7 @@ function parse(raw: string): Pick<ProductMark, 'viewBox' | 'paths' | 'defs'> {
 }
 
 /** 按产品 slug 取；没有标志的产品用代号文字顶上 */
-export const productMarks: Record<string, ProductMark> = {
+export const productMarks: Partial<Record<string, ProductMark>> = {
   yadoa: { ...parse(yadoaMark), wipe: [330, 490, 440, 260], wipeAxis: 'x' },
   yadoi: { ...parse(yadoiMark), wipe: [584, 152, 52, 214], wipeAxis: 'y' },
 };
