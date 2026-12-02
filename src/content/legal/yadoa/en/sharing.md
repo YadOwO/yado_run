@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Third-Party Sharing List
-updated: 2026-11-26
+updated: 2026-12-01
 effective: 2026-11-09
 ---
 
@@ -17,7 +17,7 @@ AI bookkeeping needs a large language model to understand what you say and the i
 
 - The text of what you said or typed, and images you send;
 - Your account list (name, type, balance, whether inactive) and category list;
-- The context of the conversation, including transactions and recurring rules the AI looked up to answer you;
+- The context of the conversation, including transactions, recurring rules and subscriptions the AI looked up to answer you;
 - The current time, time zone and App language.
 
 **Never sent:** your account ID, nickname, email, device identifier or IP address. Our server sends the information over an encrypted connection; the provider uses it to produce the result and processes it under its own terms and privacy policy.
