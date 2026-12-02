@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Third-Party Sharing List
-updated: 2026-12-01
+updated: 2026-12-02
 effective: 2026-11-09
 ---
 
@@ -22,6 +22,8 @@ AI bookkeeping needs a large language model to understand what you say and the i
 
 **Never sent:** your account ID, nickname, email, device identifier or IP address. Our server sends the information over an encrypted connection; the provider uses it to produce the result and processes it under its own terms and privacy policy.
 
+All of the providers below are in China. **If your App Store account is outside mainland China, your AI bookkeeping content is transferred from our servers in the United States to China for processing.**
+
 | Provider | Operated by | Location | Used for users in | Website |
 | --- | --- | --- | --- | --- |
 | Alibaba Cloud Model Studio (Bailian) | Alibaba Cloud Computing Co., Ltd. | China | All regions | [aliyun.com](https://www.aliyun.com) |
@@ -40,11 +42,15 @@ These services are covered by [Apple's Privacy Policy](https://www.apple.com/leg
 
 ## 3. Service providers (cloud)
 
+Which set of servers you use depends on the region of your App Store account when you sign in or sign up. The two sets don't share accounts or data; see section 4 of our [Privacy Policy](/legal/yadoa/privacy/).
+
 | Service provider | Operated by | Purpose | Information | Location |
 | --- | --- | --- | --- | --- |
-| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Runs our servers, database and sign-in service, and stores profile photos | Account information, Sync data, AI point records, feedback, Data Linking authorization records, profile photos, server logs | Guangzhou, Guangdong, China |
+| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: runs our servers, database and sign-in service, and holds daily backups | Account information, Sync data, AI point records, feedback, Data Linking authorization records, server logs | Guangzhou, Guangdong, China |
+| Tencent Cloud (servers) | The Tencent Cloud International contracting entity | App Store accounts in all other regions: runs our servers, database and sign-in service | Account information, Sync data, AI point records, feedback, Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
+| Alibaba Cloud DirectMail | Alibaba Cloud Computing Co., Ltd. | All regions: sends verification-code emails for signing in, signing up and resetting your password | Your email address, the verification code | China |
 
-Alibaba Cloud provides infrastructure on our instructions and does not use your information for its own purposes.
+Daily backups for accounts in all other regions are kept on the server itself in the United States and on our own devices in the United States, and are not given to any other third party. These cloud providers supply infrastructure on our instructions and do not use your information for their own purposes.
 
 ## 4. Third-party libraries (SDKs) in the App
 
