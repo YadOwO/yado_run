@@ -271,7 +271,7 @@ const zh: typeof en = {
 export const strings: Record<Lang, typeof en> = { en, zh };
 
 export const contact = {
-  email: 'yado.async@gmail.com',
+  email: 'yado.dev@proton.me',
   github: { label: 'GitHub', handle: 'YadOwO', url: 'https://github.com/YadOwO' },
 } as const;
 
