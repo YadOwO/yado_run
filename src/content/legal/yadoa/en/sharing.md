@@ -22,11 +22,11 @@ AI bookkeeping needs a large language model to understand what you say and the i
 
 **Never sent:** your account ID, nickname, email, device identifier or IP address. Our server sends the information over an encrypted connection; the provider uses it to produce the result and processes it under its own terms and privacy policy.
 
-Which providers we use depends on the region of your App Store account when you signed in or signed up: **accounts in mainland China use only the providers in China; accounts in all other regions use OpenRouter (United States).** We expect to finish moving accounts in other regions to OpenRouter during December 2026; until then, they still use ModelScope. OpenRouter forwards each request to a host that runs the model. We only allow hosts that don't keep request content beyond processing it and don't use it to train models; these hosts may be in the United States or in other countries or regions.
+Which providers we use depends on the region of your App Store account when you signed in or signed up: **accounts in mainland China use only the providers in China; accounts in all other regions use OpenRouter (United States).** OpenRouter forwards each request to a host that runs the model. We only allow hosts that don't keep request content beyond processing it and don't use it to train models; these hosts may be in the United States or in other countries or regions.
 
 | Provider | Operated by | Location | Used for users in | Website |
 | --- | --- | --- | --- | --- |
-| ModelScope API-Inference | ModelScope community (part of Alibaba Group) | China | Mainland China (and, until the move to OpenRouter, other regions) | [modelscope.cn](https://www.modelscope.cn) |
+| ModelScope API-Inference | ModelScope community (part of Alibaba Group) | China | Mainland China | [modelscope.cn](https://www.modelscope.cn) |
 | Alibaba Cloud Model Studio (Bailian) (backup, not currently used) | Alibaba Cloud Computing Co., Ltd. | China | Mainland China | [aliyun.com](https://www.aliyun.com) |
 | OpenRouter | OpenRouter, Inc. | United States | Outside mainland China | [openrouter.ai](https://openrouter.ai) |
 
