@@ -26,9 +26,8 @@ Which providers we use depends on the region of your App Store account when you 
 
 | Provider | Operated by | Location | Used for users in | Website |
 | --- | --- | --- | --- | --- |
-| Alibaba Cloud Model Studio (Bailian) | Alibaba Cloud Computing Co., Ltd. | China | Mainland China | [aliyun.com](https://www.aliyun.com) |
-| DeepSeek Open Platform | Hangzhou DeepSeek Artificial Intelligence Basic Technology Research Co., Ltd. | China | Mainland China | [deepseek.com](https://www.deepseek.com) |
-| Volcano Engine Ark (Doubao models) | Beijing Volcano Engine Technology Co., Ltd. | China | Mainland China | [volcengine.com](https://www.volcengine.com) |
+| ModelScope API-Inference | ModelScope community (part of Alibaba Group) | China | Mainland China | [modelscope.cn](https://www.modelscope.cn) |
+| Alibaba Cloud Model Studio (Bailian) (backup, not currently used) | Alibaba Cloud Computing Co., Ltd. | China | Mainland China | [aliyun.com](https://www.aliyun.com) |
 | OpenRouter | OpenRouter, Inc. | United States | Outside mainland China | [openrouter.ai](https://openrouter.ai) |
 
 ## 2. Sign-in and system services

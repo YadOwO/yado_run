@@ -129,7 +129,7 @@ If we add ads in the future (for example, a launch-screen ad), we will first upd
 
 We provide your information to third parties only in the cases below. See the [Third-Party Sharing List](/legal/yadoa/sharing/) for each recipient's name, what they receive and why.
 
-- **AI bookkeeping**: when you use AI bookkeeping, our server sends the related content to large language model providers so they can understand your request and produce entries: accounts in mainland China use Alibaba Cloud Model Studio, DeepSeek and Volcano Engine Ark, all in China; **accounts in all other regions use OpenRouter (United States), which forwards the request to a host that runs the model; these hosts may be in the United States or in other countries or regions.** **Your account ID is never included. We will ask for your explicit permission before you first use AI bookkeeping.** Providers process the data under their own privacy policies and terms.
+- **AI bookkeeping**: when you use AI bookkeeping, our server sends the related content to large language model providers so they can understand your request and produce entries: accounts in mainland China use ModelScope and other providers in China; **accounts in all other regions use OpenRouter (United States), which forwards the request to a host that runs the model; these hosts may be in the United States or in other countries or regions.** **Your account ID is never included. We will ask for your explicit permission before you first use AI bookkeeping.** Providers process the data under their own privacy policies and terms.
 - **Apple**: Apple verifies your identity when you use Sign in with Apple, and on devices without on-device recognition, iOS sends speech to Apple for recognition. iOS handles this directly; we are not involved.
 - **In-app purchases**: when you buy points in the App, Apple handles payment through the App Store, and we never receive your payment details. We give Apple a randomly generated purchase identifier so it can tell which account a purchase belongs to; it contains none of your account information.
 
@@ -167,9 +167,12 @@ We do not disclose your personal information unless you consent separately or th
 
 The two sets don't share accounts or data: an account created on one can't sign in on the other, and we don't currently move accounts between regions.
 
+**Accounts created before December 3, 2026** (there are very few) currently have a copy of the account and its data on both sets of servers. The two copies change independently from now on and are not kept in sync. After you update the App and sign in again, it connects to the set that matches your App Store region, **and we will later delete the copy you don't use**.
+
 **Cross-border transfers:**
 
 - When you use AI bookkeeping: for accounts in mainland China, the related content is sent to model providers in China; for accounts in all other regions, it is sent from our servers in the United States to OpenRouter (United States), which forwards it to a host that runs the model; these hosts may be in the United States or in other countries or regions (see section 3);
+- When an account in mainland China buys points in the App or gets a refund: Apple can send purchase notifications to only one address, so they first reach our servers in the United States, which pass them on unchanged to our servers in Guangzhou. A notification contains the transaction ID, product, time, price and purchase identifier, **but none of your account information**; the US servers don't keep its content and only record the notification type and whether it was passed on;
 - Whichever servers hold your account, verification-code emails for signing in, signing up and resetting your password are sent through Alibaba Cloud DirectMail in China, so your email address is transferred to China.
 
 If you are outside China, data protection laws in China may differ from those where you live.

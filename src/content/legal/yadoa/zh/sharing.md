@@ -26,9 +26,8 @@ AI 记账需要由大模型理解你说的话和发送的图片。我们会根�
 
 | 服务商 | 运营方 | 所在地 | 适用地区 | 官网 |
 | --- | --- | --- | --- | --- |
-| 阿里云百炼 | 阿里云计算有限公司 | 中国境内 | 中国大陆 | [aliyun.com](https://www.aliyun.com) |
-| DeepSeek 开放平台 | 杭州深度求索人工智能基础技术研究有限公司 | 中国境内 | 中国大陆 | [deepseek.com](https://www.deepseek.com) |
-| 火山方舟（豆包大模型） | 北京火山引擎科技有限公司 | 中国境内 | 中国大陆 | [volcengine.com](https://www.volcengine.com) |
+| 魔搭社区（ModelScope）API 推理 | 阿里巴巴集团旗下的魔搭社区 | 中国境内 | 中国大陆 | [modelscope.cn](https://www.modelscope.cn) |
+| 阿里云百炼（备用，目前未使用） | 阿里云计算有限公司 | 中国境内 | 中国大陆 | [aliyun.com](https://www.aliyun.com) |
 | OpenRouter | OpenRouter, Inc. | 美国 | 中国大陆以外的地区 | [openrouter.ai](https://openrouter.ai) |
 
 ## 二、登录和系统服务
