@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Privacy Policy
-updated: 2026-12-02
+updated: 2026-12-03
 effective: 2026-11-17
 ---
 
@@ -129,7 +129,7 @@ If we add ads in the future (for example, a launch-screen ad), we will first upd
 
 We provide your information to third parties only in the cases below. See the [Third-Party Sharing List](/legal/yadoa/sharing/) for each recipient's name, what they receive and why.
 
-- **AI bookkeeping**: when you use AI bookkeeping, our server sends the related content to large language model providers (currently Alibaba Cloud Model Studio, DeepSeek and Volcano Engine Ark, all in China) so they can understand your request and produce entries. **If your App Store account is outside mainland China, your AI bookkeeping content is transferred from our servers in the United States to China for processing.** **Your account ID is never included. We will ask for your explicit permission before you first use AI bookkeeping.** Providers process the data under their own privacy policies and terms.
+- **AI bookkeeping**: when you use AI bookkeeping, our server sends the related content to large language model providers so they can understand your request and produce entries: accounts in mainland China use Alibaba Cloud Model Studio, DeepSeek and Volcano Engine Ark, all in China; **accounts in all other regions use OpenRouter (United States), which forwards the request to a host that runs the model; these hosts may be in the United States or in other countries or regions.** **Your account ID is never included. We will ask for your explicit permission before you first use AI bookkeeping.** Providers process the data under their own privacy policies and terms.
 - **Apple**: Apple verifies your identity when you use Sign in with Apple, and on devices without on-device recognition, iOS sends speech to Apple for recognition. iOS handles this directly; we are not involved.
 - **In-app purchases**: when you buy points in the App, Apple handles payment through the App Store, and we never receive your payment details. We give Apple a randomly generated purchase identifier so it can tell which account a purchase belongs to; it contains none of your account information.
 
@@ -167,10 +167,10 @@ We do not disclose your personal information unless you consent separately or th
 
 The two sets don't share accounts or data: an account created on one can't sign in on the other, and we don't currently move accounts between regions.
 
-**Transfers to China:** whichever servers hold your account, these two are processed in China:
+**Cross-border transfers:**
 
-- When you use AI bookkeeping, the related content is sent to model providers in China (see section 3). If your account is on our servers in the United States, this content is transferred from the United States to China for processing;
-- Verification-code emails for signing in, signing up and resetting your password are sent through Alibaba Cloud DirectMail in China, so your email address is transferred to China.
+- When you use AI bookkeeping: for accounts in mainland China, the related content is sent to model providers in China; for accounts in all other regions, it is sent from our servers in the United States to OpenRouter (United States), which forwards it to a host that runs the model; these hosts may be in the United States or in other countries or regions (see section 3);
+- Whichever servers hold your account, verification-code emails for signing in, signing up and resetting your password are sent through Alibaba Cloud DirectMail in China, so your email address is transferred to China.
 
 If you are outside China, data protection laws in China may differ from those where you live.
 
@@ -219,7 +219,7 @@ For anything you can't do in the App, contact us using the details below. We wil
 - **We do not sell or "share" personal information** for cross-context behavioral advertising, and we have not done so in the past 12 months. We do not use sensitive personal information to infer characteristics about you.
 - **Your rights**: depending on your state, you may have the right to know, access, correct and delete your personal information, and to obtain a portable copy. You can exercise most of these in the App, or by emailing us. You may use an authorized agent; we may ask you to verify your identity. **We will not discriminate against you for exercising your rights.**
 - **Do Not Track**: the App does not track you across third-party websites or apps, so Do Not Track signals don't change how it works.
-- **Data location**: if your App Store account is in the United States, your information is stored in the United States; your AI bookkeeping content and the email address used for verification codes are processed in China, as described in section 4.
+- **Data location**: if your App Store account is in the United States, your information is stored in the United States; your AI bookkeeping content is sent to OpenRouter in the United States, which forwards it to model hosts that may be in the United States or other countries or regions; the email address used for verification codes is processed in China, as described in section 4.
 
 ## 9. Changes to this policy
 

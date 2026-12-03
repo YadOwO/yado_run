@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Third-Party Sharing List
-updated: 2026-12-02
+updated: 2026-12-03
 effective: 2026-11-09
 ---
 
@@ -22,13 +22,14 @@ AI bookkeeping needs a large language model to understand what you say and the i
 
 **Never sent:** your account ID, nickname, email, device identifier or IP address. Our server sends the information over an encrypted connection; the provider uses it to produce the result and processes it under its own terms and privacy policy.
 
-All of the providers below are in China. **If your App Store account is outside mainland China, your AI bookkeeping content is transferred from our servers in the United States to China for processing.**
+Which providers we use depends on the region of your App Store account when you signed in or signed up: **accounts in mainland China use only the providers in China; accounts in all other regions use OpenRouter (United States).** OpenRouter forwards each request to a host that runs the model. We only allow hosts that don't keep request content beyond processing it and don't use it to train models; these hosts may be in the United States or in other countries or regions.
 
 | Provider | Operated by | Location | Used for users in | Website |
 | --- | --- | --- | --- | --- |
-| Alibaba Cloud Model Studio (Bailian) | Alibaba Cloud Computing Co., Ltd. | China | All regions | [aliyun.com](https://www.aliyun.com) |
-| DeepSeek Open Platform | Hangzhou DeepSeek Artificial Intelligence Basic Technology Research Co., Ltd. | China | All regions | [deepseek.com](https://www.deepseek.com) |
-| Volcano Engine Ark (Doubao models) | Beijing Volcano Engine Technology Co., Ltd. | China | All regions | [volcengine.com](https://www.volcengine.com) |
+| Alibaba Cloud Model Studio (Bailian) | Alibaba Cloud Computing Co., Ltd. | China | Mainland China | [aliyun.com](https://www.aliyun.com) |
+| DeepSeek Open Platform | Hangzhou DeepSeek Artificial Intelligence Basic Technology Research Co., Ltd. | China | Mainland China | [deepseek.com](https://www.deepseek.com) |
+| Volcano Engine Ark (Doubao models) | Beijing Volcano Engine Technology Co., Ltd. | China | Mainland China | [volcengine.com](https://www.volcengine.com) |
+| OpenRouter | OpenRouter, Inc. | United States | Outside mainland China | [openrouter.ai](https://openrouter.ai) |
 
 ## 2. Sign-in and system services
 

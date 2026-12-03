@@ -1,7 +1,7 @@
 ---
 app: 芽豆资产
 title: 第三方信息共享清单
-updated: 2026-12-02
+updated: 2026-12-03
 effective: 2026-11-09
 ---
 
@@ -22,13 +22,14 @@ AI 记账需要由大模型理解你说的话和发送的图片。我们会根�
 
 **不发送**你的账号标识、昵称、邮箱、设备标识或 IP 地址。信息由我们的服务器通过加密接口发送，服务商用它生成本次结果，并按其服务协议和隐私政策处理。
 
-下列服务商都在中国境内。**如果你的 App Store 账号在中国大陆以外的地区，AI 记账内容会从我们在美国的服务器传输到中国境内处理。**
+使用哪家服务商，由你登录或注册时 App Store 账号所在的地区决定：**中国大陆的账号只使用中国境内的服务商；其他地区的账号使用 OpenRouter（美国）。** OpenRouter 会把请求转给运行该模型的托管方处理，我们只允许它转给不长期保存请求内容、也不拿它训练模型的托管方；这些托管方可能位于美国或其他国家和地区。
 
 | 服务商 | 运营方 | 所在地 | 适用地区 | 官网 |
 | --- | --- | --- | --- | --- |
-| 阿里云百炼 | 阿里云计算有限公司 | 中国境内 | 全部地区 | [aliyun.com](https://www.aliyun.com) |
-| DeepSeek 开放平台 | 杭州深度求索人工智能基础技术研究有限公司 | 中国境内 | 全部地区 | [deepseek.com](https://www.deepseek.com) |
-| 火山方舟（豆包大模型） | 北京火山引擎科技有限公司 | 中国境内 | 全部地区 | [volcengine.com](https://www.volcengine.com) |
+| 阿里云百炼 | 阿里云计算有限公司 | 中国境内 | 中国大陆 | [aliyun.com](https://www.aliyun.com) |
+| DeepSeek 开放平台 | 杭州深度求索人工智能基础技术研究有限公司 | 中国境内 | 中国大陆 | [deepseek.com](https://www.deepseek.com) |
+| 火山方舟（豆包大模型） | 北京火山引擎科技有限公司 | 中国境内 | 中国大陆 | [volcengine.com](https://www.volcengine.com) |
+| OpenRouter | OpenRouter, Inc. | 美国 | 中国大陆以外的地区 | [openrouter.ai](https://openrouter.ai) |
 
 ## 二、登录和系统服务
 
