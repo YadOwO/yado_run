@@ -66,7 +66,7 @@ The App has **no** analytics, crash reporting, advertising or push notification 
 
 ## 5. Between yado apps
 
-Yado Asset and yado Items are developed and operated by the same developer and share one yado account, so data moving between them is **not provided to a third party**. We still list it here so you know what flows between the two apps.
+Yado Asset and yado Items are developed and operated by the same developer, and a Yado Asset account on our US servers is the same yado account as in yado Items, so data moving between them is **not provided to a third party**. We still list it here so you know what flows between the two apps.
 
 | Source app | Information read | Used for | How to revoke |
 | --- | --- | --- | --- |
@@ -74,4 +74,5 @@ Yado Asset and yado Items are developed and operated by the same developer and s
 
 - Only after you **authorize it yourself** in Yado Asset under Profile → Data Linking does Yado Asset read these totals, through the shared yado services; if you don't authorize, nothing is read;
 - Item names, photos, categories and other details are **never read**;
-- You can revoke at any time in the same place, and nothing is read after that.
+- You can revoke at any time in the same place, and nothing is read after that;
+- Accounts on our Guangzhou servers (App Store region mainland China when you signed in or signed up) can't use Data Linking for now.

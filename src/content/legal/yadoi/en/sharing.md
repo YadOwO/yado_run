@@ -1,7 +1,7 @@
 ---
 app: yado Items
 title: Third-Party Sharing List
-updated: 2026-11-26
+updated: 2026-12-02
 effective: 2026-11-26
 ---
 
@@ -23,9 +23,10 @@ Photo cutout, framing and recognition in the App use the image recognition built
 
 | Provider | Operator | Purpose | Information | Location |
 | --- | --- | --- | --- | --- |
-| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Running our servers, database and sign-in service, and storing profile photos | Account information, synced items and categories, Data Linking authorization records, profile photos, server logs | Guangzhou, Guangdong, China |
+| Tencent Cloud (servers) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | Running our servers, database and sign-in service | Account information, synced items and categories, Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
+| Alibaba Cloud DirectMail | Alibaba Cloud Computing Co., Ltd. | Sending verification-code emails for signing in, signing up and resetting your password | Your email address, the verification code | China |
 
-Alibaba Cloud provides infrastructure on our instructions only and does not use your information for its own purposes. Item photos are not uploaded, so they are not included (profile photos belong to your shared yado account and are not item photos).
+Daily backups are kept on the server itself in the United States and on our own devices in the United States, and are not given to any other third party. These cloud providers supply infrastructure on our instructions and do not use your information for their own purposes. Item photos are not uploaded, so they are not included.
 
 ## 3. Third-party libraries (SDKs) in the App
 
@@ -42,7 +43,7 @@ The App has **no** analytics, crash-reporting, advertising or push notification 
 
 ## 4. Between yado apps
 
-yado Items and Yado Asset are developed and operated by the same developer and share one yado account, so data moving between them is **not provided to a third party**. We still list it here so you know what moves between the two apps.
+yado Items and Yado Asset are developed and operated by the same developer, and a Yado Asset account on our US servers is the same yado account as in the App, so data moving between them is **not provided to a third party**. We still list it here so you know what moves between the two apps.
 
 | Read by | Information read | Purpose | How to stop it |
 | --- | --- | --- | --- |
@@ -50,4 +51,5 @@ yado Items and Yado Asset are developed and operated by the same developer and s
 
 - Yado Asset reads these totals through the yado shared service only after you **authorize it** under Profile → Data Linking in Yado Asset; without authorization, nothing is read;
 - It **does not read** item names, photos, categories, notes or other details;
-- You can revoke the authorization at any time in the same place, after which nothing more is read.
+- You can revoke the authorization at any time in the same place, after which nothing more is read;
+- Yado Asset accounts on our Guangzhou servers (App Store region mainland China when you signed in or signed up) can't use Data Linking for now.
