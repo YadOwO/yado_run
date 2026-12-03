@@ -77,7 +77,7 @@ If you turn on "Attach recent diagnostics" when sending (off by default, chosen 
 
 ### yado Items item value (requires an account, off by default)
 
-If you also use our other app, yado Items, you can authorize this in Profile → Data Linking so the App shows your item value on the Accounts page. **We read it only after you authorize it, and not by default.** yado Items currently connects only to our servers in the United States, so this feature works only for accounts on our US servers (App Store region outside mainland China when you signed in or signed up); accounts on our Guangzhou servers (App Store region mainland China) can't sign in to yado Items with the same account and can't use Data Linking for now. Once you do:
+If you also use our other app, yado Items, you can authorize this in Profile → Data Linking so the App shows your item value on the Accounts page. **We read it only after you authorize it, and not by default.** yado Items currently connects only to our servers in the United States, so this feature works only for accounts on our US servers (App Store region outside mainland China when you signed in or signed up); accounts on our Guangzhou servers (App Store region mainland China) can't sign in to yado Items with the same account and can't use Data Linking for now. Once you authorize it:
 
 - Through your yado account, we read the **total purchase price of your items** in yado Items (in-service and retired shown separately) and the **number of items** (those with a purchase price and those without, counted separately);
 - We use these totals only to show the item value on the Accounts page and, according to your settings in the App, to include it in your net worth;
