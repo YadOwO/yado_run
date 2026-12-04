@@ -1,0 +1,150 @@
+---
+app: Yado Vault
+title: Privacy Policy
+updated: 2026-12-03
+effective: 2026-12-03
+---
+
+Yado Vault ("the App") is a private space for your photos and videos that only you can open, developed and operated by the independent developer **YU JUNJIE** ("we", "us"). This policy explains in plain language what information the App handles, where it is kept, who is involved, and how you can control it.
+
+**Please pay particular attention to the parts in bold.** If you have any questions, contact us using the details at the end.
+
+## The short version
+
+- **The App collects no data from you.** Your photos and videos live on your phone and, only if you turn it on, in your own iCloud, and they are encrypted in both places. **We run no servers and can neither see nor reach them.**
+- No accounts, nothing to sign up for or sign in to. No ads, no analytics, no crash reporting, and no third-party SDKs of any kind.
+- **The App's only network traffic is to Apple's CloudKit, and only after you turn on iCloud.** Opening this policy or the other documents in the App loads our website in the system's Safari view; see section 1, "Viewing these documents in the App".
+- **Only you know your password and recovery key. If you lose both, your content cannot be recovered, and we cannot help.**
+
+## 1. What the App handles
+
+### Photos and videos you store
+
+You choose photos and videos (including the motion part of Live Photos) from your photo library and store them in the App. **They are encrypted as they are imported and stored in the App's own folder on your phone. Decryption happens in memory only; unencrypted copies are never written to your phone's storage.** Information inside the photos, such as when and where they were taken, is kept as-is inside the encrypted data, and we cannot see it.
+
+You can create several spaces (for example "Photos" and "Travel"). Space names are encrypted too.
+
+### Password and Face ID
+
+The App has its own password, unrelated to your phone's passcode or your Apple Account password. **Your phone's passcode cannot open the App.**
+
+- The master key used for encryption is protected by your password. **We don't know your password and cannot get the master key.** The App does not store the password itself.
+- Face ID is handled by iOS. **The App never receives your face data**, only whether the check passed. When Face ID is on, a copy of the master key is kept in this phone's Keychain. It can be released only after a successful Face ID check, is not included in backups, and does not move to a new phone.
+
+### Recovery key
+
+When you set your password, the App generates a **recovery key** on your phone for you to write down and keep. If you forget your password, you can use the recovery key to set a new one.
+
+- **We don't store or know your recovery key.** It is never sent to us or to any third party.
+- **Anyone who has your recovery key can open your vault. Keep it as carefully as your password: don't keep a photo of it in your photo library, and don't send it to anyone.**
+- You can generate a new recovery key in Settings; the old one stops working immediately.
+- **If you lose both your password and your recovery key, the contents of your vault cannot be recovered, and we cannot help.**
+
+### iCloud (optional, off by default)
+
+iCloud is off by default. You can turn it on under Storage in the App. When it is on:
+
+- Your encrypted photos, videos and keybag (the master key encrypted with your password) are stored in **the private iCloud database of your own Apple Account** (CloudKit), using your own iCloud storage;
+- **Everything stored in iCloud is encrypted, so Apple and we see ciphertext only**;
+- We cannot access your iCloud and don't know your Apple Account.
+
+iCloud is provided by Apple. It is a service you use yourself, and Apple's terms and privacy policy apply to it.
+
+### Device permissions
+
+The App asks for a permission only when you use the related feature, and you can turn it off at any time in iOS Settings.
+
+| Permission | Used for | If you don't allow it |
+| --- | --- | --- |
+| Photos (full access) | **Requested only when you choose "Delete Originals"**, and used only to delete the photos you just imported | Originals can't be deleted for you; you can delete them yourself in Photos |
+| Photos (add only) | Saving a photo or video back to your photo library | You can't save back to your library, but you can still export through the share sheet |
+| Face ID | Unlocking with your face | You unlock with your password only |
+
+**About your photo library**: photos and videos are chosen with the system picker, which gives the App only the items you select. It can't see the rest of your library, so **importing needs no photo library permission**.
+
+### Viewing these documents in the App
+
+This policy, the Terms of Use and the Third-Party Sharing List are published on our website. When you open one in the App, the App loads the page from our website in the system's Safari view. **This is the only time the App visits our website.**
+
+- The request is made by the system's Safari view, just like opening a web page in a browser: our website's hosting provider receives your IP address, browser and system information, the time and the page requested, in order to deliver the page and keep the website secure;
+- These pages contain **no analytics, advertising or tracking code and set no cookies**. The App attaches no identifier and cannot see what you do in the Safari view;
+- Other than this, **the App itself never sends a request to our servers**.
+
+### Feedback
+
+Feedback is sent by email **from your own mailbox** to yado.dev@proton.me. We receive your email address and what you write, and use them only to reply to you. **The App does not attach your photos, videos or device information to the email.** If you attach anything yourself, we use it only to handle your feedback.
+
+### What we don't do
+
+- We don't collect your photos, videos, contacts, location, health data, clipboard or advertising identifier (IDFA);
+- There are no accounts, and we don't track you across apps or websites, build profiles or show ads;
+- The App has no third-party analytics, crash-reporting, advertising or other SDKs;
+- **We do not sell your personal information.**
+
+## 2. Sensitive information
+
+The App doesn't ask you for any personal information. The photos and videos you store may contain sensitive content (for example IDs or private photos). They are encrypted on your phone and in your own iCloud, and **we can't see or process them**.
+
+**Personal information of children under 14 is sensitive personal information under Chinese law. The App is not intended for children under 14.**
+
+## 3. Sharing
+
+**The App does not provide your personal information to any third party, does not have it processed by any service provider, and contains no third-party components.** iCloud is an Apple service you use yourself, not a service provider we engage. See the [Third-Party Sharing List](/legal/yadov/sharing/) for details.
+
+The services used by our website and mailbox (website hosting and email) are also listed there.
+
+We will not disclose your personal information publicly unless you give separate consent or the law, a court or a government authority requires it. Because we don't have your photos, videos, password or recovery key, we could not provide them even if asked. If the App is taken over by another operator through a merger, transfer or similar event, we will tell you the recipient's name and contact details and require it to keep following this policy.
+
+## 4. Where and how long data is kept
+
+| Information | Where | How long |
+| --- | --- | --- |
+| Photos, videos, spaces and keybag (all encrypted) | The App's folder on your phone | Under your control, until you delete them or delete the App |
+| Encrypted copies of the above (only if you turn on iCloud) | The private iCloud database of your own Apple Account | Under your control, until you delete them, subject to Apple's terms |
+| Copy of the master key used for Face ID | This phone's Keychain, not included in backups | Until you turn off Face ID, your face data changes, or you delete the App |
+| Recovery key | Only wherever you wrote it down | Kept by you |
+| Feedback emails you send us | Our mailbox | As long as needed to handle your feedback; you can ask us to delete them |
+
+**Device backups**: like other apps on your phone, the App's encrypted data is included in iCloud Backup, computer backups and phone-to-phone transfers (as ciphertext). Deleting the App does not delete existing backups.
+
+## 5. Security
+
+- Photos, videos and space names are encrypted as soon as they are imported or saved. Each item has its own random key, and decryption happens in memory only;
+- **Encryption uses only components built into Apple's operating system** (CryptoKit, CommonCrypto) with industry-standard algorithms (such as AES-256-GCM and PBKDF2-HMAC-SHA256), and no third-party cryptography libraries;
+- Files are also protected by iOS Data Protection: when your phone is locked, the App's files can't be read;
+- When the App locks, it discards the keys and decrypted images in memory, and it covers its screen in the app switcher.
+
+**Please mind your password's strength.** Your keybag is included in device backups and, if you turn it on, in iCloud. Anyone who gets it can try passwords offline, and the App's wait-after-wrong-attempts can't stop that. A 6-digit passcode keeps out people around you, but not someone with your backup and the right tools. To protect against that, switch to a longer alphanumeric password in Settings.
+
+## 6. Your choices and rights
+
+- **Access, copy and export**: your photos and videos are always visible in the App, and you can export the originals or save them back to your photo library at any time, always for free.
+- **Delete**: delete any photo, video or space in the App (it goes to Recently Deleted for 30 days first, or you can delete it permanently right away).
+- **Delete all your data**: the App has no accounts, so there is no account to delete. **Deleting the App deletes all of its data on this phone.** Copies in iCloud can be deleted under Storage in the App, or under Manage Storage for iCloud in iOS Settings. Old device backups have to be deleted by you in iOS.
+- **Withdraw consent**: turn off iCloud, turn off Face ID, or revoke permissions in iOS Settings, at any time.
+- **Feedback emails**: you can ask us to access, correct or delete emails you sent us.
+- **Ask and complain**: contact us for an explanation of this policy.
+
+For anything you can't do in the App, contact us using the details below. We will respond within **15 business days**.
+
+## 7. Children
+
+**The App is not intended for children under 14.** If you are between 14 and 18, please use the App with your parent's or guardian's consent and guidance. The App collects no personal information from anyone; if a child under 14 has sent us a feedback email, a parent or guardian can contact us to have it deleted.
+
+## 8. Additional information for users in the United States
+
+- **Categories of personal information**: the App itself collects none. We receive only what you send us by email (your email address and the content of your message), and our website hosting provider receives the technical information described in section 1 when you open these documents.
+- **We do not sell or "share" personal information** for cross-context behavioral advertising, and we have not done so in the past 12 months. We do not use sensitive personal information to infer characteristics about you.
+- **Your rights**: depending on your state, you may have the right to know, access, correct and delete your personal information. Your content is entirely under your control in the App; for feedback emails, email us. You may use an authorized agent; we may ask you to verify your identity. **We will not discriminate against you for exercising your rights.**
+- **Do Not Track**: the App does not track you across third-party websites or apps, so Do Not Track signals don't change how it works.
+
+## 9. Changes to this policy
+
+We may update this policy when features or laws change. We will post the new version on this page and update the date at the top. **If a change significantly affects the purpose, method or scope of processing, we will notify you prominently in the App and ask for your consent again where required.**
+
+## 10. Contact us
+
+- Data controller: YU JUNJIE (independent developer)
+- Email: yado.dev@proton.me
+
+We will reply within 15 business days after receiving your email. If you are not satisfied with our reply, you may contact your local data protection or consumer protection authority.
