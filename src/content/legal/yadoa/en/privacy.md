@@ -167,12 +167,12 @@ We do not disclose your personal information unless you consent separately or th
 
 The two sets don't share accounts or data: an account created on one can't sign in on the other, and we don't currently move accounts between regions.
 
-**Accounts created before December 3, 2026** (there are very few) currently have a copy of the account and its data on both sets of servers. The two copies change independently from now on and are not kept in sync. After you update the App and sign in again, it connects to the set that matches your App Store region, **and we will later delete the copy you don't use**.
+One exception: **accounts created before December 3, 2026** (there are very few) currently have a copy of the account and its data on both sets of servers. The two copies change independently from now on and are not kept in sync. After you update the App and sign in again, it connects to the set that matches your App Store region, **and we will later delete the copy you don't use**.
 
 **Cross-border transfers:**
 
 - When you use AI bookkeeping: for accounts in mainland China, the related content is sent to model providers in China; for accounts in all other regions, it is sent from our servers in the United States to OpenRouter (United States), which forwards it to a host that runs the model; these hosts may be in the United States or in other countries or regions (see section 3);
-- When an account in mainland China buys points in the App or gets a refund: Apple can send purchase notifications to only one address, so they first reach our servers in the United States, which pass them on unchanged to our servers in Guangzhou. A notification contains the transaction ID, product, time, price and purchase identifier, **but none of your account information**; the US servers don't keep its content and only record the notification type and whether it was passed on;
+- When an account in mainland China buys points in the App or gets a refund: Apple can send purchase notifications to only one address, so they first reach our servers in the United States, which pass them on unchanged to our servers in Guangzhou. A notification contains the transaction ID, product, time, price and purchase identifier, **but none of your account information**; the US servers don't store notifications in their database; their server logs record only the notification type, transaction ID, product, the outcome and whether it was passed on, and these logs are kept for 6 months like other server logs;
 - Whichever servers hold your account, verification-code emails for signing in, signing up and resetting your password are sent through Alibaba Cloud DirectMail in China, so your email address is transferred to China.
 
 If you are outside China, data protection laws in China may differ from those where you live.
