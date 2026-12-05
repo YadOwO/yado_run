@@ -33,7 +33,7 @@ We may add, change or remove features. We will tell you in the App in advance ab
 1. **Only you know your password, and only you keep your recovery key. We don't store and cannot learn either of them, and there is no way to "recover" a password through us.**
 2. If you forget your password, you can set a new one with your recovery key. If Face ID unlock still works on this phone, you can also unlock with Face ID and set a new password.
 3. **If you lose both your password and your recovery key (and Face ID doesn't work), the contents of your vault can never be opened again. We cannot help you, and neither can Apple.**
-4. **Anyone who has your password or recovery key can open your vault.** Keep them safe, don't tell anyone, and don't keep your recovery key in your photo library or anywhere easy to see. If you think your recovery key has been exposed, generate a new one in Settings; the old one stops working immediately.
+4. **Anyone who has your password or recovery key can open your vault.** Keep them safe, don't tell anyone, and don't keep your recovery key in your photo library or anywhere easy to see. If you think your recovery key has been exposed, generate a new one in Settings; the new one replaces the old one on this phone and in iCloud. Old device backups, and other devices that haven't updated yet, can still be opened with the old key, just like an old password; delete backups you no longer need.
 5. Shorter passwords are easier to guess. A 6-digit passcode won't stop someone who has your device backup and the right tools; see section 5 of the Privacy Policy. Which password to use is up to you.
 
 ## 4. Safekeeping and backups

@@ -14,13 +14,13 @@ Yado Vault ("the App") is a private space for your photos and videos that only y
 - **The App collects no data from you.** Your photos and videos live on your phone and, only if you turn it on, in your own iCloud, and they are encrypted in both places. **We run no servers and can neither see nor reach them.**
 - No accounts, nothing to sign up for or sign in to. No ads, no analytics, no crash reporting, and no third-party SDKs of any kind.
 - **The App's only network traffic is to Apple's CloudKit, and only after you turn on iCloud.** Opening this policy or the other documents in the App loads our website in the system's Safari view; see section 1, "Viewing these documents in the App".
-- **Only you know your password and recovery key. If you lose both, your content cannot be recovered, and we cannot help.**
+- **Only you know your password and recovery key. If you lose both (and Face ID unlock doesn't work either), your content cannot be recovered, and we cannot help.**
 
 ## 1. What the App handles
 
 ### Photos and videos you store
 
-You choose photos and videos (including the motion part of Live Photos) from your photo library and store them in the App. **They are encrypted as they are imported and stored in the App's own folder on your phone. Decryption happens in memory only; unencrypted copies are never written to your phone's storage.** Information inside the photos, such as when and where they were taken, is kept as-is inside the encrypted data, and we cannot see it.
+You choose photos and videos (including the motion part of Live Photos) from your photo library and store them in the App. **They are encrypted as they are imported and stored in the App's own folder on your phone. Viewing decrypts in memory only. Unencrypted temporary files exist only briefly, while a photo is being imported or when you export, share or save it back to your photo library, and are deleted as soon as that is done.** Information inside the photos, such as when and where they were taken, is kept as-is inside the encrypted data, and we cannot see it.
 
 You can create several spaces (for example "Photos" and "Travel"). Space names are encrypted too.
 
@@ -37,15 +37,15 @@ When you set your password, the App generates a **recovery key** on your phone f
 
 - **We don't store or know your recovery key.** It is never sent to us or to any third party.
 - **Anyone who has your recovery key can open your vault. Keep it as carefully as your password: don't keep a photo of it in your photo library, and don't send it to anyone.**
-- You can generate a new recovery key in Settings; the old one stops working immediately.
-- **If you lose both your password and your recovery key, the contents of your vault cannot be recovered, and we cannot help.**
+- You can generate a new recovery key in Settings; the new one replaces the old one on this phone and in iCloud. Old device backups, and other devices that haven't updated yet, can still be opened with the old key, just like an old password; delete backups you no longer need.
+- **If you lose both your password and your recovery key (and Face ID doesn't work), the contents of your vault cannot be recovered, and we cannot help.**
 
 ### iCloud (optional, off by default)
 
 iCloud is off by default. You can turn it on under Storage in the App. When it is on:
 
 - Your encrypted photos, videos and keybag (the master key encrypted with your password) are stored in **the private iCloud database of your own Apple Account** (CloudKit), using your own iCloud storage;
-- **Everything stored in iCloud is encrypted, so Apple and we see ciphertext only**;
+- **Photo and video contents, space names and keys are stored in iCloud encrypted, so Apple and we can't see them.** To sync, a few technical details are not encrypted: whether an item is a photo or a video, when it was moved to Recently Deleted, the keybag's version number and a random vault ID; Apple can also see how many records there are and how large they are;
 - We cannot access your iCloud and don't know your Apple Account.
 
 iCloud is provided by Apple. It is a service you use yourself, and Apple's terms and privacy policy apply to it.
@@ -100,7 +100,7 @@ We will not disclose your personal information publicly unless you give separate
 | Information | Where | How long |
 | --- | --- | --- |
 | Photos, videos, spaces and keybag (all encrypted) | The App's folder on your phone | Under your control, until you delete them or delete the App |
-| Encrypted copies of the above (only if you turn on iCloud) | The private iCloud database of your own Apple Account | Under your control, until you delete them, subject to Apple's terms |
+| The above, encrypted (only if you turn on iCloud). With "Keep in iCloud", some originals are kept only here and the phone keeps just their thumbnails | The private iCloud database of your own Apple Account | Under your control, until you delete them, subject to Apple's terms |
 | Copy of the master key used for Face ID | This phone's Keychain, not included in backups | Until you turn off Face ID, your face data changes, or you delete the App |
 | Recovery key | Only wherever you wrote it down | Kept by you |
 | Feedback emails you send us | Our mailbox | As long as needed to handle your feedback; you can ask us to delete them |
@@ -109,7 +109,7 @@ We will not disclose your personal information publicly unless you give separate
 
 ## 5. Security
 
-- Photos, videos and space names are encrypted as soon as they are imported or saved. Each item has its own random key, and decryption happens in memory only;
+- Photos, videos and space names are encrypted as soon as they are imported or saved. Each item has its own random key, and viewing decrypts in memory only;
 - **Encryption uses only components built into Apple's operating system** (CryptoKit, CommonCrypto) with industry-standard algorithms (such as AES-256-GCM and PBKDF2-HMAC-SHA256), and no third-party cryptography libraries;
 - Files are also protected by iOS Data Protection: when your phone is locked, the App's files can't be read;
 - When the App locks, it discards the keys and decrypted images in memory, and it covers its screen in the app switcher.
@@ -120,7 +120,7 @@ We will not disclose your personal information publicly unless you give separate
 
 - **Access, copy and export**: your photos and videos are always visible in the App, and you can export the originals or save them back to your photo library at any time, always for free.
 - **Delete**: delete any photo, video or space in the App (it goes to Recently Deleted for 30 days first, or you can delete it permanently right away).
-- **Delete all your data**: the App has no accounts, so there is no account to delete. **Deleting the App deletes all of its data on this phone.** Copies in iCloud can be deleted under Storage in the App, or under Manage Storage for iCloud in iOS Settings. Old device backups have to be deleted by you in iOS.
+- **Delete all your data**: the App has no accounts, so there is no account to delete. **Deleting the App deletes all of its data on this phone.** Your data in iCloud can be deleted under Storage in the App, or under Manage Storage for iCloud in iOS Settings. Old device backups have to be deleted by you in iOS. **If you use "Keep in iCloud", deleting your iCloud data also deletes the originals kept only there.**
 - **Withdraw consent**: turn off iCloud, turn off Face ID, or revoke permissions in iOS Settings, at any time.
 - **Feedback emails**: you can ask us to access, correct or delete emails you sent us.
 - **Ask and complain**: contact us for an explanation of this policy.

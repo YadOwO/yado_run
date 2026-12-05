@@ -27,7 +27,7 @@ The services below are provided by iOS and your own Apple Account. You turn them
 
 | Service | Operator | When | Information |
 | --- | --- | --- | --- |
-| iCloud (CloudKit private database) | Apple | Only after you turn on iCloud | Your encrypted photos, videos, spaces and keybag, **all as ciphertext**, stored in your own Apple Account's iCloud using your own storage |
+| iCloud (CloudKit private database) | Apple | Only after you turn on iCloud | Your encrypted photos, videos, spaces and keybag, **encrypted** (except a few technical details listed in the Privacy Policy, such as whether an item is a photo or a video), stored in your own Apple Account's iCloud using your own storage |
 | Face ID | Apple (on your phone) | When you unlock with Face ID | Face data is processed by iOS on your phone; the App never receives it |
 | System photo picker and Photos | Apple (on your phone) | When you import, delete originals or save back to your library | The photos and videos you choose, processed on your phone only |
 
