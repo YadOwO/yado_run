@@ -83,7 +83,7 @@ const en = {
     enter: 'Enter',
   },
   slate: {
-    count: (n: number) => `${numberWord(n)} more ${n === 1 ? 'title is' : 'titles are'} in production.`,
+    count: (n: number) => [`${numberWord(n)} more ${n === 1 ? 'title is' : 'titles are'} in production.`],
     note: 'The slate opens soon',
     slot: 'In production',
     untitled: 'Untitled',
@@ -205,7 +205,7 @@ const zh: typeof en = {
     enter: '进入',
   },
   slate: {
-    count: (n: number) => `另有${numberWordZh(n)}部作品，正在拍摄。`,
+    count: (n: number) => [`另有${numberWordZh(n)}部作品，`, '正在拍摄。'],
     note: '片单即将公开',
     slot: '拍摄中',
     untitled: '暂未命名',

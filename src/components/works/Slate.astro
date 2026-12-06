@@ -18,8 +18,8 @@ const { lang } = Astro.props;
 const t = strings[lang];
 const count = slateProducts.length;
 const pad = (n: number) => String(n).padStart(2, '0');
-// 中文在逗号后断行，避免“正 / 在拍摄”这种断法
-const headingLines = t.slate.count(count).split(/(?<=，)/);
+// 标题分几行写在 i18n 里（同 hero.lines）：中文在逗号后断行，避免“正 / 在拍摄”这种断法
+const headingLines = t.slate.count(count);
 ---
 
 {
