@@ -1,13 +1,13 @@
 ---
 app: Yado Asset
 title: Terms of Use
-updated: 2026-11-22
-effective: 2026-11-22
+updated: 2026-12-08
+effective: 2026-12-08
 ---
 
 Welcome to Yado Asset ("the App"). These Terms are an agreement between you and the App's developer and operator, the independent developer **YU JUNJIE** ("we", "us").
 
-**Please read these Terms carefully, especially the parts in bold about disclaimers and limits of liability, AI features, AI points and dispute resolution.** By downloading, installing or using the App, you agree to these Terms and our Privacy Policy. If you don't agree, please don't use the App.
+**Please read these Terms carefully, especially the parts in bold about disclaimers and limits of liability, AI features, AI points, membership auto-renewal and dispute resolution.** By downloading, installing or using the App, you agree to these Terms and our Privacy Policy. If you don't agree, please don't use the App.
 
 If you are under 18, please read these Terms with a parent or guardian and use the App only with their permission. **The App is not directed to children under 14.**
 
@@ -46,14 +46,24 @@ You must not:
 
 ## 5. AI points
 
-1. AI features use AI points. You can get points for free, as a new user and through daily check-in, or buy them in the App. Points cannot be cashed out.
+1. AI features use AI points. You can get points for free, as a new user and through daily check-in, buy them in the App, or receive them monthly as a member (see section 6). Points cannot be cashed out.
 2. **Points you buy in the App never expire.** Free points expire as shown in the App, and unused free points are void after they expire.
 3. **Points can be used only for AI features in the App. They have no cash value and cannot be exchanged, transferred or inherited.**
 4. Purchases are paid to Apple through the App Store, at the price shown in the App before you buy. Refunds are requested from Apple under Apple's rules; if Apple refunds a purchase, we will remove the corresponding points from your account.
 5. We may change how many free points are given, how long they last and how many points each feature uses, and will announce changes in the App first. Free points already given stay valid until their original expiry, and points you have bought are not affected by changes to expiry.
 6. We may remove points obtained in breach of these Terms.
 
-## 6. Your data and backups
+## 6. Membership (auto-renewable subscription)
+
+1. Yado Asset Plus ("membership") is an auto-renewable subscription in the App, billed monthly or yearly, at the price shown in the App and the App Store before you buy. New members may get an introductory price for the first period; after that, it renews at the renewal price shown when you bought it.
+2. **Within 24 hours before the current period ends, Apple charges your Apple Account for the next period and the membership renews automatically. To cancel, turn off auto-renewal in Settings › Apple Account › Subscriptions on your iPhone at least 24 hours before the current period ends; you keep the membership until the end of that period.**
+3. A membership belongs to the Yado account you were signed in to when you bought it. A membership bought with one Apple Account can be used by only one Yado account.
+4. Members receive AI points every month, in the amount shown in the App. **Membership points expire as shown in the App; unused points are void after they expire and don't carry over to the next month.**
+5. The features included in membership are those described on the membership page in the App. When the membership ends or is canceled, member features stop working. Data you recorded as a member is not deleted, and records over the free version's limits are kept and can still be viewed, edited and deleted.
+6. Payments, renewals and refunds are handled by Apple, and refunds are requested from Apple under Apple's rules. If Apple refunds a period, the membership for that period ends immediately and we remove the unused points given for that period.
+7. We may change membership prices and what membership includes. Price changes apply only to memberships started afterwards; if we raise the price of an existing subscription, we will notify you in advance under Apple's rules and ask for your consent where required.
+
+## 7. Your data and backups
 
 1. Without Sync, your ledger exists only on your device. **Deleting the App, changing or losing your device, or erasing data can lose it permanently, and we cannot recover it.** Please export a backup regularly.
 2. Exported backup files are not encrypted. Keep them safe and don't share them with people you don't trust.
@@ -61,28 +71,28 @@ You must not:
 4. Data you delete in the App, and data deleted when you delete your account, may not be recoverable.
 5. How we handle personal information is described in the Privacy Policy.
 
-## 7. Intellectual property
+## 8. Intellectual property
 
 1. The App's software, design, icons, text and other content belong to us or the relevant rights holders. We grant you a personal, non-exclusive, non-transferable, revocable license to use the App on Apple devices you own or control, in line with these Terms and the App Store Usage Rules.
 2. Your ledger belongs to you. You allow us to process it only as needed to provide the service (for example, Sync and AI processing). This permission ends when you delete the data or your account.
 
-## 8. Third-party services
+## 9. Third-party services
 
 Some features rely on third parties, such as Apple for sign-in and speech recognition, and a large language model provider for AI. Their own terms and privacy policies apply. If a third-party service fails or changes, the related feature may be affected; we will try to restore it or find an alternative.
 
-## 9. Changes, interruptions and termination
+## 10. Changes, interruptions and termination
 
 1. We try to keep the service stable, but it may be interrupted by maintenance, network failures, third-party issues or events beyond our control.
 2. The App is run by an independent developer. **If we decide to stop online services such as Sync or AI, we will give at least 30 days' notice in the App so you can export your data.** Core features on your device will keep working.
 3. You can stop using the App, delete your account or delete the App at any time.
 
-## 10. Disclaimers and limitation of liability
+## 11. Disclaimers and limitation of liability
 
 1. **To the extent permitted by law, the App is provided "as is" and "as available", without warranties of any kind, including that it will be error-free, uninterrupted or meet your needs.**
 2. **To the extent permitted by law, we are not liable for indirect, incidental or consequential losses, or for losses caused by your own actions (such as not backing up, poor account security or not checking AI results), third-party service failures, or events beyond our control. Our total liability to you will not exceed USD 50 or the amount you paid us in the 12 months before the claim, whichever is greater.**
 3. Nothing in these Terms limits liability that cannot be limited by law, including for intentional misconduct or gross negligence, or your statutory consumer rights.
 
-## 11. Apple
+## 12. Apple
 
 These Terms are between you and us, not Apple:
 
@@ -93,17 +103,17 @@ These Terms are between you and us, not Apple:
 5. You represent that you are not located in a country subject to a U.S. Government embargo or designated as "terrorist supporting", and that you are not on any U.S. Government list of prohibited or restricted parties.
 6. Apple and its subsidiaries are third-party beneficiaries of these Terms, and once you accept them, Apple may enforce them against you as a third-party beneficiary.
 
-## 12. Changes to these Terms
+## 13. Changes to these Terms
 
 We may update these Terms. We will post the new version on this page and update the date at the top. **We will notify you prominently in the App of changes that significantly affect you.** If you don't agree, you can stop using the App and delete your account; continuing to use it means you accept the changes.
 
-## 13. Governing law and disputes
+## 14. Governing law and disputes
 
 These Terms are governed by the laws of the People's Republic of China, without regard to conflict-of-law rules. We will first try to resolve any dispute with you informally; please contact us. If that fails, either party may bring the dispute before a competent court.
 
 **This does not take away any protection you have under the mandatory laws of the country or state where you live**, including your right to bring a claim in your local courts where that law allows.
 
-## 14. Contact us
+## 15. Contact us
 
 - Developer: YU JUNJIE (independent developer)
 - Email: yado.support@gmail.com

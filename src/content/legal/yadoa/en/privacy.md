@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Privacy Policy
-updated: 2026-12-03
+updated: 2026-12-08
 effective: 2026-11-17
 ---
 
@@ -69,6 +69,8 @@ AI bookkeeping uses points. New users receive free points, and you can check in 
 
 You can also buy points in the App; purchased points never expire. **Payment is handled by Apple through the App Store, and we never receive your card, Apple Account or other payment details.** To add the points to your account and handle refunds, we keep each purchase's transaction number, product, purchase and refund times, points, and a randomly generated purchase identifier (given to Apple so it can tell which account a purchase belongs to; it contains none of your account information).
 
+You can also become a member (an auto-renewable subscription). As with points, Apple handles payment. To tell whether you're a member, give you monthly membership points and handle refunds, we keep the membership's transaction numbers, product (monthly or yearly), the start and end time of each period, refund times, and a record of each month's membership points.
+
 ### Feedback
 
 When you send feedback in the App, we receive your message plus the App version, OS version, device model and App language, so we can find the problem and reply.
@@ -131,7 +133,7 @@ We provide your information to third parties only in the cases below. See the [T
 
 - **AI bookkeeping**: when you use AI bookkeeping, our server sends the related content to large language model providers so they can understand your request and produce entries: accounts in mainland China use ModelScope and other providers in China; **accounts in all other regions use OpenRouter (United States), which forwards the request to a host that runs the model; these hosts may be in the United States or in other countries or regions.** **Your account ID is never included. We will ask for your explicit permission before you first use AI bookkeeping.** Providers process the data under their own privacy policies and terms.
 - **Apple**: Apple verifies your identity when you use Sign in with Apple, and on devices without on-device recognition, iOS sends speech to Apple for recognition. iOS handles this directly; we are not involved.
-- **In-app purchases**: when you buy points in the App, Apple handles payment through the App Store, and we never receive your payment details. We give Apple a randomly generated purchase identifier so it can tell which account a purchase belongs to; it contains none of your account information.
+- **In-app purchases**: when you buy points or become a member in the App, Apple handles payment through the App Store, and we never receive your payment details. We give Apple a randomly generated purchase identifier so it can tell which account a purchase belongs to; it contains none of your account information.
 
 **If we add a new recipient, we will update the list and ask for your permission again before you next use the related feature.**
 
@@ -172,7 +174,7 @@ One exception: **accounts created before December 3, 2026** (there are very few)
 **Cross-border transfers:**
 
 - When you use AI bookkeeping: for accounts in mainland China, the related content is sent to model providers in China; for accounts in all other regions, it is sent from our servers in the United States to OpenRouter (United States), which forwards it to a host that runs the model; these hosts may be in the United States or in other countries or regions (see section 3);
-- When an account in mainland China buys points in the App or gets a refund: Apple can send purchase notifications to only one address, so they first reach our servers in the United States, which pass them on unchanged to our servers in Guangzhou. A notification contains the transaction ID, product, time, price and purchase identifier, **but none of your account information**; the US servers don't store notifications in their database; their server logs record only the notification type, transaction ID, product, the outcome and whether it was passed on, and these logs are kept for 6 months like other server logs;
+- When an account in mainland China buys points, starts or renews a membership in the App, or gets a refund: Apple can send purchase notifications to only one address, so they first reach our servers in the United States, which pass them on unchanged to our servers in Guangzhou. A notification contains the transaction ID, product, time, price and purchase identifier, **but none of your account information**; the US servers don't store notifications in their database; their server logs record only the notification type, transaction ID, product, the outcome and whether it was passed on, and these logs are kept for 6 months like other server logs;
 - Whichever servers hold your account, verification-code emails for signing in, signing up and resetting your password are sent through Alibaba Cloud DirectMail in China, so your email address is transferred to China.
 
 If you are outside China, data protection laws in China may differ from those where you live.
@@ -184,7 +186,7 @@ If you are outside China, data protection laws in China may differ from those wh
 | Ledger and AI chat history on your device | On your device, under your control; AI chat history is deleted after 90 days |
 | Sync data | Until you delete cloud data or your account; deleted records are purged from the server within 90 days |
 | Account info, nickname | Until you delete your account |
-| AI points, check-ins and purchases | Until you delete your account |
+| AI points, check-ins, purchases and membership | Until you delete your account |
 | Feedback | Until you delete your account |
 | Data Linking authorization record (when you last granted and revoked it) | Until you delete your account; after you revoke, only these two times are kept |
 | Server logs | 6 months |
