@@ -1,7 +1,7 @@
 ---
 /**
  * 片尾演职员表：当作全站页脚。
- * 一个人包揽导演、设计、工程，再加上一起干活的 agent，幕后的故事在这里交代。
+ * 采用开场 Showreel 第五幕的纪念碑中轴线 + CAD 工程铭牌语言，交代导演、设计、工程与幕后 Agent。
  */
 import Signature from './Signature.astro';
 import { contact, strings, type Lang } from '@/i18n';
@@ -14,12 +14,14 @@ interface Props {
 const { lang, scene } = Astro.props;
 const t = strings[lang];
 const year = new Date().getFullYear();
-/** 页脚显示的域名跟 astro.config 里的 site 走，换域名只改一处 */
 const host = Astro.site?.host ?? 'my.yado1225.top';
 ---
 
 <footer class="credits" data-scene={scene} data-scene-label={t.scenes.credits}>
-  <p class="meta heading" data-reveal>{t.credits.heading}</p>
+  <div class="head" data-reveal>
+    <i class="axis" aria-hidden="true"></i>
+    <p class="meta heading">// {t.credits.heading}</p>
+  </div>
 
   <dl class="roll">
     {
@@ -45,25 +47,45 @@ const host = Astro.site?.host ?? 'my.yado1225.top';
   </dl>
 
   <div class="end">
-    <Signature draw="inview" class="sig" />
+    <div class="sig-lockup">
+      <Signature draw="inview" class="sig" />
+    </div>
     <p class="display tbc" data-reveal style="--i:4">{t.credits.tbc}</p>
-    <p class="meta fine">© {year} Yado · {host}</p>
+    <p class="meta fine">© {year} YADO // {host}</p>
   </div>
 </footer>
 
 <style>
   .credits {
-    padding: clamp(96px, 14svh, 160px) var(--gutter) calc(var(--hud-inset) + 72px);
+    margin: clamp(64px, 10svh, 120px) var(--gutter) 0;
+    padding: clamp(72px, 12svh, 132px) 0 calc(var(--hud-inset) + 76px);
+    border-top: 1px solid var(--line);
     text-align: center;
   }
 
+  .head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: clamp(44px, 7svh, 80px);
+  }
+
+  .axis {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, var(--brand), transparent);
+  }
+
   .heading {
-    margin-bottom: clamp(48px, 8svh, 88px);
+    color: var(--brand);
   }
 
   .roll {
     display: grid;
-    gap: 22px;
+    max-width: 36rem;
+    margin: 0 auto;
+    border-top: 1px solid var(--line);
   }
 
   .row {
@@ -71,14 +93,18 @@ const host = Astro.site?.host ?? 'my.yado1225.top';
     grid-template-columns: 1fr 1fr;
     align-items: baseline;
     gap: clamp(20px, 3vw, 40px);
+    padding: 15px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
   }
 
   .row--gap {
-    margin-top: 40px;
+    margin-top: 28px;
+    border-top: 1px solid var(--line);
   }
 
   dt {
     text-align: right;
+    color: var(--ink-3);
   }
 
   dd {
@@ -88,7 +114,9 @@ const host = Astro.site?.host ?? 'my.yado1225.top';
   }
 
   dd .link {
-    font-size: 0.95rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
     color: var(--ink-2);
   }
 
@@ -96,13 +124,32 @@ const host = Astro.site?.host ?? 'my.yado1225.top';
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 28px;
-    margin-top: clamp(120px, 20svh, 220px);
+    gap: 24px;
+    margin-top: clamp(96px, 16svh, 180px);
+  }
+
+  .sig-lockup {
+    position: relative;
+    padding: 18px 30px;
+    border: 1px dashed var(--line-strong);
+  }
+
+  .sig-lockup::before {
+    content: '+';
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    translate: -50% 0;
+    padding: 0 6px;
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--brand);
   }
 
   .end :global(.sig) {
-    width: 92px;
-    color: var(--ink);
+    width: 96px;
+    color: var(--brand);
   }
 
   .tbc {
@@ -116,7 +163,7 @@ const host = Astro.site?.host ?? 'my.yado1225.top';
   }
 
   .fine {
-    margin-top: 40px;
+    margin-top: 28px;
     color: var(--ink-4);
   }
 </style>

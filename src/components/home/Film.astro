@@ -1,14 +1,15 @@
 ---
 /**
  * 首页正片：一块钉住的整屏画面，滚动就是播放头。这是个人站，所以讲的是人，作品只是其中一个部分：
- * 01 签名写出（这时左上角的小签名先藏着）→ 02 签名收进左上角、接上小签名，人物：我是谁、在做什么、爱好
+ * 01 开场动态图形（首次进入完整演绎 15 秒五幕短片，收束后第五幕 YADO. 纪念碑与 3D 黑曜石双环不关闭，直接常驻作为首页第一屏）
+ * → 02 镜头穿过首屏纪念碑推进到人物：我是谁、在做什么、爱好
  * → 03 镜头推过这段话，作品：第一部作品（主推）的世界亮起来，标志从深处过来；再往下滑，前一部推远淡出，
  * 下一部的世界亮起来，有产品页的作品一部一个镜头。产品本身不在这里讲，点进去是它自己的页面。
- * 全部是挂在 --film 这条滚动时间线上的 CSS 动画，没有脚本；时间点都写成离时间线起点（contain 0，画面刚钉住）多少 svh。
+ * 全部是挂在 --film 这条滚动时间线上的 CSS 动画，时间点都写成离时间线起点（contain 0，画面刚钉住）多少 svh。
  * 浏览器不支持滚动时间线、或者用户要求减少动态效果时，每个镜头就是依次排下来的一屏静态画面。
  */
 import Cta from '@/components/Cta.astro';
-import Signature from '@/components/Signature.astro';
+import Opening from '@/components/Opening.astro';
 import StatusChip from '@/components/StatusChip.astro';
 import InkRule from '@/components/ink/InkRule.astro';
 import { markInstance, productMarks } from '@/components/productMarks';
@@ -55,6 +56,7 @@ const LEAVE = 60;
  * 第一部就是开头那一段；后面的每一部把这套关键帧拉长到 STEP / (1 - LIGHTS_ON)，
  * 让「开始亮」正好落在它这一段的起点，之后的标志、文字、停留正好占满这一段。
  */
+const pad = (n: number) => String(n).padStart(2, '0');
 const reel = products.map((product, i) => {
   const len = i === 0 ? HEAD : STEP / (1 - LIGHTS_ON);
   const from = i === 0 ? 0 : HEAD + STEP * (i - 1) - LIGHTS_ON * len;
@@ -65,6 +67,7 @@ const reel = products.map((product, i) => {
   const { theme } = product.page;
   const mark = productMarks[product.slug];
   return {
+    no: pad(i + 1),
     product,
     theme,
     mark,
@@ -111,14 +114,13 @@ const markers = scenes.map((scene, i) => {
 <section class="film" style={`--film-length:${length}svh;--in:${span(0, HEAD)}`}>
   <div class="pin">
     <div class="beam" aria-hidden="true"></div>
+    <div class="cad-ring" aria-hidden="true" data-scrub="out" style={at(38, 48)}></div>
 
-    <!-- 01 签名 -->
-    <div class="shot shot--sig">
-      <div class="sig">
-        <h1 class="sig__pen"><Signature draw /></h1>
-        <p class="meta credit" data-scrub="out" style={at(0, 5)}><span>{t.opening.credit}</span></p>
-      </div>
-      <p class="cue meta" aria-hidden="true" data-scrub="out" style={at(0, 4)}>
+    <!-- 01 首屏：开场五幕动态图形收束后直接常驻为首页第一屏 -->
+    <div class="shot shot--monolith">
+      <h1 class="sr-only">{t.site.title} — {t.opening.credit}</h1>
+      <Opening lang={lang} />
+      <p class="cue meta" aria-hidden="true" data-scrub="out" style={at(0, 5)}>
         <span>{t.hero.scroll}<i></i></span>
       </p>
     </div>
@@ -126,17 +128,22 @@ const markers = scenes.map((scene, i) => {
     <!-- 02 人物 -->
     <div class="shot shot--person">
       <div class="subject">
-        <h2 class="display intro">
-          {
-            profile.intro[lang].map((line, i) => (
-              <span class="mask-line">
-                <span data-scrub="line" style={at(12 + i * 3, 23 + i * 3)}>
-                  {line}
+        <div class="person-head">
+          <p class="meta person-kicker" data-scrub="fade" style={at(10, 18)}>
+            // {t.chapters.chapter}{chapterNo('about')} — {about.title[lang]}
+          </p>
+          <h2 class="display intro">
+            {
+              profile.intro[lang].map((line, i) => (
+                <span class="mask-line">
+                  <span data-scrub="line" style={at(12 + i * 3, 23 + i * 3)}>
+                    {line}
+                  </span>
                 </span>
-              </span>
-            ))
-          }
-        </h2>
+              ))
+            }
+          </h2>
+        </div>
       </div>
 
       <div class="text">
@@ -199,12 +206,17 @@ const markers = scenes.map((scene, i) => {
           </div>
 
           <div class="shot shot--works">
+            <p class="meta case work-tag" data-scrub="fade" style={w.at(58, 68)}>
+              NO.{w.no} // {w.product.codename} · {w.product.year}
+            </p>
             <div class="text">
               <div class="titles" data-scrub="rise" style={w.at(62, 72)}>
                 <StatusChip status={w.product.status} lang={lang} />
                 <h2 class="display name">{w.product.name[lang]}</h2>
-                {w.theme?.lines === 'hand' && (
+                {w.theme?.lines === 'hand' ? (
                   <InkRule hand heavy seed={`${w.product.slug}-film`} class="title-rule" scrub={w.at(66, 78)} />
+                ) : (
+                  <i class="fine-rule" aria-hidden="true" data-scrub="wipe" style={w.at(66, 78)} />
                 )}
                 <p class="meta case">
                   {w.product.name[other]} · {w.product.platform}
@@ -240,8 +252,6 @@ const markers = scenes.map((scene, i) => {
     /* 片框的底色：产品的世界里 --bg 会被换掉，边缘要退回片框时用它 */
     --frame-bg: var(--bg);
     --scrub-timeline: --film;
-    /* 签名的宽度（px）；收进左上角时要按它算缩放，所以是个数 */
-    --sig-w: 540;
   }
 
   .pin {
@@ -253,15 +263,46 @@ const markers = scenes.map((scene, i) => {
     min-height: 100svh;
   }
 
-  /* 放映机的光：从顶上斜斜落下，极慢地漂移；照着前两个镜头 */
+  /* 放映机的光：黑曜石金属顶光 + 珊瑚橙微弱环境补光 */
   .beam {
     position: absolute;
     inset: 0 0 auto;
     height: 200svh;
     background:
-      radial-gradient(ellipse 46% 60% at 68% 0%, rgb(236 232 225 / 0.075), transparent 70%),
-      radial-gradient(ellipse 30% 40% at 18% 100%, rgb(236 232 225 / 0.03), transparent 70%);
+      radial-gradient(ellipse 46% 60% at 68% 0%, rgb(244 241 234 / 0.08), transparent 70%),
+      radial-gradient(ellipse 34% 44% at 18% 100%, color-mix(in srgb, var(--brand) 7%, transparent), transparent 72%);
     animation: film-drift 22s ease-in-out infinite alternate;
+  }
+
+  /* 呼应开场 Showreel 第一幕的 CAD 工程制图双环与中轴刻度 */
+  .cad-ring {
+    position: absolute;
+    left: 50%;
+    top: 50svh;
+    width: min(62svh, 74vw);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 1px dashed color-mix(in srgb, var(--ink) 11%, transparent);
+    pointer-events: none;
+  }
+
+  .cad-ring::before {
+    content: '';
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--brand) 13%, transparent);
+  }
+
+  .cad-ring::after {
+    content: '';
+    position: absolute;
+    left: -18%;
+    right: -18%;
+    top: 50%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 10%, transparent) 25%, color-mix(in srgb, var(--ink) 10%, transparent) 75%, transparent);
   }
 
   @keyframes film-drift {
@@ -270,52 +311,36 @@ const markers = scenes.map((scene, i) => {
     }
   }
 
-  /* ---------- 01 签名 ---------- */
-  .shot--sig {
-    display: grid;
-    place-items: center;
-  }
-
-  /* 签名正好在画面正中（收进左上角时从这里出发），字幕挂在它下面，不参与定位 */
-  .sig {
-    position: relative;
-    width: calc(var(--sig-w) * 1px);
-  }
-
-  .sig__pen {
-    color: var(--ink);
-    --sig-start: 0.3s;
-  }
-
-  .credit {
-    position: absolute;
-    top: calc(100% + clamp(32px, 6svh, 60px));
-    left: 50%;
-    translate: -50% 0;
-    white-space: nowrap;
-    color: var(--ink-2);
-    letter-spacing: 0.3em;
-  }
-
-  /* 外层跟着滚动淡出，里层管刚进来时的入场，两个动画不抢同一个元素 */
-  .credit span {
-    display: block;
-    animation: enter-up 1.4s var(--ease-film) 1.9s both;
+  /* ---------- 01 首屏纪念碑 ---------- */
+  .shot--monolith {
+    z-index: 2;
+    overflow: hidden;
   }
 
   .cue {
     position: absolute;
+    z-index: 2;
     left: 50%;
-    /* 抬到 HUD 底部那条暗带上面，不然会被压得看不清 */
-    bottom: clamp(72px, 11svh, 108px);
+    /* 抬到 HUD 底部那条暗带上面，且避开第五幕底部的产品生态条 */
+    bottom: clamp(44px, 6.2svh, 76px);
     translate: -50% 0;
+    pointer-events: none;
+  }
+
+  :global(:root[data-opening='active']) .shot--monolith .cue {
+    opacity: 0;
+    visibility: hidden;
   }
 
   .cue span {
     display: flex;
     align-items: center;
     gap: 14px;
-    animation: enter-up 1.2s var(--ease-film) 2.6s both;
+    animation: enter-up 0.9s var(--ease-film) 0.25s both;
+  }
+
+  :global(:root[data-opening='active']) .shot--monolith .cue span {
+    animation: none;
   }
 
   .cue i {
@@ -330,7 +355,7 @@ const markers = scenes.map((scene, i) => {
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--ink);
+    background: var(--brand);
     transform: translateX(-100%);
     animation: film-scan 2.6s var(--ease-pen) infinite;
   }
@@ -374,6 +399,17 @@ const markers = scenes.map((scene, i) => {
     align-items: center;
   }
 
+  .person-head {
+    position: relative;
+    padding-left: clamp(18px, 2.2vw, 32px);
+    border-left: 2px solid var(--brand);
+  }
+
+  .person-kicker {
+    margin-bottom: 18px;
+    color: var(--brand);
+  }
+
   .intro {
     font-size: var(--fs-hero);
   }
@@ -382,23 +418,44 @@ const markers = scenes.map((scene, i) => {
     grid-column: 1 / span 7;
     display: flex;
     flex-wrap: wrap;
-    gap: 18px clamp(24px, 3vw, 44px);
-  }
-
-  .hobbies li {
-    display: flex;
-    align-items: center;
     gap: 12px;
   }
 
+  .hobbies li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg-raise) 82%, transparent);
+  }
+
+  .hobbies li::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 6px;
+    height: 6px;
+    border-top: 1px solid var(--brand);
+    border-left: 1px solid var(--brand);
+  }
+
   .hobbies :global(svg) {
-    width: 26px;
-    height: 26px;
+    width: 20px;
+    height: 20px;
     fill: currentColor;
   }
 
   .hobbies .meta {
     color: var(--ink-2);
+  }
+
+  .shot--person .side {
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    --cta-fill: var(--brand);
   }
 
   /* ---------- 03 作品：产品的世界 ---------- */
@@ -478,8 +535,16 @@ const markers = scenes.map((scene, i) => {
 
   /* 这一层盖在画面上，只有文字那两块接点击，其余让给下面的标志 */
   .shot--works {
-    justify-content: flex-end;
+    justify-content: space-between;
     pointer-events: none;
+  }
+
+  .work-tag {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-left: 2px solid var(--accent);
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    color: var(--ink-2);
   }
 
   .shot--works .text > * {
@@ -501,6 +566,14 @@ const markers = scenes.map((scene, i) => {
   .titles > :global(.title-rule) {
     width: min(26rem, 100%);
     margin-top: -4px;
+  }
+
+  .fine-rule {
+    display: block;
+    width: min(22rem, 100%);
+    height: 2px;
+    margin-top: -2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
   }
 
   .logline {
@@ -534,10 +607,6 @@ const markers = scenes.map((scene, i) => {
   }
 
   @media (max-width: 900px) {
-    .film {
-      --sig-w: 300;
-    }
-
     .hobbies,
     .titles,
     .side {
@@ -561,12 +630,6 @@ const markers = scenes.map((scene, i) => {
     }
   }
 
-  @media (max-width: 480px) {
-    .film {
-      --sig-w: 232;
-    }
-  }
-
   /* ---------- 正片：钉住画面，滚动推进 ---------- */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
@@ -587,6 +650,10 @@ const markers = scenes.map((scene, i) => {
       .beam {
         height: auto;
         inset: 0;
+      }
+
+      .cad-ring {
+        top: 50dvh;
       }
 
       .shot {
@@ -614,8 +681,9 @@ const markers = scenes.map((scene, i) => {
         height: 100svh;
       }
 
-      .sig__pen {
-        animation: film-dock linear both;
+      .shot--monolith {
+        transform-origin: 50% 48%;
+        animation: film-monolith linear both;
       }
 
       .shot--person {
@@ -656,7 +724,6 @@ const markers = scenes.map((scene, i) => {
        * animation-timeline 必须单独一条规则，而且排在 animation 简写后面（简写会把它重置）。
        * 每个元素在时间线上占哪一段由 --in 决定：开头一段写在 .film 上，每部作品的写在它自己的 .world 上；退场是 --out。
        */
-      .pin .sig__pen,
       .pin .shot,
       .pin .world,
       .pin .subject,
@@ -708,61 +775,26 @@ const markers = scenes.map((scene, i) => {
   }
 
   /*
-   * 左上角 HUD 的小签名：开头画面正中已经有一个大的，小的先藏着，等大的收到位的那一刻接上（之后大的隐去）。
-   * HUD 不在 .film 里面，够不着 --film 这条时间线，所以在 body 上用 timeline-scope 把它的名字提上去。
-   * 动的是链接里的 svg，链接自己的透明度和悬停不受影响。
+   * 01 → 02：向下滚动时镜头穿过首屏第五幕 YADO. 纪念碑与 3D 黑曜石双环往前推进、溶解退场，
+   * 无缝露出后面的第二幕「人物」；退场后设为 hidden 不挡后续章节交互。
    */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) and (timeline-scope: --film) {
-      :global(body:has(.film)) {
-        timeline-scope: --film;
-      }
-
-      :global(body:has(.film) .hud .home svg) {
-        animation: film-hud-logo linear both;
-      }
-
-      /* 只看开头那一段（400svh，和 Film 里的 HEAD 一致）：作品再多，也是在签名收到位的那一刻接上 */
-      :global(body:has(.film) .hud .home > svg) {
-        --film-head: contain 0svh contain 400svh;
-        animation-timeline: --film;
-        animation-range: var(--film-head);
-      }
-    }
-  }
-
-  @keyframes film-hud-logo {
-    0%,
-    14.9% {
-      opacity: 0;
-    }
-    15%,
-    100% {
-      opacity: 1;
-    }
-  }
-
-  /*
-   * 01 → 02：签名收进左上角，正好落在 HUD 那个小签名上（46px 宽，中心离左、上各 --hud-inset + 23px），然后隐去。
-   * 签名原本在画面正中，所以位移就是两个中心点的差。
-   */
-  @keyframes film-dock {
+  @keyframes film-monolith {
     0%,
     2% {
       transform: none;
       opacity: 1;
-      animation-timing-function: var(--ease-pen);
+      visibility: visible;
     }
-    15% {
-      transform: translate(calc(var(--hud-inset) + 23px - 50vw), calc(var(--hud-inset) + 23px - 50dvh))
-        scale(calc(46 / var(--sig-w)));
-      opacity: 1;
-    }
-    17%,
-    100% {
-      transform: translate(calc(var(--hud-inset) + 23px - 50vw), calc(var(--hud-inset) + 23px - 50dvh))
-        scale(calc(46 / var(--sig-w)));
+    14% {
+      transform: scale(1.16);
       opacity: 0;
+      visibility: visible;
+    }
+    15%,
+    100% {
+      transform: scale(1.16);
+      opacity: 0;
+      visibility: hidden;
     }
   }
 

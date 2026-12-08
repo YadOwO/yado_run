@@ -199,11 +199,12 @@ export const PRODUCTS: Product[] = [
     slug: 'yadoi',
     codename: 'yadoI',
     name: { en: 'yado Items', zh: '芽豆有物' },
-    status: 'production',
+    status: 'coming-soon',
     accent: '#B9D9F0',
     platform: 'iOS 18+',
     year: 2026,
     series: {},
+    testFlight: 'https://testflight.apple.com/join/1AgUyncp',
     logline: {
       en: 'Everything you own, in one place.',
       zh: '你拥有的，都记在这里。',

@@ -1,148 +1,296 @@
 ---
 /**
- * 片头：黑场 → 签名一笔一笔写出 → 出品字幕 → 上下两块黑幕退到遮幅位置，露出第一幕。
- * 全程纯 CSS，每个会话只放一次；点击、按键、滚轮都能跳过（逻辑在 scripts/stage.ts）。
- * 时间线：签名 0.3–2.3s（和 yadoI 启动动画同速），字幕 2.0s 起，标题淡出 3.0s，开幕 3.1–4.6s。
+ * 首页 15 秒开场与常驻首屏舞台（Kinetic Monolith）：
+ * 直接作为首页正片的第一镜头（Shot 01）挂载：
+ * 1. 会话首次进入首页自动演绎 15 秒五幕动态短片（默认静音，控制栏可开声音或跳过），亦可通过 HUD「重播片头」随时带配乐重播；
+ * 2. 播放收束（或跳过、同会话再次回到首页）时不关闭画布，第五幕纪念碑定版画面直接留在原地作为首页第一屏，滚离首屏后自动停帧省电。
  */
-import Signature from './Signature.astro';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import cs2Raw from '@/assets/hobbies/cs2.svg?raw';
+import psRaw from '@/assets/hobbies/playstation.svg?raw';
+import swRaw from '@/assets/hobbies/switch.svg?raw';
+import vinylRaw from '@/assets/hobbies/vinyl.svg?raw';
+import { productMarks } from '@/components/productMarks';
+import { hobbies } from '@/data/about';
+import { PRODUCTS, SLATE_PUBLIC, filmProducts, type Product, type ProductPage } from '@/data/products';
 import { strings, type Lang } from '@/i18n';
+import type { OpeningDurations, OpeningPayload, OpeningProductItem } from '@/scripts/openingMotion';
 
 interface Props {
   lang: Lang;
 }
 
-const t = strings[Astro.props.lang];
+const { lang } = Astro.props;
+const t = strings[lang];
+
+/**
+ * 各幕固定时长（秒）：当前 2 款公开作品合计正好 15.00 秒。
+ * 后续新增公开产品时，直接按需调整这里的数字即可。
+ */
+const OPENING_DURATIONS: OpeningDurations = {
+  act1: 2.5,
+  perProduct: 1.45,
+  slatePortal: 0.6,
+  act3: 3.5,
+  act4: 2.75,
+  act5: 2.75,
+};
+
+/** 从原始单路径 SVG 文本提取 d 属性 */
+function extractFirstPathD(raw: string): string {
+  return raw.match(/<path[^>]*\sd="([^"]+)"/)?.[1] ?? '';
+}
+
+const faviconRaw = readFileSync(join(process.cwd(), 'public', 'favicon.svg'), 'utf8');
+const faviconPath = extractFirstPathD(faviconRaw);
+const hobbyPaths = [cs2Raw, psRaw, swRaw, vinylRaw].map(extractFirstPathD);
+
+/** 与 Signature.astro 完全一致的三笔手写签名轨迹 */
+const sigStrokes = [
+  'M12.925 301.968C12.925 301.968 77.521 106.968 124.726 106.968C171.931 106.968 157.024 226.968 204.229 226.968C251.434 226.968 308.577 1.968 308.577 1.968',
+  'M7.956 101.968C7.956 101.968 17.894 196.968 57.646 199.468C97.398 201.968 147.087 164.468 147.087 164.468',
+  'M171.931 149.468C171.931 149.468 243.981 111.968 278.764 111.968C311.062 111.968 335.906 119.468 363.236 134.468C389.141 148.687 388.893 184.339 373.174 209.468C357.972 233.769 332.436 240.505 306.093 229.468C265.627 212.514 322.687 160.889 355.782 131.968C373.5 116.485 407.956 101.968 407.956 101.968',
+];
+
+/** 从产品的剧照数据提炼一行快闪摘要 */
+function formatStillFlash(product: Product & { page: ProductPage }): string | undefined {
+  const { still } = product.page;
+  if (!still) return undefined;
+  if (still.kind === 'voice') {
+    return `${still.heard[lang]}  →  ${still.done[lang]} ✓`;
+  }
+  const first = still.items[0];
+  if (!first) return undefined;
+  const daily = ((first.price - (first.salePrice ?? 0)) / Math.max(first.days, 1)).toFixed(2);
+  return `${first.name[lang].toUpperCase()} · ${t.itemsStill.status[first.status].toUpperCase()} · ${t.itemsStill.days(first.days).toUpperCase()} · ¥${daily}${t.itemsStill.perDay.toUpperCase()}`;
+}
+
+/** 组装公开亮相的系列产品列表与未公开片单预留数 */
+const activeProducts: OpeningProductItem[] = filmProducts.map((p, idx) => {
+  const mark = productMarks[p.slug];
+  return {
+    slug: p.slug,
+    codename: p.codename,
+    accent: p.accent,
+    linesStyle: p.page.theme?.lines ?? 'fine',
+    sdfShape: p.slug === 'yadoa' ? 1.0 : p.slug === 'yadoi' ? 2.0 : idx % 2 === 0 ? 1.0 : 2.0,
+    name: p.name[lang],
+    status: `${t.status[p.status].toUpperCase()} · ${p.platform}`,
+    logline: p.logline?.[lang] ?? '',
+    stillFlash: formatStillFlash(p),
+    mark: mark
+      ? {
+          paths: mark.paths.map((pt) => pt.d),
+          wipe: mark.wipe,
+          wipeAxis: mark.wipeAxis,
+        }
+      : undefined,
+  };
+});
+
+const reservedCount = SLATE_PUBLIC ? 0 : PRODUCTS.filter((p) => !p.page && p.status !== 'now-showing').length;
+
+const payload: OpeningPayload = {
+  lang,
+  durations: OPENING_DURATIONS,
+  reservedCount,
+  faviconPath,
+  sigStrokes,
+  hobbyPaths,
+  hobbies: hobbies.map((h) => h.title[lang].toUpperCase()),
+  products: activeProducts,
+  ui: {
+    soundOn: t.opening.soundOn,
+    soundOff: t.opening.soundOff,
+    skipBtn: t.opening.skipBtn,
+  },
+};
 ---
 
-<div class="opening" data-opening-overlay aria-hidden="true">
-  <div class="bar bar--top"></div>
-  <div class="bar bar--bottom"></div>
-  <div class="title">
-    <Signature draw class="sig" />
-    <p class="meta credit">{t.opening.credit}</p>
+<div class="opening" data-opening-overlay data-opening-payload={JSON.stringify(payload)}>
+  {/* WebGL2 全画幅舞台：五幕播完后直接常驻为首页第一屏 */}
+  <div class="opening__stage" data-opening-stage></div>
+
+  {/* 隐藏的几何测量辅助节点：供第一幕计算手写签名实时弧长与珊瑚橙笔尖切线 */}
+  <svg class="opening__sig-helper" width="0" height="0" viewBox="0 0 412 305">
+    {sigStrokes.map((d, i) => <path data-sig-p={i} d={d} />)}
+  </svg>
+
+  {/* 底部精密取景器控制条：幕间刻度进度、时间码、声音开关与跳过入口 */}
+  <div class="opening__controls" data-opening-controls>
+    <span class="meta opening__hint">{t.opening.skip}</span>
+
+    <div class="opening__scrubber">
+      <div class="opening__track">
+        <div class="opening__fill" data-opening-fill></div>
+      </div>
+      <div class="opening__ticks" data-opening-ticks></div>
+    </div>
+
+    <span class="meta opening__time" data-opening-time>00.00s / 15.00s</span>
+
+    <button class="meta opening__btn" type="button" data-opening-mute>
+      {t.opening.soundOff}
+    </button>
+    <button class="meta opening__btn opening__btn--skip" type="button" data-opening-skip>
+      {t.opening.skipBtn} →
+    </button>
   </div>
-  <p class="meta skip">{t.opening.skip}</p>
 </div>
+
+<script>
+  import { mountOpeningMotion } from '@/scripts/openingMotion';
+
+  const overlay = document.querySelector<HTMLElement>('[data-opening-overlay]');
+  if (overlay) mountOpeningMotion(overlay);
+</script>
 
 <style>
   .opening {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    cursor: pointer;
-    animation: opening-done 0s linear 4.6s forwards;
-  }
-
-  :global(:root[data-opening='skip']) .opening:not(.is-leaving) {
-    display: none;
-  }
-
-  /* 中途跳过：整体淡出 */
-  .opening.is-leaving {
-    pointer-events: none;
-    animation: leave 0.6s var(--ease-pen) forwards;
-  }
-
-  @keyframes leave {
-    to {
-      opacity: 0;
-      visibility: hidden;
-    }
-  }
-
-  @keyframes opening-done {
-    to {
-      visibility: hidden;
-      pointer-events: none;
-    }
-  }
-
-  /* 两块黑幕各占半屏，开幕时只位移（transform），停在遮幅高度 --lb */
-  .bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 50.5svh;
-    background: var(--bg-deep);
-    will-change: transform;
-  }
-
-  .bar--top {
-    top: 0;
-    animation: open-top 1.5s var(--ease-film) 3.1s forwards;
-  }
-
-  .bar--bottom {
-    bottom: 0;
-    animation: open-bottom 1.5s var(--ease-film) 3.1s forwards;
-  }
-
-  @keyframes open-top {
-    to {
-      transform: translate3d(0, calc(var(--lb) - 50.5svh), 0);
-    }
-  }
-
-  @keyframes open-bottom {
-    to {
-      transform: translate3d(0, calc(50.5svh - var(--lb)), 0);
-    }
-  }
-
-  .title {
     position: absolute;
     inset: 0;
+    z-index: 1;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: clamp(28px, 4svh, 44px);
-    animation: title-out 0.5s var(--ease-pen) 3s forwards;
+    background: var(--bg);
+    user-select: none;
   }
 
-  @keyframes title-out {
-    to {
-      opacity: 0;
-      transform: scale(0.985);
-    }
+  :global(:root[data-opening='active']) .opening {
+    cursor: pointer;
   }
 
-  .title :global(.sig) {
-    width: clamp(132px, 15vw, 210px);
-    color: var(--ink);
-    --sig-start: 0.3s;
+  .opening__stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
   }
 
-  .credit {
-    color: var(--ink-2);
-    letter-spacing: 0.42em;
-    opacity: 0;
-    animation: credit-in 1.1s var(--ease-film) 2s forwards;
+  .opening__stage :global(.opening__canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
-  @keyframes credit-in {
-    to {
-      opacity: 1;
-      letter-spacing: 0.3em;
-    }
-  }
-
-  .skip {
+  .opening__sig-helper {
     position: absolute;
-    left: 50%;
-    bottom: var(--hud-inset);
-    translate: -50% 0;
-    color: var(--ink-4);
-    letter-spacing: 0.2em;
     opacity: 0;
-    animation:
-      skip-in 0.8s ease 1.2s forwards,
-      title-out 0.4s ease 3s forwards;
+    pointer-events: none;
   }
 
-  @keyframes skip-in {
-    to {
-      opacity: 1;
+  .opening__controls {
+    position: absolute;
+    left: var(--hud-inset);
+    right: var(--hud-inset);
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    cursor: default;
+    transition:
+      opacity 0.45s var(--ease-film),
+      transform 0.45s var(--ease-film),
+      visibility 0.45s;
+  }
+
+  /* 收束定格为首页第一屏后，底部播放控制条优雅退场，舞台本身保留常驻 */
+  :global(:root:not([data-opening='active'])) .opening__controls {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, 10px, 0);
+  }
+
+  .opening__hint {
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  .opening__scrubber {
+    position: relative;
+    flex: 1;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    min-width: 60px;
+  }
+
+  .opening__track {
+    width: 100%;
+    height: 2px;
+    background: var(--line-strong);
+    overflow: hidden;
+  }
+
+  .opening__fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--brand), var(--glacier));
+  }
+
+  .opening__ticks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .opening__ticks :global(.opening__tick) {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    width: 1px;
+    background: var(--ink-3);
+  }
+
+  .opening__time {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .opening__btn {
+    padding: 5px 10px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .opening__btn:hover {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--bg-deep);
+  }
+
+  .opening__btn.is-on {
+    border-color: var(--glacier);
+    color: var(--glacier);
+  }
+
+  .opening__btn--skip {
+    border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+    color: var(--brand);
+  }
+
+  @media (max-width: 720px) {
+    .opening__hint,
+    .opening__time {
+      display: none;
     }
   }
 </style>

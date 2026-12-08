@@ -29,7 +29,7 @@ const en = {
   site: {
     title: 'Yado — A Yado Production',
     description:
-      'Yado, AI developer. A personal site told in chapters: the person, the yado series of apps, and more to come.',
+      'Yado, indie developer. A personal site told in chapters: the person, the yado series of apps, and more to come.',
   },
   hud: {
     home: 'Yado — home',
@@ -42,6 +42,10 @@ const en = {
   opening: {
     credit: 'A Yado Production',
     skip: 'Click anywhere to skip',
+    replay: 'Play reel',
+    soundOn: 'Sound: On',
+    soundOff: 'Sound: Off',
+    skipBtn: 'Skip',
   },
   scenes: {
     manifesto: 'Manifesto',
@@ -58,7 +62,7 @@ const en = {
   },
   hero: {
     lines: ['Hard problems,', 'solved with', '<em>restraint</em>.'],
-    lede: "I'm Yado, an AI front-end engineer. I'd rather get every interaction right than change the world. Here's the person, the work, and whatever comes next.",
+    lede: "I'm Yado, an indie developer. I'd rather get every interaction right than change the world. Here's the person, the work, and whatever comes next.",
     scroll: 'Scroll',
   },
   chapters: {
@@ -71,7 +75,7 @@ const en = {
     back: 'Back to the start',
   },
   about: {
-    labels: { identity: 'Identity', job: 'Day job', making: 'Making', contact: 'Contact' },
+    labels: { identity: 'Identity', making: 'Making', contact: 'Contact' },
     still: 'Still',
   },
   works: {
@@ -151,7 +155,7 @@ const en = {
 const zh: typeof en = {
   site: {
     title: 'Yado — 芽豆出品',
-    description: 'Yado，AI 开发。一个分章节的个人站：人物、芽豆系列作品，以及之后的更多。',
+    description: 'Yado，独立开发。一个分章节的个人站：人物、芽豆系列作品，以及之后的更多。',
   },
   hud: {
     home: 'Yado — 首页',
@@ -164,6 +168,10 @@ const zh: typeof en = {
   opening: {
     credit: '芽豆出品 · A Yado Production',
     skip: '点击任意处跳过',
+    replay: '重播片头',
+    soundOn: '声音：开',
+    soundOff: '声音：关',
+    skipBtn: '跳过',
   },
   scenes: {
     manifesto: '主张',
@@ -180,7 +188,7 @@ const zh: typeof en = {
   },
   hero: {
     lines: ['用最<em>克制</em>的方式，', '解决最复杂的问题。'],
-    lede: '我是 Yado，AI 前端工程师。比起改变世界，我更在乎把每一个交互打磨到位。这里有我这个人、我做的东西，以及之后的更多。',
+    lede: '我是 Yado，独立开发者。比起改变世界，我更在乎把每一个交互打磨到位。这里有我这个人、我做的东西，以及之后的更多。',
     scroll: '向下',
   },
   chapters: {
@@ -193,7 +201,7 @@ const zh: typeof en = {
     back: '回到开头',
   },
   about: {
-    labels: { identity: '身份', job: '在职', making: '在做', contact: '联系' },
+    labels: { identity: '身份', making: '在做', contact: '联系' },
     still: '剧照',
   },
   works: {

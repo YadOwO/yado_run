@@ -1,45 +1,49 @@
 /**
  * 设计令牌：全站唯一的颜色、字体、节奏来源。
- * 片框永远是黑白的；颜色只由产品场景通过 --accent 带进来。
+ * 视觉基调与开场动态图形（Kinetic Monolith）统一：黑曜石深场、暖粉笔白墨色、CAD 精密线框与品牌珊瑚橙准星点缀；
+ * 进入产品场景时，主强调色由产品的 --accent 接管。
  */
 :root {
   color-scheme: dark;
 
-  /* 暗场 */
-  --bg: #0a0a0b;
-  --bg-raise: #111113;
-  --bg-deep: #050506;
+  /* 黑曜石暗场（与开场 Showreel 的 --obsidian / --bg-deep 对齐） */
+  --bg: #070709;
+  --bg-raise: #0f1014;
+  --bg-deep: #040405;
 
-  /* 暖白：接近芽豆资产的纸色，不用纯白 */
-  --ink: #ece8e1;
-  --ink-2: rgb(236 232 225 / 0.64);
-  --ink-3: rgb(236 232 225 / 0.4);
-  --ink-4: rgb(236 232 225 / 0.2);
-  --line: rgb(236 232 225 / 0.1);
+  /* 暖粉笔白：高反差建筑感纸墨色，不用刺眼纯白 */
+  --ink: #f4f1ea;
+  --ink-2: rgb(244 241 234 / 0.68);
+  --ink-3: rgb(244 241 234 / 0.44);
+  --ink-4: rgb(244 241 234 / 0.22);
+  --line: rgb(244 241 234 / 0.13);
+  --line-strong: rgb(244 241 234 / 0.26);
 
-  /* 默认强调色就是墨色本身；产品场景覆盖它 */
+  /* 品牌签名色（仅用于全局取景器的微准星、笔尖与刻度点缀）；场景强调色仍由 --accent 控制 */
+  --brand: #f0674c;
+  --glacier: #b9d9f0;
   --accent: var(--ink);
 
-  /* 字体：衬线做主角，等宽做元信息，正文交给系统 */
+  /* 字体：衬线做主角，等宽做工程遥测元信息，正文交给系统 */
   --font-display: 'Instrument Serif', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* 字号 */
-  --fs-hero: clamp(3rem, 7.4vw, 8.25rem);
+  --fs-hero: clamp(3.125rem, 7.6vw, 8.5rem);
   --fs-title: clamp(2.5rem, 5.6vw, 6rem);
   --fs-h2: clamp(1.75rem, 3.2vw, 3rem);
   --fs-lede: clamp(1rem, 1.25vw, 1.1875rem);
   --fs-body: 1rem;
   --fs-meta: 0.6875rem;
 
-  /* 镜头节奏：慢、有分量、不回弹 */
+  /* 镜头节奏：干脆利落的机械阻尼，不拖泥带水 */
   --ease-film: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-pen: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-cut: 0.45s;
-  --dur-move: 1.2s;
-  --dur-reveal: 1.4s;
+  --dur-cut: 0.42s;
+  --dur-move: 1.1s;
+  --dur-reveal: 1.25s;
 
   /* 版式 */
   --gutter: clamp(20px, 4.5vw, 64px);
@@ -49,8 +53,8 @@
   /* 宽银幕遮幅：横屏按 2.39:1 计算，竖屏用细边 */
   --lb: clamp(32px, calc((100svh - 100vw / 2.39) / 2), 18svh);
 
-  /* 片头之后正片元素的入场延迟；跳过片头时设为 0 */
-  --intro-delay: 3.3s;
+  /* 片头播放完或跳过后立即归零；非首页默认 data-opening="skip" */
+  --intro-delay: 0.1s;
 }
 
 @media (orientation: portrait) {
@@ -81,7 +85,8 @@
   --ink-3: color-mix(in srgb, var(--ink) 40%, transparent);
   --ink-4: color-mix(in srgb, var(--ink) 20%, transparent);
   /* App 的账本细线比片框的细线略重，手绘的起伏才看得出来 */
-  --line: color-mix(in srgb, var(--ink) 13%, transparent);
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 28%, transparent);
 
   /* 和 App 一样用系统衬线（Apple 设备上是 New York）；中文落到思源宋体 */
   --font-display: ui-serif, 'New York', 'Iowan Old Style', Georgia, 'Noto Serif SC', 'Songti SC', 'STSong', serif;

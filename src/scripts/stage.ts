@@ -68,6 +68,7 @@ function renderTimecode() {
   if (!timecode) return;
   const max = root.scrollHeight - window.innerHeight;
   const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  root.style.setProperty('--scroll-p', progress.toFixed(4));
   const frames = Math.round(progress * runtime * FPS);
   const f = frames % FPS;
   const s = Math.floor(frames / FPS) % 60;
@@ -87,8 +88,8 @@ window.addEventListener(
 );
 renderTimecode();
 
-/* ---------- 4. 跳过片头 ---------- */
-const opening = document.querySelector<HTMLElement>('[data-opening-overlay]');
+/* ---------- 4. 跳过片头（仅用于未搭载 WebGL 引擎的静态降级片头） ---------- */
+const opening = document.querySelector<HTMLElement>('[data-opening-overlay]:not([data-opening-payload])');
 
 if (opening && root.dataset.opening !== 'skip') {
   const events = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const;

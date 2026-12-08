@@ -16,8 +16,9 @@ import VoiceStill from '@/components/product/VoiceStill.astro';
 import InkBox from '@/components/ink/InkBox.astro';
 import InkRule from '@/components/ink/InkRule.astro';
 import { blobPath } from '@/components/ink/handDrawn';
+import { legalEntries, legalPath } from '@/data/legal';
 import { nextWithPage, productPath, type Product, type ProductPage } from '@/data/products';
-import { href, otherLang, strings, type Lang } from '@/i18n';
+import { contact, href, otherLang, strings, type Lang } from '@/i18n';
 
 interface Props {
   lang: Lang;
@@ -41,6 +42,10 @@ const listed = page.highlights.map((h, i) => ({ h, i })).slice(staged ? 1 : 0);
 const next = nextWithPage(product);
 const nextHref = href(lang, next ? productPath(next) : '/works/#slate');
 const nextTitle = next ? next.name[lang] : t.product.nextTba;
+
+/** 隐私政策：内容集合里已有对应语言文档时直接链过去，否则标注上架时提供 */
+const hasPrivacy = (await legalEntries(lang)).some(({ ref }) => ref.app === product.slug && ref.doc === 'privacy');
+const privacyHref = hasPrivacy ? href(lang, legalPath(product.slug, 'privacy')) : undefined;
 
 const specs = [
   { label: t.product.specs.platform, value: product.platform, mono: true },
@@ -71,9 +76,13 @@ const specs = [
           <h1 class="display name" data-enter-lines>
             <span class="mask-line"><span style="--i:1">{product.name[lang]}</span></span>
           </h1>
-          {hand && <InkRule hand heavy seed={`${product.slug}-title`} class="title-rule" />}
+          {hand ? (
+            <InkRule hand heavy seed={`${product.slug}-title`} class="title-rule" />
+          ) : (
+            <i class="fine-title-rule" aria-hidden="true" data-enter style="--i:1" />
+          )}
           <p class="meta case" data-enter style="--i:2">
-            {t.product.originalTitle} {product.name[other]} · {product.codename}
+            {t.product.originalTitle} {product.name[other]} // {product.codename}
           </p>
         </div>
         <div class="hero__side">
@@ -90,7 +99,7 @@ const specs = [
     </section>
 
     <!-- 02 规格：像影片的技术参数表 -->
-    <section class="specs" data-scene="02" data-scene-label={t.scenes.specs}>
+    <section class="specs" data-scene="02" data-scene-label={t.scenes.specs} data-scene-accent={product.accent}>
       <InkRule hand={hand} heavy seed={`${product.slug}-specs`} />
       <dl>
         {
@@ -151,8 +160,8 @@ const specs = [
     </section>
 
     <!-- 04 幕后 -->
-    <section class="behind" data-scene="04" data-scene-label={t.scenes.behind}>
-      <p class="meta" data-reveal>{t.product.behind}</p>
+    <section class="behind" data-scene="04" data-scene-label={t.scenes.behind} data-scene-accent={product.accent}>
+      <p class="meta behind__kicker" data-reveal>// {t.product.behind}</p>
       <h2 class="display behind__title" data-reveal-lines>
         <span class="mask-line"><span>{page.behind.title[lang]}</span></span>
       </h2>
@@ -177,11 +186,26 @@ const specs = [
         }
         <ul class="release__links" data-reveal style="--i:3">
           <li>
-            <span>{t.product.privacy}</span><span class="meta">{t.product.atLaunch}</span>
+            {
+              privacyHref ? (
+                <a class="release__link" href={privacyHref}>
+                  <span>{t.product.privacy}</span>
+                  <span class="meta release__arrow" aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <>
+                  <span>{t.product.privacy}</span>
+                  <span class="meta">{t.product.atLaunch}</span>
+                </>
+              )
+            }
             <InkRule hand={hand} seed={`${product.slug}-privacy`} class="link__rule" />
           </li>
           <li>
-            <span>{t.product.support}</span><span class="meta">{t.product.atLaunch}</span>
+            <a class="release__link" href={`mailto:${contact.email}`}>
+              <span>{t.product.support}</span>
+              <span class="meta">{contact.email}</span>
+            </a>
             <InkRule hand={hand} seed={`${product.slug}-support`} class="link__rule" />
           </li>
         </ul>
@@ -243,10 +267,18 @@ const specs = [
     font-size: var(--fs-title);
   }
 
-  /* 标题下的一道重墨线（App 里日期标题下的那条） */
+  /* 标题下的一道重墨线（App 里日期标题下的那条）；直细线主题则配冰川锐线 */
   .titles > :global(.title-rule) {
     max-width: 26rem;
     margin-top: -4px;
+  }
+
+  .fine-title-rule {
+    display: block;
+    width: min(22rem, 100%);
+    height: 2px;
+    margin-top: -2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
   }
 
   .hero__side {
@@ -277,13 +309,33 @@ const specs = [
   .specs dl {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 2fr);
+    border-bottom: 1px solid var(--line);
   }
 
   .spec {
     display: flex;
     flex-direction: column;
     gap: 14px;
-    padding: 22px 20px 0 0;
+    padding: 24px 20px 26px 0;
+  }
+
+  .spec:not(:first-child) {
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
+  }
+
+  .spec dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-3);
+  }
+
+  .spec dt::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: var(--accent);
   }
 
   dd {
@@ -416,6 +468,20 @@ const specs = [
     grid-column: 1 / span 1;
   }
 
+  /* 直细线主题（yadoI）：编号框进精密冰川线框方印 */
+  .product:not(.product--hand) .no {
+    justify-self: start;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+
   /* 手绘：编号写在一块随手涂出的墨色底上 */
   .product--hand .no {
     position: relative;
@@ -458,11 +524,14 @@ const specs = [
     grid-template-columns: repeat(12, 1fr);
     column-gap: var(--gutter);
     row-gap: 28px;
-    padding: clamp(64px, 12svh, 140px) var(--gutter);
+    margin: 0 var(--gutter);
+    padding: clamp(64px, 12svh, 140px) 0;
+    border-top: 1px solid var(--line);
   }
 
-  .behind > .meta {
+  .behind__kicker {
     grid-column: 1 / -1;
+    color: var(--accent);
   }
 
   .behind__title {
@@ -522,10 +591,28 @@ const specs = [
     position: relative;
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     gap: 24px;
     padding: 16px 0;
     color: var(--ink-2);
     max-width: 30rem;
+  }
+
+  .release__link {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    transition: color 0.35s var(--ease-film);
+  }
+
+  .release__link:hover {
+    color: var(--ink);
+  }
+
+  .release__link:hover .release__arrow {
+    color: var(--accent);
   }
 
   .release__links li > :global(.link__rule) {
@@ -606,7 +693,16 @@ const specs = [
 
     .specs dl {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: 28px;
+      row-gap: 0;
+    }
+
+    .spec:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .spec:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
     }
 
     .spec:last-child {

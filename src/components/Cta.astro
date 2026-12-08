@@ -1,10 +1,8 @@
 ---
 /**
- * 入口：全站「这里可以点」的统一样子。一个圆圈里的箭头，后面跟一行字。
- * 箭头每隔几秒自己往前走一格，圆圈外荡开一圈，不用悬停也看得出能点；悬停时圆圈填实。
- * quiet：同一处的次要入口，不自己动，只在悬停时走一格，免得两个一起抢。
- * 不传 href 时渲染成 span：放在整块可点的链接里当它的箭头（下一章、产品页的「下一部」），不写字就只有圆圈。
- * 大小用 --cta-size 调。
+ * 建筑准星式动作入口（CTA）：全站「这里可以点」的统一样式。
+ * 方正的精密取景靶标框 + 双箭头推进轨道，每隔几秒自动向前推进一格并荡开一圈雷达波纹；
+ * 悬停时强调色或粉笔白从左往右利落铺满，与开场 Showreel 的机械几何质感呼应。
  */
 interface Props {
   href?: string;
@@ -36,7 +34,8 @@ const hasLabel = Astro.slots.has('default');
 
 <style>
   .cta {
-    --cta-size: 44px;
+    --cta-size: 42px;
+    --cta-fill: var(--accent, var(--ink));
     display: inline-flex;
     align-items: center;
     gap: 14px;
@@ -44,8 +43,8 @@ const hasLabel = Astro.slots.has('default');
   }
 
   .cta--quiet {
-    --cta-size: 34px;
-    gap: 12px;
+    --cta-size: 32px;
+    gap: 11px;
     color: var(--ink-2);
   }
 
@@ -59,38 +58,38 @@ const hasLabel = Astro.slots.has('default');
     font-size: calc(var(--cta-size) * 0.36);
     line-height: 1;
     isolation: isolate;
+    background: color-mix(in srgb, var(--bg-raise) 70%, transparent);
   }
 
-  /* 圆圈 */
+  /* 建筑方框与悬停填充层 */
   .btn::before,
   .btn::after,
   .ping {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: 50%;
   }
 
   .btn::before {
-    border: 1px solid currentColor;
-    opacity: 0.55;
+    border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
+    transition: border-color 0.45s var(--ease-film);
   }
 
-  /* 悬停时从中心填实 */
+  /* 悬停时从左往右干脆铺满 */
   .btn::after {
     z-index: -1;
-    background: currentColor;
-    transform: scale(0);
-    transition: transform 0.6s var(--ease-film);
+    background: var(--cta-fill);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.48s var(--ease-film);
   }
 
-  /* 荡开的那一圈 */
+  /* 荡开的准星脉冲框 */
   .ping {
-    border: 1px solid currentColor;
+    border: 1px solid color-mix(in srgb, var(--cta-fill) 65%, transparent);
     opacity: 0;
   }
 
-  /* 箭头：两支首尾相接，往右走一格后看起来还是原样，可以一直循环 */
   .clip {
     width: 1.5em;
     overflow: hidden;
@@ -109,12 +108,14 @@ const hasLabel = Astro.slots.has('default');
 
   .label {
     color: inherit;
-    transition: transform 0.6s var(--ease-film);
+    transition:
+      transform 0.5s var(--ease-film),
+      color 0.4s var(--ease-film);
   }
 
-  /* 主入口的字比片框上的小字大一号 */
   .cta:not(.cta--quiet) .label {
     font-size: 0.8125rem;
+    letter-spacing: 0.18em;
   }
 
   .cta:not(.cta--quiet) .track {
@@ -143,11 +144,11 @@ const hasLabel = Astro.slots.has('default');
     }
     16% {
       transform: none;
-      opacity: 0.7;
+      opacity: 0.65;
     }
     62%,
     100% {
-      transform: scale(1.7);
+      transform: scale(1.42);
       opacity: 0;
     }
   }
@@ -158,24 +159,29 @@ const hasLabel = Astro.slots.has('default');
     }
   }
 
-  /* 悬停（自己是链接，或者外面那一整块是链接）、键盘聚焦 */
+  .cta:is(:hover, :focus-visible) .btn::before,
+  :global(a:is(:hover, :focus-visible)) .cta .btn::before {
+    border-color: var(--cta-fill);
+  }
+
   .cta:is(:hover, :focus-visible) .btn::after,
   :global(a:is(:hover, :focus-visible)) .cta .btn::after {
-    transform: none;
+    transform: scaleX(1);
   }
 
   .cta:is(:hover, :focus-visible) .clip,
   :global(a:is(:hover, :focus-visible)) .cta .clip {
-    color: var(--bg);
+    color: var(--bg-deep);
   }
 
   .cta--quiet:is(:hover, :focus-visible) .track {
-    animation: cta-step-once 0.6s var(--ease-film);
+    animation: cta-step-once 0.55s var(--ease-film);
   }
 
   @media (hover: hover) {
     .cta:hover .label {
-      transform: translateX(4px);
+      transform: translateX(5px);
+      color: var(--ink);
     }
   }
 </style>

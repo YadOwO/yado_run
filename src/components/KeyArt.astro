@@ -63,8 +63,8 @@ const art = mark && markInstance(mark, `${product.slug}-${variant}`);
   <span class="crop crop--tr" aria-hidden="true"></span>
   <span class="crop crop--bl" aria-hidden="true"></span>
   <span class="crop crop--br" aria-hidden="true"></span>
-  <span class="label label--tl meta case" aria-hidden="true">{product.codename} — {product.year}</span>
-  <span class="label label--br meta case" aria-hidden="true">{product.platform}</span>
+  <span class="label label--tl meta case" aria-hidden="true">// {product.codename} · {product.year}</span>
+  <span class="label label--br meta case" aria-hidden="true">[ {product.platform} ]</span>
 </div>
 
 <style>
@@ -72,13 +72,14 @@ const art = mark && markInstance(mark, `${product.slug}-${variant}`);
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    background: #0d0c0c;
+    background: var(--bg);
     contain: paint;
   }
 
   .keyart--panel,
   .keyart--thumb {
     aspect-ratio: 2.39 / 1;
+    border: 1px solid var(--line);
   }
 
   .keyart--poster {
@@ -191,12 +192,12 @@ const art = mark && markInstance(mark, `${product.slug}-${variant}`);
     transition: transform 1s var(--ease-pen) 0.55s;
   }
 
-  /* 取景框的四角裁切线 */
+  /* 取景框的四角裁切线：带产品强调色准星感 */
   .crop {
     position: absolute;
-    width: 14px;
-    height: 14px;
-    border-color: var(--ink-4);
+    width: 16px;
+    height: 16px;
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--ink-4));
     border-style: solid;
     border-width: 0;
   }

@@ -62,13 +62,17 @@ img {
   max-width: 100%;
 }
 
+html[data-opening='active'] {
+  overflow: hidden;
+}
+
 ::selection {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--brand);
+  color: var(--bg-deep);
 }
 
 :focus-visible {
-  outline: 1px solid var(--ink-2);
+  outline: 1px solid var(--brand);
   outline-offset: 4px;
 }
 
@@ -135,15 +139,16 @@ img {
   white-space: nowrap;
 }
 
-/* 行内的文字链接：一直带着整条下划线，看得出能点；悬停时线变实。单独成块的入口用 Cta 组件 */
+/* 行内的文字链接：一直带着工程细下划线，看得出能点；悬停时强调色或实线从左往右扫过 */
 .link {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
-  padding-bottom: 6px;
+  padding-bottom: 5px;
 }
 
+.link::before,
 .link::after {
   content: '';
   position: absolute;
@@ -151,14 +156,27 @@ img {
   right: 0;
   bottom: 0;
   height: 1px;
+}
+
+.link::before {
   background: currentColor;
-  opacity: 0.45;
-  transition: opacity 0.6s var(--ease-film);
+  opacity: 0.32;
+}
+
+.link::after {
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.55s var(--ease-film);
+}
+
+[data-theme='app'] .link::after {
+  background: var(--accent);
 }
 
 .link:hover::after,
 .link:focus-visible::after {
-  opacity: 1;
+  transform: scaleX(1);
 }
 
 /* ---------- 入场：只在有 JS 时隐藏，保证无 JS 也能看到全部内容 ---------- */
@@ -310,17 +328,42 @@ img {
   }
 }
 
-/* ---------- 胶片颗粒与暗角：盖在一切之上，统一“调色” ---------- */
+/* ---------- CAD 建筑网格、胶片颗粒与黑曜石暗角 ---------- */
+.cad-backdrop,
 .grain,
 .vignette {
   position: fixed;
   pointer-events: none;
+}
+
+/* 底层精密 CAD 蓝图细网格：仅在暗场背景里隐约浮现，赋予黑曜石空间刻度感，零 GPU 动画开销 */
+.cad-backdrop {
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ink) 3.4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 3.4%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center center;
+  mask-image: radial-gradient(ellipse 88% 78% at 50% 48%, #000 18%, rgb(0 0 0 / 0.45) 62%, transparent 100%);
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.grain,
+.vignette {
   z-index: 80;
 }
 
 .vignette {
   inset: 0;
-  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+  background:
+    radial-gradient(95% 75% at 50% 0%, color-mix(in srgb, var(--brand) 3.5%, transparent), transparent 62%),
+    radial-gradient(120% 92% at 50% 46%, transparent 52%, rgb(0 0 0 / 0.64) 100%);
 }
 
 .grain {

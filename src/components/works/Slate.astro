@@ -26,6 +26,7 @@ const headingLines = t.slate.count(count);
   count > 0 && (
     <section class="slate" id="slate" data-scene="03" data-scene-label={t.scenes.slate}>
       <div class="intro">
+        <p class="meta section-no" data-reveal>03 // {t.scenes.slate}</p>
         <h2 class="display heading" data-reveal-lines>
           {headingLines.map((line, i) => (
             <span class="mask-line">
@@ -33,7 +34,7 @@ const headingLines = t.slate.count(count);
             </span>
           ))}
         </h2>
-        <p class="meta" data-reveal style="--i:2">
+        <p class="meta note-badge" data-reveal style="--i:2">
           {t.slate.note}
         </p>
       </div>
@@ -50,7 +51,7 @@ const headingLines = t.slate.count(count);
                 style={`--accent:${product.accent};${product.page.theme ? themeVars(product.page.theme) : ''}`}
               >
                 <KeyArt product={product} variant="poster" />
-                <span class="meta no">No.{pad(i + 2)}</span>
+                <span class="meta case no">NO.{pad(i + 2)} // {product.codename}</span>
                 <span class="credit">
                   <span class="credit__titles">
                     <StatusChip status={product.status} lang={lang} />
@@ -60,10 +61,11 @@ const headingLines = t.slate.count(count);
                 </span>
               </a>
             ) : (
-              <div class="poster">
-                <span class="meta no">No.{pad(i + 2)}</span>
+              <div class="poster poster--reserved">
+                <span class="meta no">NO.{pad(i + 2)} // TBA</span>
+                <i class="crosshair" aria-hidden="true">+</i>
                 <span class="untitled display">{t.slate.untitled}</span>
-                <span class="meta status">{t.slate.slot}</span>
+                <span class="meta status"><i class="status__dot" aria-hidden="true"></i>{t.slate.slot}</span>
               </div>
             )}
           </li>
@@ -88,11 +90,22 @@ const headingLines = t.slate.count(count);
     grid-column: 1 / span 4;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .section-no {
+    color: var(--brand);
   }
 
   .heading {
     font-size: var(--fs-h2);
+  }
+
+  .note-badge {
+    padding: 5px 11px;
+    border: 1px dashed var(--line-strong);
+    color: var(--brand);
   }
 
   .slots {
@@ -107,10 +120,31 @@ const headingLines = t.slate.count(count);
     aspect-ratio: 2 / 3;
     border: 1px solid var(--line);
     background:
-      linear-gradient(180deg, rgb(236 232 225 / 0.025), transparent 40%),
+      linear-gradient(180deg, rgb(244 241 234 / 0.03), transparent 42%),
       var(--bg-raise);
     overflow: hidden;
-    transition: border-color 1s var(--ease-film);
+    transition: border-color 0.8s var(--ease-film);
+  }
+
+  /* 未公开的预留海报位：与开场 Showreel 第四幕同源的虚线 CAD 蓝图卡 */
+  .poster--reserved {
+    border-style: dashed;
+    border-color: var(--line-strong);
+    background:
+      linear-gradient(to right, color-mix(in srgb, var(--ink) 3%, transparent) 1px, transparent 1px) center / 36px 36px,
+      linear-gradient(to bottom, color-mix(in srgb, var(--ink) 3%, transparent) 1px, transparent 1px) center / 36px 36px,
+      color-mix(in srgb, var(--bg-raise) 65%, transparent);
+  }
+
+  .crosshair {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--ink-4);
   }
 
   /* 空白海报位：悬停时一道很淡的光扫过，像放映机在等片 */
@@ -118,13 +152,17 @@ const headingLines = t.slate.count(count);
     content: '';
     position: absolute;
     inset: -20% -60%;
-    background: linear-gradient(105deg, transparent 40%, rgb(236 232 225 / 0.05) 50%, transparent 60%);
+    background: linear-gradient(105deg, transparent 42%, rgb(244 241 234 / 0.06) 50%, transparent 58%);
     transform: translateX(-60%);
-    transition: transform 1.6s var(--ease-film);
+    transition: transform 1.4s var(--ease-film);
   }
 
   .slot:hover .poster {
-    border-color: var(--ink-4);
+    border-color: var(--ink-3);
+  }
+
+  .slot:hover .poster--reserved {
+    border-color: color-mix(in srgb, var(--brand) 55%, var(--line-strong));
   }
 
   .slot:hover .poster:not(.poster--open)::after {
@@ -183,14 +221,29 @@ const headingLines = t.slate.count(count);
 
   .no {
     position: absolute;
-    top: 18px;
-    left: 18px;
+    top: 16px;
+    left: 16px;
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    color: var(--ink-2);
   }
 
   .status {
     position: absolute;
-    left: 18px;
-    bottom: 18px;
+    left: 16px;
+    bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-3);
+  }
+
+  .status__dot {
+    width: 5px;
+    height: 5px;
+    background: var(--brand);
+    opacity: 0.75;
   }
 
   .untitled {

@@ -31,7 +31,7 @@ const label = chapter.title[lang];
   firstScene={`01 — ${label}`}
 >
   <TitleCard scene="01" label={label} cue={{ href: '#coming-soon', label: t.hero.scroll }}>
-    <p class="meta kicker" data-enter>{t.chapters.chapter}{chapterNo('works')} — {label}</p>
+    <p class="meta kicker" data-enter>// {t.chapters.chapter}{chapterNo('works')} — {label}</p>
     <h1 class="display title" data-enter-lines>
       <span class="mask-line"><span style="--i:1">{t.works.title}</span></span>
     </h1>
@@ -50,6 +50,7 @@ const label = chapter.title[lang];
 <style>
   .kicker {
     grid-column: 1 / -1;
+    color: var(--brand);
   }
 
   .title {
@@ -58,21 +59,34 @@ const label = chapter.title[lang];
   }
 
   .summary {
-    grid-column: 1 / span 5;
+    grid-column: 1 / span 6;
     align-self: end;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5em 1.6em;
+    gap: 10px;
   }
 
-  .summary li:not(:last-child)::after {
-    content: '·';
-    margin-left: 1.6em;
-    color: var(--ink-4);
+  .summary li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg-raise) 82%, transparent);
+    color: var(--ink-2);
+  }
+
+  .summary li::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: var(--brand);
   }
 
   .lede {
     grid-column: 8 / span 5;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
   }
 
   @media (max-width: 900px) {

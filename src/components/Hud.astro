@@ -1,10 +1,8 @@
 ---
 /**
- * 取景器式的四角信息：左上签名回首页（旁边是「返回」），右上语言，左下当前场景，右下时间码。
- * 场景名和时间码由 scripts/stage.ts 随滚动更新；手机上只留上面两个角。
- * 没有全站目录：去哪儿都靠页面里的入口（Cta）和每章结尾的「下一章」。
- * 「返回」只在首页以外的页面上有，而且要这个标签页里确实有上一页（也是本站的页面）才出现：
- * 从别处直接打开的页面没有可回的地方，就不显示。由 Base 里首帧之前的脚本判断，在 <html> 上标 data-back。
+ * CAD 电影取景器四角 HUD：
+ * 左上签名回首页（旁边是「返回」），右上「重播片头」与双语分段开关，左下当前场景遥测，右下录制灯与时间码；
+ * 四角辅以精密 L 型取景裁切线与底部滚动进度刻度线，与开场 Showreel 视觉语言一脉相承。
  */
 import Signature from './Signature.astro';
 import { href, strings, type Lang } from '@/i18n';
@@ -15,15 +13,25 @@ interface Props {
   path: string;
   /** 首屏场景，服务端先渲染，避免脚本运行前是空的 */
   firstScene: string;
+  /** 当前页是否挂载了开场短片（首页显示「重播片头」按钮） */
+  opening?: boolean;
 }
 
-const { lang, path, firstScene } = Astro.props;
+const { lang, path, firstScene, opening = false } = Astro.props;
 const t = strings[lang];
 ---
 
 <header class="hud">
+  {/* 四角 CAD 取景框准星折角 */}
+  <i class="reticle reticle--tl" aria-hidden="true"></i>
+  <i class="reticle reticle--tr" aria-hidden="true"></i>
+  <i class="reticle reticle--bl" aria-hidden="true"></i>
+  <i class="reticle reticle--br" aria-hidden="true"></i>
+
+  {/* 左上：手写签名（尺寸与位置严格对齐 Film.astro 的 film-dock 收束终点） */}
   <a class="corner tl home" href={href(lang, '/')} aria-label={t.hud.home}>
     <Signature />
+    <i class="reg-dot" aria-hidden="true"></i>
   </a>
 
   {
@@ -35,24 +43,39 @@ const t = strings[lang];
     )
   }
 
+  {/* 右上：片头重播按钮（仅首页）+ 建筑感双语切换器 */}
   <div class="corner tr">
+    {
+      opening && (
+        <button class="reel-btn meta" type="button" data-opening-replay>
+          <span class="play-tri" aria-hidden="true">▶</span>
+          <span>{t.opening.replay}</span>
+        </button>
+      )
+    }
     <nav class="lang meta" aria-label={t.hud.language}>
       <a href={href('en', path)} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
-      <span aria-hidden="true">/</span>
       <a href={href('zh', path)} hreflang="zh-CN" aria-current={lang === 'zh' ? 'true' : undefined}>中</a>
     </nav>
   </div>
 
+  {/* 左下：当前场景编号与名称 */}
   <p class="corner bl meta scene">
     <span class="sr-only">{t.hud.scene}</span>
-    <span class="sc">SC.</span><span data-hud-scene>{firstScene}</span>
+    <span class="sc">SC.</span>
+    <span class="sep" aria-hidden="true">//</span>
+    <span data-hud-scene>{firstScene}</span>
   </p>
 
+  {/* 右下：强调色录制灯 + SMPTE 时间码 */}
   <p class="corner br meta tc">
     <span class="sr-only">{t.hud.timecode}</span>
     <span class="rec" aria-hidden="true"></span>
     <span data-hud-timecode>00:00:00:00</span>
   </p>
+
+  {/* 底部取景器边缘的极细滚动进度尺 */}
+  <i class="progress" aria-hidden="true"></i>
 </header>
 
 <style>
@@ -61,10 +84,19 @@ const t = strings[lang];
     inset: 0;
     z-index: 70;
     pointer-events: none;
-    animation: hud-in 1.2s var(--ease-film) calc(var(--intro-delay) + 0.6s) both;
+    animation: hud-in 0.65s var(--ease-film) calc(var(--intro-delay) + 0.1s) both;
   }
 
-  /* 取景器上下两条柔和的暗带：内容从角标下面经过时淡出，不和角标打架；手机上底部角标隐藏，底部暗带也随之不画 */
+  /* 15 秒开场演进期间由画内动态 HUD 接管，收束定格为首屏时平滑交棒给真实 DOM HUD */
+  :global(:root[data-opening='active']) .hud {
+    opacity: 0;
+    animation: none;
+  }
+
+  :global(:root[data-opening='active']) .hud .corner {
+    pointer-events: none;
+  }
+
   .hud::before,
   .hud::after {
     content: '';
@@ -77,12 +109,22 @@ const t = strings[lang];
 
   .hud::before {
     top: 0;
-    background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 90%, transparent), color-mix(in srgb, var(--bg) 55%, transparent) 45%, transparent);
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--bg) 92%, transparent),
+      color-mix(in srgb, var(--bg) 56%, transparent) 46%,
+      transparent
+    );
   }
 
   .hud::after {
     bottom: 0;
-    background: linear-gradient(to top, color-mix(in srgb, var(--bg) 90%, transparent), color-mix(in srgb, var(--bg) 55%, transparent) 45%, transparent);
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--bg) 92%, transparent),
+      color-mix(in srgb, var(--bg) 56%, transparent) 46%,
+      transparent
+    );
   }
 
   @keyframes hud-in {
@@ -91,9 +133,49 @@ const t = strings[lang];
     }
   }
 
+  /* 四角 CAD 取景折角标尺 */
+  .reticle {
+    position: absolute;
+    z-index: 1;
+    width: 11px;
+    height: 11px;
+    border-color: var(--ink-4);
+    border-style: solid;
+    border-width: 0;
+    pointer-events: none;
+  }
+
+  .reticle--tl {
+    top: calc(var(--hud-inset) - 7px);
+    left: calc(var(--hud-inset) - 7px);
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+
+  .reticle--tr {
+    top: calc(var(--hud-inset) - 7px);
+    right: calc(var(--hud-inset) - 7px);
+    border-top-width: 1px;
+    border-right-width: 1px;
+  }
+
+  .reticle--bl {
+    bottom: calc(var(--hud-inset) - 7px);
+    left: calc(var(--hud-inset) - 7px);
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+  }
+
+  .reticle--br {
+    bottom: calc(var(--hud-inset) - 7px);
+    right: calc(var(--hud-inset) - 7px);
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+  }
+
   .corner {
     position: absolute;
-    z-index: 1; /* 盖在上下两条暗带之上；否则底部的 ::after 会把左下、右下两个角标压暗 */
+    z-index: 1;
     pointer-events: auto;
   }
 
@@ -106,6 +188,9 @@ const t = strings[lang];
   .tr {
     top: var(--hud-inset);
     right: var(--hud-inset);
+    display: flex;
+    align-items: center;
+    gap: 10px;
     view-transition-name: hud-lang;
   }
 
@@ -122,33 +207,49 @@ const t = strings[lang];
   }
 
   .home {
+    position: absolute;
     display: block;
     width: 46px;
     padding: 6px 0;
     color: var(--ink);
-    opacity: 0.9;
-    transition: opacity 0.6s var(--ease-film);
+    opacity: 0.92;
+    transition: opacity 0.5s var(--ease-film);
   }
 
   .home:hover {
     opacity: 1;
   }
 
-  /* 返回：紧挨着签名，和它一样高；默认不显示，<html> 上有 data-back 才出现 */
+  .reg-dot {
+    position: absolute;
+    right: -8px;
+    top: 6px;
+    width: 4px;
+    height: 4px;
+    background: var(--hud-accent, var(--brand));
+    transition: background-color 0.6s var(--ease-film);
+  }
+
+  /* 返回按钮：CAD 线框胶囊，有同源历史记录时显示 */
   .back {
     display: none;
     top: var(--hud-inset);
-    left: calc(var(--hud-inset) + 46px + clamp(8px, 1.4vw, 16px));
-    height: 46px;
+    left: calc(var(--hud-inset) + 46px + clamp(14px, 1.6vw, 22px));
+    height: 30px;
+    margin-top: 7px;
     align-items: center;
-    gap: 0.7em;
-    padding: 0 10px;
-    border: 0;
-    background: none;
+    gap: 0.65em;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     color: var(--ink-2);
     cursor: pointer;
     view-transition-name: hud-back;
-    transition: color 0.6s var(--ease-film);
+    transition:
+      color 0.4s var(--ease-film),
+      border-color 0.4s var(--ease-film);
   }
 
   :global(:root[data-back]) .back {
@@ -157,43 +258,109 @@ const t = strings[lang];
 
   .back:hover {
     color: var(--ink);
+    border-color: var(--ink-3);
   }
 
   .back .arrow {
-    transition: transform 0.6s var(--ease-film);
+    color: var(--hud-accent, var(--brand));
+    transition:
+      transform 0.5s var(--ease-film),
+      color 0.6s var(--ease-film);
   }
 
   @media (hover: hover) {
     .back:hover .arrow {
-      transform: translateX(-4px);
+      transform: translateX(-3px);
     }
   }
 
+  /* 重播开场短片按钮 */
+  .reel-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--line-strong);
+    background: color-mix(in srgb, var(--bg) 75%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--ink-2);
+    cursor: pointer;
+    transition:
+      color 0.3s ease,
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  .reel-btn .play-tri {
+    font-size: 0.58rem;
+    color: var(--brand);
+    transition: color 0.3s ease;
+  }
+
+  .reel-btn:hover {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--bg-deep);
+  }
+
+  .reel-btn:hover .play-tri {
+    color: var(--bg-deep);
+  }
+
+  /* 建筑分段式双语切换器 */
   .lang {
-    display: flex;
-    gap: 0.7em;
-    padding: 8px 0;
-    color: var(--ink-4);
+    display: inline-flex;
+    height: 28px;
+    border: 1px solid var(--line-strong);
+    background: color-mix(in srgb, var(--bg) 75%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .lang a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 9px;
     color: var(--ink-3);
-    transition: color 0.6s var(--ease-film);
+    letter-spacing: 0.08em;
+    transition:
+      color 0.3s ease,
+      background-color 0.3s ease;
   }
 
-  .lang a:hover,
-  .lang a[aria-current] {
+  .lang a + a {
+    border-left: 1px solid var(--line);
+  }
+
+  .lang a:hover {
     color: var(--ink);
+  }
+
+  .lang a[aria-current] {
+    background: var(--ink);
+    color: var(--bg-deep);
+    font-weight: 600;
   }
 
   .scene,
   .tc {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
     font-variant-numeric: tabular-nums;
-    color: var(--ink-3);
+    color: var(--ink-2);
   }
 
   .sc {
+    color: var(--hud-accent, var(--brand));
+    transition: color 0.6s var(--ease-film);
+  }
+
+  .sep {
     color: var(--ink-4);
+    letter-spacing: 0;
   }
 
   [data-hud-scene] {
@@ -209,23 +376,50 @@ const t = strings[lang];
   }
 
   .tc {
-    display: flex;
-    align-items: center;
-    gap: 0.8em;
+    gap: 0.75em;
   }
 
-  /* 录制灯：跟随当前场景的强调色 */
+  /* 录制指示点：默认珊瑚橙，进入产品场景跟随产品强调色 */
   .rec {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--hud-accent, var(--ink-3));
-    transition: background 0.8s var(--ease-film);
+    width: 6px;
+    height: 6px;
+    background: var(--hud-accent, var(--brand));
+    box-shadow: 0 0 10px color-mix(in srgb, var(--hud-accent, var(--brand)) 65%, transparent);
+    transition:
+      background-color 0.8s var(--ease-film),
+      box-shadow 0.8s var(--ease-film);
+  }
+
+  /* 底部取景框水平滚动刻度条 */
+  .progress {
+    position: absolute;
+    z-index: 1;
+    left: var(--hud-inset);
+    right: var(--hud-inset);
+    bottom: calc(var(--hud-inset) - 7px);
+    height: 1px;
+    background: var(--line);
+    pointer-events: none;
+  }
+
+  .progress::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin-top: -0.5px;
+    background: var(--hud-accent, var(--brand));
+    transform: scaleX(var(--scroll-p, 0));
+    transform-origin: left center;
+    transition: background-color 0.6s var(--ease-film);
   }
 
   @media (max-width: 640px) {
     .bl,
-    .br {
+    .br,
+    .reticle--bl,
+    .reticle--br,
+    .progress {
       display: none;
     }
 

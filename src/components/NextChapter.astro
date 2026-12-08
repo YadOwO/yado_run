@@ -1,7 +1,7 @@
 ---
 /**
- * 每一章的结尾：「下一章」。像片尾接下一集的预告，一整条可点；
- * 已经是最后一章时，改成「回到开头」（首页）。
+ * 每一章结尾的「下一章」建筑横幅门户：
+ * 配备四角 CAD 裁切折角与光束扫掠反馈；已经是最后一章时切为「回到开头」。
  */
 import Cta from '@/components/Cta.astro';
 import { chapterNo, chapterPath, nextChapter } from '@/data/chapters';
@@ -18,7 +18,7 @@ const { lang, slug, scene } = Astro.props;
 const t = strings[lang];
 const next = nextChapter(slug);
 const link = next ? href(lang, chapterPath(next)) : href(lang, '/');
-const kicker = next ? `${t.chapters.next} — ${t.chapters.chapter}${chapterNo(next.slug)}` : t.chapters.back;
+const kicker = next ? `${t.chapters.next} // ${t.chapters.chapter}${chapterNo(next.slug)}` : t.chapters.back;
 const title = next ? next.title[lang] : t.hud.prologue;
 ---
 
@@ -41,51 +41,77 @@ const title = next ? next.title[lang] : t.hud.prologue;
     grid-template-columns: 1fr auto;
     align-items: end;
     row-gap: 18px;
-    padding: clamp(28px, 5svh, 48px) 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    padding: clamp(32px, 5.5svh, 52px) clamp(24px, 3vw, 40px);
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(135deg, color-mix(in srgb, var(--brand) 4%, transparent), transparent 48%),
+      color-mix(in srgb, var(--bg-raise) 78%, transparent);
     overflow: hidden;
+    transition: border-color 0.6s var(--ease-film);
   }
 
-  /* 悬停时一道很淡的光从左扫到右 */
+  /* 左上与右下 CAD 准星角标 */
+  .band::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--brand);
+    transform: scaleY(0.28);
+    transform-origin: top center;
+    transition: transform 0.6s var(--ease-film);
+  }
+
+  /* 悬停时一道金属微光从左扫到右 */
   .band::after {
     content: '';
     position: absolute;
     inset: 0 -40%;
-    background: linear-gradient(100deg, transparent 40%, rgb(236 232 225 / 0.04) 50%, transparent 60%);
+    background: linear-gradient(100deg, transparent 42%, rgb(244 241 234 / 0.055) 50%, transparent 58%);
     transform: translateX(-60%);
-    transition: transform 1.6s var(--ease-film);
+    transition: transform 1.4s var(--ease-film);
     pointer-events: none;
   }
 
   .kicker {
     grid-column: 1 / -1;
+    color: var(--brand);
   }
 
   .title {
     font-size: var(--fs-title);
-    transition: transform 1s var(--ease-film);
+    transition: transform 0.8s var(--ease-film);
   }
 
   .band > :global(.go) {
-    --cta-size: clamp(48px, 5vw, 68px);
+    --cta-size: clamp(46px, 4.8vw, 64px);
+    --cta-fill: var(--brand);
     align-self: center;
-    /* 这一条是 overflow: hidden（要裁掉扫过去的光），右边留出荡开那一圈的位置 */
-    margin-right: calc(var(--cta-size) * 0.38);
-    transition: transform 1s var(--ease-film);
+    margin-right: calc(var(--cta-size) * 0.25);
+    transition: transform 0.8s var(--ease-film);
   }
 
   @media (hover: hover) {
+    .band:hover {
+      border-color: var(--line-strong);
+    }
+
+    .band:hover::before {
+      transform: scaleY(1);
+    }
+
     .band:hover::after {
       transform: translateX(60%);
     }
 
     .band:hover .title {
-      transform: translateX(12px);
+      transform: translateX(10px);
     }
 
     .band:hover > :global(.go) {
-      transform: translateX(8px);
+      transform: translateX(6px);
     }
   }
 </style>

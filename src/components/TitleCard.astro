@@ -1,8 +1,8 @@
 ---
 /**
- * 宽银幕标题卡：每一章的第一屏（首页主张、人物、作品）都用它。
- * 上下两条遮幅停在 --lb，和片头黑幕同一高度，片头开幕时衔接无缝；
- * 中间是放映机的光，内容放进 slot，自己决定在 12 栏里怎么排。
+ * 宽银幕标题卡：每一章的第一屏（人物、作品、降级首页）都用它。
+ * 上下两条黑曜石遮幅停在 --lb，交界处压一道带中心十字准星（+）的 CAD 基准线；
+ * 画幅中央铺设黑曜石金属柔光箱与低饱和珊瑚微光。
  */
 interface Props {
   scene: string;
@@ -17,17 +17,21 @@ const { scene, label, accent, cue, id } = Astro.props;
 
 <section class="card" id={id} data-scene={scene} data-scene-label={label} data-scene-accent={accent}>
   <div class="beam" aria-hidden="true"></div>
+  <div class="cad-orbit" aria-hidden="true"></div>
 
   <div class="frame">
     <slot />
   </div>
 
-  <div class="letterbox letterbox--top" aria-hidden="true"></div>
+  <div class="letterbox letterbox--top" aria-hidden="true">
+    <i class="cross" aria-hidden="true">+</i>
+  </div>
   <div class="letterbox letterbox--bottom">
+    <i class="cross" aria-hidden="true">+</i>
     {
       cue && (
         <a class="cue meta" href={cue.href}>
-          {cue.label}
+          <span>{cue.label}</span>
           <i aria-hidden="true" />
         </a>
       )
@@ -54,24 +58,69 @@ const { scene, label, accent, cue, id } = Astro.props;
 
   .letterbox--top {
     top: 0;
+    border-bottom: 1px solid var(--line);
   }
 
   .letterbox--bottom {
     bottom: 0;
+    border-top: 1px solid var(--line);
     display: grid;
     place-items: center;
   }
 
-  /* 放映机的光：从画幅顶部斜斜落下，极慢地漂移 */
+  /* 遮幅交界线正中的 CAD 对位十字准星 */
+  .cross {
+    position: absolute;
+    left: 50%;
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+
+  .letterbox--top .cross {
+    bottom: -6px;
+    translate: -50% 0;
+  }
+
+  .letterbox--bottom .cross {
+    top: -6px;
+    translate: -50% 0;
+  }
+
+  /* 黑曜石摄影棚顶光与品牌珊瑚橙边缘微光 */
   .beam {
     position: absolute;
     inset: var(--lb) 0;
     background:
-      radial-gradient(ellipse 46% 70% at 72% 0%, rgb(236 232 225 / 0.075), transparent 70%),
-      radial-gradient(ellipse 30% 40% at 18% 100%, rgb(236 232 225 / 0.03), transparent 70%);
+      radial-gradient(ellipse 48% 68% at 72% 0%, rgb(244 241 234 / 0.08), transparent 70%),
+      radial-gradient(ellipse 36% 46% at 16% 100%, color-mix(in srgb, var(--brand) 8%, transparent), transparent 72%);
     animation:
-      beam-in 2.4s var(--ease-film) calc(var(--intro-delay) + 0.2s) both,
-      drift 22s ease-in-out infinite alternate;
+      beam-in 2s var(--ease-film) calc(var(--intro-delay) + 0.1s) both,
+      drift 20s ease-in-out infinite alternate;
+  }
+
+  /* 背景隐约的 CAD 工程制图圆环与中心轴 */
+  .cad-orbit {
+    position: absolute;
+    left: 68%;
+    top: 50%;
+    width: min(56svh, 54vw);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 1px dashed color-mix(in srgb, var(--ink) 8%, transparent);
+    pointer-events: none;
+  }
+
+  .cad-orbit::before {
+    content: '';
+    position: absolute;
+    inset: 16%;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--brand) 10%, transparent);
   }
 
   @keyframes beam-in {
@@ -82,7 +131,7 @@ const { scene, label, accent, cue, id } = Astro.props;
 
   @keyframes drift {
     to {
-      transform: translate3d(-4%, 2%, 0) scale(1.05);
+      transform: translate3d(-3.5%, 2%, 0) scale(1.04);
     }
   }
 
@@ -101,12 +150,17 @@ const { scene, label, accent, cue, id } = Astro.props;
     align-items: center;
     gap: 14px;
     color: var(--ink-3);
-    animation: enter-up 1.2s var(--ease-film) calc(var(--intro-delay) + 1.2s) both;
+    animation: enter-up 1.1s var(--ease-film) calc(var(--intro-delay) + 0.8s) both;
+    transition: color 0.4s ease;
+  }
+
+  .cue:hover {
+    color: var(--ink);
   }
 
   .cue i {
     position: relative;
-    width: 40px;
+    width: 42px;
     height: 1px;
     background: var(--ink-4);
     overflow: hidden;
@@ -116,9 +170,9 @@ const { scene, label, accent, cue, id } = Astro.props;
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--ink);
+    background: var(--brand);
     transform: translateX(-100%);
-    animation: scan 2.6s var(--ease-pen) infinite;
+    animation: scan 2.4s var(--ease-pen) infinite;
   }
 
   @keyframes scan {
