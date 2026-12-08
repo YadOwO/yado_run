@@ -40,6 +40,6 @@ iCloud 等服务适用 [Apple 隐私政策](https://www.apple.com.cn/legal/priva
 | 服务 | 运营方 | 场景 | 涉及的信息 | 所在地 |
 | --- | --- | --- | --- | --- |
 | Vercel（网站托管） | Vercel Inc. | 你在 App 里或浏览器中打开我们网站上的隐私政策、使用条款或本清单 | 访问时的 IP 地址、浏览器和系统信息、访问时间、访问的页面 | 美国（通过全球节点提供） |
-| Proton Mail（我们的邮箱） | Proton AG | 你给 yado.dev@proton.me 发反馈邮件 | 你的邮箱地址和邮件内容 | 瑞士 |
+| Gmail（我们的邮箱） | Google LLC | 你给 yado.support@gmail.com 发反馈邮件 | 你的邮箱地址和邮件内容 | 美国 |
 
 这些页面没有统计、广告或追踪代码，不设置 Cookie。以上服务商只按其服务为我们托管网站、收发邮件。

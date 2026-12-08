@@ -72,7 +72,7 @@ This policy, the Terms of Use and the Third-Party Sharing List are published on 
 
 ### Feedback
 
-Feedback is sent by email **from your own mailbox** to yado.dev@proton.me. We receive your email address and what you write, and use them only to reply to you. **The App does not attach your photos, videos or device information to the email.** If you attach anything yourself, we use it only to handle your feedback.
+Feedback is sent by email **from your own mailbox** to yado.support@gmail.com. We receive your email address and what you write, and use them only to reply to you. **The App does not attach your photos, videos or device information to the email.** If you attach anything yourself, we use it only to handle your feedback.
 
 ### What we don't do
 
@@ -145,6 +145,6 @@ We may update this policy when features or laws change. We will post the new ver
 ## 10. Contact us
 
 - Data controller: YU JUNJIE (independent developer)
-- Email: yado.dev@proton.me
+- Email: yado.support@gmail.com
 
 We will reply within 15 business days after receiving your email. If you are not satisfied with our reply, you may contact your local data protection or consumer protection authority.

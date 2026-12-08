@@ -40,6 +40,6 @@ These two have nothing to do with the App itself. They are involved only when yo
 | Service | Operator | When | Information | Location |
 | --- | --- | --- | --- | --- |
 | Vercel (website hosting) | Vercel Inc. | You open the Privacy Policy, Terms of Use or this list on our website, in the App or in a browser | Your IP address, browser and system information, the time and the page requested | United States (served through a global network) |
-| Proton Mail (our mailbox) | Proton AG | You send feedback to yado.dev@proton.me | Your email address and the content of your email | Switzerland |
+| Gmail (our mailbox) | Google LLC | You send feedback to yado.support@gmail.com | Your email address and the content of your email | United States |
 
 These pages contain no analytics, advertising or tracking code and set no cookies. These providers only host our website and handle our email as part of their services.
