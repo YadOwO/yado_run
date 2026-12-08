@@ -288,9 +288,22 @@ const payload: OpeningPayload = {
   }
 
   @media (max-width: 720px) {
+    .opening__controls {
+      bottom: max(12px, env(safe-area-inset-bottom));
+      gap: 10px;
+      padding: 7px 10px;
+    }
+
     .opening__hint,
     .opening__time {
       display: none;
+    }
+
+    .opening__btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 6px 11px;
     }
   }
 </style>

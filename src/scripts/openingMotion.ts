@@ -78,9 +78,11 @@ interface ShaderState {
   rimColor: [number, number, number];
 }
 
-/** 片头画布内部渲染分辨率（16:9 宽银幕母版） */
-const W = 1920;
-const H = 1080;
+/** 横版宽银幕母版（16:9）与竖版移动海报母版（9:16+）基准分辨率 */
+const LAND_W = 1920;
+const LAND_H = 1080;
+const PORT_BASE_W = 1080;
+const PORT_MIN_H = 1800;
 const FPS = 60;
 
 /** 核心色彩常量 */
@@ -346,7 +348,7 @@ const FRAG_SRC = `#version 300 es
 
     if (u_bgOpacity > 0.01) {
       float aspect = u_res.x / u_res.y;
-      float portraitFit = aspect < 1.15 ? clamp(1.05 / max(0.42, aspect), 1.0, 1.82) : 1.0;
+      float portraitFit = aspect < 1.15 ? clamp(1.02 / max(0.40, aspect), 1.0, 2.16) : 1.0;
       vec2 p = (distUV - 0.5) * vec2(aspect, 1.0) * portraitFit;
       p += (tR.a - tB.a) * 0.032;
 
@@ -683,15 +685,18 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
   let typoCanvas: HTMLCanvasElement | null = null;
   let ctx2d: CanvasRenderingContext2D | null = null;
 
-  let bufW = W;
-  let bufH = H;
+  let isPortrait = false;
+  let W = LAND_W;
+  let H = LAND_H;
+  let bufW = LAND_W;
+  let bufH = LAND_H;
   let artScale = 1;
   let artOffX = 0;
   let artOffY = 0;
   let visX0 = 0;
   let visY0 = 0;
-  let visW = W;
-  let visH = H;
+  let visW = LAND_W;
+  let visH = LAND_H;
 
   let rafId = 0;
   let playing = false;
@@ -811,7 +816,7 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
     cy: number,
     width: number,
     progress: number,
-    opts: { color?: string; strokeWidth?: number; showPenTip?: boolean; tipColor?: string } = {},
+    opts: { color?: string; strokeWidth?: number; showPenTip?: boolean; tipColor?: string; tipScale?: number } = {},
   ): void {
     const vbW = 412;
     const vbH = 305;
@@ -859,7 +864,8 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
     ctx.restore();
 
     if (activeTip) {
-      const hLen = 48;
+      const tScale = opts.tipScale ?? 1.15;
+      const hLen = 42 * tScale;
       const tx = Math.cos(activeTip.ang) * hLen;
       const ty = Math.sin(activeTip.ang) * hLen;
       drawBezierHandle(
@@ -871,7 +877,7 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
         activeTip.x + tx,
         activeTip.y + ty,
         opts.tipColor ?? COL.coral,
-        1.15,
+        tScale,
       );
     }
   }
@@ -1158,7 +1164,53 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
     ctx.restore();
   }
 
-  /** 绘制片头画内 CAD 取景器框线（贴合真实视口四角，第五幕收束时平滑淡出交棒给页面 DOM HUD） */
+  /** 绘制支持自动折行的多行文本并返回最终占用的总高度 */
+  function drawWrappedText(
+    ctx: CanvasRenderingContext2D,
+    text: string,
+    x: number,
+    y: number,
+    maxWidth: number,
+    lineHeight: number,
+    opts: {
+      font: string;
+      color: string;
+      align?: CanvasTextAlign;
+      maxLines?: number;
+    },
+  ): number {
+    ctx.save();
+    ctx.font = opts.font;
+    ctx.fillStyle = opts.color;
+    ctx.textAlign = opts.align ?? 'left';
+    ctx.textBaseline = 'middle';
+
+    const hasSpaces = text.includes(' ');
+    const tokens = hasSpaces ? text.split(' ') : Array.from(text);
+    const lines: string[] = [];
+    let current = '';
+
+    for (const tk of tokens) {
+      const candidate = current ? (hasSpaces ? `${current} ${tk}` : `${current}${tk}`) : tk;
+      if (current && ctx.measureText(candidate).width > maxWidth) {
+        lines.push(current);
+        current = tk;
+      } else {
+        current = candidate;
+      }
+    }
+    if (current) lines.push(current);
+
+    const limit = opts.maxLines ?? 2;
+    const finalLines = lines.slice(0, limit);
+    finalLines.forEach((ln, idx) => {
+      ctx.fillText(ln, x, y + idx * lineHeight);
+    });
+    ctx.restore();
+    return Math.max(0, finalLines.length - 1) * lineHeight;
+  }
+
+  /** 绘制片头画内 CAD 取景器框线（贴合真实视口四角，竖屏自动抬升底边避让播放控制栏，收束时平滑淡出交棒给 DOM HUD） */
   function drawViewfinderHUD(
     ctx: CanvasRenderingContext2D,
     t: number,
@@ -1171,9 +1223,96 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
   ): void {
     if (alpha <= 0.005) return;
     const ink = darkInk ? '#070709' : COL.paper;
-    const inkDim = darkInk ? 'rgba(7, 7, 9, 0.44)' : 'rgba(236, 232, 225, 0.42)';
-    const inkFaint = darkInk ? 'rgba(7, 7, 9, 0.11)' : 'rgba(236, 232, 225, 0.10)';
+    const inkDim = darkInk ? 'rgba(7, 7, 9, 0.48)' : 'rgba(236, 232, 225, 0.45)';
+    const inkFaint = darkInk ? 'rgba(7, 7, 9, 0.12)' : 'rgba(236, 232, 225, 0.11)';
     const recCol = darkInk ? '#070709' : accentCol || COL.coral;
+
+    if (isPortrait) {
+      const left = 44;
+      const right = W - 44;
+      const top = 48;
+      const bottom = H - 186;
+      const boxW = right - left;
+      const boxH = bottom - top;
+      const midX = (left + right) * 0.5;
+      const midY = (top + bottom) * 0.5;
+
+      ctx.save();
+      ctx.globalAlpha *= alpha;
+      ctx.strokeStyle = inkFaint;
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(left, top, boxW, boxH);
+
+      const bLen = 28;
+      ctx.strokeStyle = inkDim;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (const [cx, cy, sx, sy] of [
+        [left, top, 1, 1],
+        [right, top, -1, 1],
+        [left, bottom, 1, -1],
+        [right, bottom, -1, -1],
+      ]) {
+        ctx.moveTo(cx + sx * bLen, cy);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx, cy + sy * bLen);
+      }
+      ctx.stroke();
+
+      drawCrosshair(ctx, midX, top, 10, inkDim, 1.5);
+      drawCrosshair(ctx, midX, bottom, 10, inkDim, 1.5);
+      drawCrosshair(ctx, left, midY, 10, inkDim, 1.5);
+      drawCrosshair(ctx, right, midY, 10, inkDim, 1.5);
+
+      ctx.save();
+      ctx.translate(left + 22, top + 18);
+      ctx.scale(0.088, 0.088);
+      ctx.fillStyle = ink;
+      ctx.fill(faviconPath);
+      ctx.restore();
+
+      drawTrackedText(ctx, L.hudStudio, left + 80, top + 40, {
+        font: '600 22px "Menlo", "SF Mono", "PingFang SC", monospace',
+        tracking: 2.8,
+        color: ink,
+      });
+
+      drawTrackedText(ctx, payload.lang === 'zh' ? 'ZH-CN' : 'EN', right - 24, top + 40, {
+        font: '600 21px "Menlo", "SF Mono", monospace',
+        tracking: 2.8,
+        color: inkDim,
+        align: 'right',
+      });
+
+      const compactTitle = scTitle.length > 26 ? `${scTitle.slice(0, 25)}…` : scTitle;
+      drawTrackedText(ctx, `SC.${scNo} // ${compactTitle}`, left + 24, bottom - 34, {
+        font: '600 20px "Menlo", "SF Mono", "PingFang SC", monospace',
+        tracking: 2.0,
+        color: inkDim,
+      });
+
+      const sec = Math.floor(t);
+      const ff = frame % 60;
+      const tc = `00:00:${String(sec).padStart(2, '0')}:${String(ff).padStart(2, '0')}`;
+      const tcRightX = right - 24;
+      const tcW = drawTrackedText(ctx, tc, tcRightX, bottom - 34, {
+        font: '600 22px "Menlo", "SF Mono", monospace',
+        tracking: 2.2,
+        color: ink,
+        align: 'right',
+      });
+
+      ctx.fillStyle = recCol;
+      ctx.beginPath();
+      ctx.arc(tcRightX - tcW - 18, bottom - 34, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = recCol;
+      ctx.fillRect(left, bottom - 2.5, boxW * clamp(t / TL.total), 5);
+      ctx.restore();
+      return;
+    }
+
     const left = visX0 + 56;
     const right = visX0 + visW - 56;
     const top = visY0 + 44;
@@ -1285,26 +1424,31 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
 
     const implodeP = invLerp(TL.t1 - 0.3, TL.t1, t);
     const implodeScale = lerp(1.0, 0.08, Ease.backIn(implodeP));
+    const cx = W * 0.5;
+    const cy = isPortrait ? H * 0.465 : H * 0.5;
 
     ctx.save();
-    ctx.translate(W * 0.5, H * 0.5);
+    ctx.translate(cx, cy);
     ctx.scale(implodeScale, implodeScale);
     ctx.rotate(Ease.expoIn(implodeP) * 0.42);
-    ctx.translate(-W * 0.5, -H * 0.5);
+    ctx.translate(-cx, -cy);
 
     const gridP = Ease.expoOut(invLerp(0.03, 0.48, t));
     ctx.strokeStyle = subInk;
-    ctx.lineWidth = 1;
-    for (let i = 1; i < 8; i++) {
-      const gx = lerp(W * 0.5, (W / 8) * i, gridP);
+    ctx.lineWidth = isPortrait ? 1.5 : 1;
+    const gridCols = isPortrait ? 6 : 8;
+    const gridHalfH = (isPortrait ? H * 0.34 : 450) * gridP;
+    for (let i = 1; i < gridCols; i++) {
+      const gx = lerp(cx, (W / gridCols) * i, gridP);
       ctx.beginPath();
-      ctx.moveTo(gx, H * 0.5 - 450 * gridP);
-      ctx.lineTo(gx, H * 0.5 + 450 * gridP);
+      ctx.moveTo(gx, cy - gridHalfH);
+      ctx.lineTo(gx, cy + gridHalfH);
       ctx.stroke();
     }
+    const gridHalfW = (isPortrait ? W * 0.44 : 850) * gridP;
     ctx.beginPath();
-    ctx.moveTo(W * 0.5 - 850 * gridP, H * 0.5);
-    ctx.lineTo(W * 0.5 + 850 * gridP, H * 0.5);
+    ctx.moveTo(cx - gridHalfW, cy);
+    ctx.lineTo(cx + gridHalfW, cy);
     ctx.stroke();
 
     if (t < sigPhaseEnd) {
@@ -1314,29 +1458,153 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
       if (sigWrite > 0.35) {
         ctx.save();
         const ghostAlpha = invLerp(0.35, 0.95, sigWrite) * 0.09;
-        ctx.translate(W * 0.5 - 220 * sigScale, H * 0.5 - 235 * sigScale);
-        ctx.scale(0.93 * sigScale, 0.93 * sigScale);
+        const gSc = (isPortrait ? 1.32 : 0.93) * sigScale;
+        ctx.translate(cx - 237 * gSc, cy - 252 * gSc);
+        ctx.scale(gSc, gSc);
         ctx.fillStyle = `rgba(240, 103, 76, ${ghostAlpha})`;
         ctx.fill(faviconPath);
         ctx.restore();
       }
 
-      drawYadoSignature(ctx, W * 0.5, H * 0.5 - 10, 520 * sigScale, sigWrite, {
+      drawYadoSignature(ctx, cx, cy - (isPortrait ? 24 : 10), (isPortrait ? 760 : 520) * sigScale, sigWrite, {
         color: COL.paper,
         strokeWidth: 16,
         showPenTip: true,
         tipColor: COL.coral,
+        tipScale: isPortrait ? 1.75 : 1.15,
       });
 
       ctx.save();
       ctx.globalAlpha = Ease.expoOut(invLerp(0.24, 0.78, t));
-      drawTrackedText(ctx, L.productionCredit, W * 0.5, H * 0.5 + 215, {
-        font: '600 13px "Menlo", "SF Mono", "PingFang SC", monospace',
-        tracking: 6.2,
+      drawTrackedText(ctx, L.productionCredit, cx, cy + (isPortrait ? 310 : 215), {
+        font: isPortrait
+          ? '600 26px "Menlo", "SF Mono", "PingFang SC", monospace'
+          : '600 13px "Menlo", "SF Mono", "PingFang SC", monospace',
+        tracking: isPortrait ? 7.2 : 6.2,
         color: COL.coral,
         align: 'center',
       });
       ctx.restore();
+    } else if (isPortrait) {
+      const glyphs = ['Y', 'A', 'D', 'O'];
+      const subSpan = (TL.t1 - sigPhaseEnd) / 4;
+      const idx = clamp(Math.floor((t - sigPhaseEnd) / subSpan), 0, 3);
+      const localP = clamp((t - sigPhaseEnd - idx * subSpan) / subSpan);
+      const snap = Ease.springSnap(clamp(localP * 1.85));
+      const ch = glyphs[idx];
+      const prodAccent = payload.products[idx % payload.products.length]?.accent ?? COL.coral;
+      const stepAccent = darkInk ? COL.obsidian : prodAccent;
+
+      drawYadoSignature(ctx, cx, cy - 16, 860, 1.0, {
+        color: darkInk ? 'rgba(7,7,9,0.08)' : 'rgba(236,232,225,0.07)',
+        strokeWidth: 12,
+      });
+
+      const ringCY = cy - 14;
+      const ringR = 360 * snap;
+      ctx.save();
+      ctx.strokeStyle = subInk;
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([10, 9]);
+      ctx.beginPath();
+      ctx.arc(cx, ringCY, ringR, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = stepAccent;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      const a0 = -Math.PI * 0.5 + idx * 1.1;
+      ctx.arc(cx, ringCY, ringR, a0, a0 + Math.PI * 0.76 * Ease.expoOut(localP));
+      ctx.stroke();
+      ctx.restore();
+
+      const gw = lerp(380, 520, snap);
+      const gh = lerp(660, 570, snap);
+      drawGlyph(ctx, ch, cx, ringCY, gw, gh, {
+        fill: darkInk ? 'rgba(7,7,9,0.12)' : 'rgba(236,232,225,0.11)',
+        stroke: mainInk,
+        lineWidth: 4.6,
+      });
+
+      drawBezierHandle(
+        ctx,
+        cx + gw * 0.5,
+        ringCY - gh * 0.3,
+        cx + gw * 0.5 - 88 * snap,
+        ringCY - gh * 0.3 - 58 * snap,
+        cx + gw * 0.5 + 88 * snap,
+        ringCY - gh * 0.3 + 58 * snap,
+        COL.volt,
+        1.85,
+      );
+
+      /* 上段：人物身份与主张标签（纵向海报式居中排布） */
+      const beatCopy = L.personaBeats[idx];
+      drawTrackedText(ctx, beatCopy.role, cx, cy - 535, {
+        font: '700 25px "Menlo", "SF Mono", "PingFang SC", monospace',
+        tracking: 4.0,
+        color: darkInk ? COL.obsidian : COL.chalkDim,
+        align: 'center',
+      });
+      drawTrackedText(ctx, beatCopy.sub, cx, cy - 476, {
+        font: '700 31px "Menlo", "SF Mono", "PingFang SC", monospace',
+        tracking: 2.8,
+        color: stepAccent,
+        align: 'center',
+      });
+      ctx.fillStyle = stepAccent;
+      ctx.fillRect(cx - 64, cy - 432, 128, 3.2);
+
+      /* 下段：爱好图标徽章 + 四字步进指示格 */
+      const hPath = hobbyPaths[idx % Math.max(1, hobbyPaths.length)];
+      const hLabel = payload.hobbies[idx % Math.max(1, payload.hobbies.length)] ?? '';
+      const hFont = '600 25px "Menlo", "SF Mono", "PingFang SC", monospace';
+      const hTrack = 3.0;
+      ctx.save();
+      ctx.font = hFont;
+      const chars = Array.from(hLabel);
+      const labelW =
+        chars.reduce((acc, c) => acc + ctx.measureText(c).width, 0) + Math.max(0, chars.length - 1) * hTrack;
+      ctx.restore();
+
+      const iconW = hPath ? 52 : 0;
+      const pairGap = hPath ? 20 : 0;
+      const pairStartX = cx - (iconW + pairGap + labelW) * 0.5;
+      const hobbyY = cy + 462;
+
+      if (hPath) {
+        ctx.save();
+        ctx.translate(pairStartX, hobbyY - 25);
+        ctx.scale(2.08, 2.08);
+        ctx.fillStyle = stepAccent;
+        ctx.fill(hPath, 'evenodd');
+        ctx.restore();
+      }
+      drawTrackedText(ctx, hLabel, pairStartX + iconW + pairGap, hobbyY, {
+        font: hFont,
+        tracking: hTrack,
+        color: mainInk,
+      });
+
+      for (let k = 0; k < 4; k++) {
+        const sx = cx - 198 + k * 132;
+        const sy = cy + 578;
+        if (k === idx) {
+          ctx.fillStyle = stepAccent;
+          ctx.fillRect(sx - 38, sy - 27, 76, 54);
+        } else {
+          ctx.strokeStyle = subInk;
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(sx - 38, sy - 27, 76, 54);
+        }
+        drawTrackedText(ctx, glyphs[k], sx, sy + 2, {
+          font: '800 28px "Helvetica Neue", sans-serif',
+          tracking: 0,
+          color: k === idx ? (darkInk ? COL.paper : COL.obsidian) : mainInk,
+          align: 'center',
+        });
+      }
     } else {
       const glyphs = ['Y', 'A', 'D', 'O'];
       const subSpan = (TL.t1 - sigPhaseEnd) / 4;
@@ -1461,15 +1729,157 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
 
       if (idx > 0 && p < 2.1 / (TL.perProdDur * FPS)) {
         fillFullStage(ctx, prod.accent);
-        drawProductMark(ctx, prod, isEven ? W * 0.5 - 140 : W * 0.5 + 130, H * 0.5, 540, 1.0, {
-          bodyColor: COL.obsidian,
-          accentColor: COL.obsidian,
-        });
+        drawProductMark(
+          ctx,
+          prod,
+          isPortrait ? W * 0.5 : isEven ? W * 0.5 - 140 : W * 0.5 + 130,
+          isPortrait ? H * 0.43 : H * 0.5,
+          isPortrait ? 680 : 540,
+          1.0,
+          {
+            bodyColor: COL.obsidian,
+            accentColor: COL.obsidian,
+          },
+        );
         drawViewfinderHUD(ctx, t, frame, '02', L.scenes.s2Flash(idx, prod.codename), COL.obsidian, true);
         return;
       }
 
       const wipe = Ease.expoOut(invLerp(0.14, 0.58, p));
+
+      if (isPortrait) {
+        const exitShift = Ease.expoIn(invLerp(0.85, 1.0, p)) * (isEven ? -220 : 220);
+        const markCX = W * 0.5;
+        const markCY = H * 0.335;
+        const cardX = 92;
+        const cardY = H * 0.545;
+        const maxCardW = W - 184;
+
+        ctx.save();
+        ctx.translate(exitShift, 0);
+
+        if (prod.linesStyle === 'hand') {
+          for (let r = -2; r <= 2; r++) {
+            if (r === 0) continue;
+            drawHandInkRule(
+              ctx,
+              64,
+              markCY + r * 140,
+              W - 128,
+              Ease.expoOut(clamp(p * 1.6 - Math.abs(r) * 0.12)),
+              `${prod.accent}33`,
+              2.0,
+              r + 5 + idx,
+            );
+          }
+          const bars = 26;
+          const barSpan = 650;
+          for (let b = 0; b < bars; b++) {
+            const bx = markCX - barSpan * 0.5 + (b / (bars - 1)) * barSpan;
+            const dist = Math.abs(b / bars - wipe);
+            const amp =
+              (18 + 74 * Math.exp(-dist * 6.5)) *
+              Math.abs(Math.sin(t * 18.0 + b * 0.75)) *
+              (1 - invLerp(0.76, 1.0, p));
+            ctx.fillStyle = b / bars <= wipe ? prod.accent : 'rgba(236, 232, 225, 0.26)';
+            ctx.fillRect(bx - 2.5, markCY + 272 - amp * 0.5, 5, Math.max(5, amp));
+          }
+        } else {
+          const fineSpan = Ease.expoOut(p);
+          ctx.strokeStyle = `${prod.accent}2e`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(markCX, 118);
+          ctx.lineTo(markCX, 118 + (H - 360) * fineSpan);
+          ctx.moveTo(64, markCY - 48);
+          ctx.lineTo(64 + (W - 128) * fineSpan, markCY - 48);
+          ctx.stroke();
+
+          ctx.strokeStyle = `${prod.accent}a6`;
+          ctx.lineWidth = 3.0;
+          ctx.beginPath();
+          ctx.moveTo(markCX - 375, markCY + 215);
+          ctx.lineTo(markCX + 375, markCY - 235);
+          ctx.stroke();
+        }
+
+        const markSize = lerp(700, 540, Ease.heavySlam(clamp(p * 2.1)));
+        drawProductMark(ctx, prod, markCX, markCY, markSize * 1.12, wipe, {
+          wireframeOnly: true,
+          strokeColor: `${prod.accent}52`,
+          lineWidth: 2.4,
+        });
+        drawProductMark(ctx, prod, markCX, markCY, markSize, wipe);
+
+        /* 下半屏大字号产品海报卡 */
+        const textIn = Ease.expoOut(invLerp(0.08, 0.42, p));
+        ctx.globalAlpha = textIn;
+
+        const statusFont = '700 22px "Menlo", "SF Mono", "PingFang SC", monospace';
+        const statusTrack = 3.0;
+        ctx.save();
+        ctx.font = statusFont;
+        const sChars = Array.from(prod.status);
+        const statusTextW =
+          sChars.reduce((acc, c) => acc + ctx.measureText(c).width, 0) + Math.max(0, sChars.length - 1) * statusTrack;
+        ctx.restore();
+
+        const chipW = statusTextW + 84;
+        ctx.fillStyle = `${prod.accent}24`;
+        ctx.strokeStyle = `${prod.accent}92`;
+        ctx.lineWidth = 1.8;
+        ctx.fillRect(cardX, cardY, chipW, 50);
+        ctx.strokeRect(cardX, cardY, chipW, 50);
+        ctx.fillStyle = prod.accent;
+        ctx.beginPath();
+        ctx.arc(cardX + 26, cardY + 25, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        drawTrackedText(ctx, prod.status, cardX + 48, cardY + 26, {
+          font: statusFont,
+          tracking: statusTrack,
+          color: prod.accent,
+        });
+
+        ctx.font = '600 126px "New York", "Iowan Old Style", Georgia, serif';
+        ctx.fillStyle = COL.chalk;
+        ctx.fillText(prod.codename, cardX, cardY + 160);
+
+        if (prod.linesStyle === 'hand') {
+          drawHandInkRule(ctx, cardX, cardY + 196, 450, wipe, prod.accent, 4.4, 2 + idx);
+        } else {
+          ctx.fillStyle = prod.accent;
+          ctx.fillRect(cardX, cardY + 194, 440 * wipe, 3.5);
+        }
+
+        drawTrackedText(ctx, prod.name, cardX, cardY + 252, {
+          font:
+            payload.lang === 'zh'
+              ? '600 40px "PingFang SC", "Helvetica Neue", sans-serif'
+              : '600 38px "New York", Georgia, serif',
+          tracking: payload.lang === 'zh' ? 5.0 : 2.6,
+          color: COL.paper,
+        });
+
+        const extraLoglineH = drawWrappedText(ctx, prod.logline, cardX, cardY + 318, maxCardW, 44, {
+          font: '500 30px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif',
+          color: 'rgba(236, 232, 225, 0.72)',
+          maxLines: 2,
+        });
+
+        if (prod.stillFlash && wipe > 0.25) {
+          const flashStr = prod.stillFlash.length > 34 ? `${prod.stillFlash.slice(0, 33)}…` : prod.stillFlash;
+          drawTrackedText(ctx, flashStr, cardX, cardY + 382 + extraLoglineH, {
+            font: '700 22px "Menlo", "SF Mono", "PingFang SC", monospace',
+            tracking: 2.0,
+            color: prod.accent,
+          });
+        }
+
+        ctx.restore();
+        drawViewfinderHUD(ctx, t, frame, '02', L.scenes.s2Flash(idx, prod.codename), prod.accent, false);
+        return;
+      }
+
       const exitShift = Ease.expoIn(invLerp(0.85, 1.0, p)) * (isEven ? -160 : 160);
       const markCX = isEven ? W * 0.5 - 145 : W * 0.5 + 145;
       const cardX = isEven ? W * 0.5 + 215 : 170;
@@ -1589,9 +1999,10 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
       shaderState.glyphIndex = 3.0;
       shaderState.rimColor = hexToNormRGB(COL.coral);
       const diveScale = 1.0 + Ease.expoIn(invLerp(0.3, 1.0, p)) * 8.8;
+      const portalCY = isPortrait ? H * 0.455 : H * 0.5;
 
       ctx.save();
-      ctx.translate(W * 0.5, H * 0.5);
+      ctx.translate(W * 0.5, portalCY);
       ctx.scale(diveScale, diveScale);
       ctx.rotate(Ease.expoIn(p) * 0.32);
 
@@ -1609,35 +2020,45 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
       }
 
       const totalNodes = orbitNodes.length;
+      const orbitRX = isPortrait ? 340 : 440;
+      const orbitRY = isPortrait ? 465 : 285;
+      const pillW = isPortrait ? 244 : 152;
+      const pillH = isPortrait ? 60 : 36;
+
       for (let i = 0; i < totalNodes; i++) {
         const nd = orbitNodes[i];
         const ang = -Math.PI * 0.75 + (i / totalNodes) * Math.PI * 2;
-        const nx = Math.cos(ang) * 440;
-        const ny = Math.sin(ang) * 285;
+        const nx = Math.cos(ang) * orbitRX;
+        const ny = Math.sin(ang) * orbitRY;
         ctx.save();
         ctx.strokeStyle = nd.col;
-        ctx.lineWidth = 1.5 / Math.sqrt(diveScale);
-        if (!nd.solid) ctx.setLineDash([5, 4]);
-        ctx.strokeRect(nx - 76, ny - 18, 152, 36);
+        ctx.lineWidth = (isPortrait ? 2.4 : 1.5) / Math.sqrt(diveScale);
+        if (!nd.solid) ctx.setLineDash(isPortrait ? [8, 6] : [5, 4]);
+        ctx.strokeRect(nx - pillW * 0.5, ny - pillH * 0.5, pillW, pillH);
         ctx.restore();
 
         if (diveScale < 3.2) {
           drawTrackedText(ctx, nd.label, nx, ny + 1, {
-            font: '700 11px "Menlo", "SF Mono", "PingFang SC", monospace',
-            tracking: 1.8,
+            font: isPortrait
+              ? '700 22px "Menlo", "SF Mono", "PingFang SC", monospace'
+              : '700 11px "Menlo", "SF Mono", "PingFang SC", monospace',
+            tracking: isPortrait ? 2.6 : 1.8,
             color: nd.col,
             align: 'center',
           });
         }
       }
 
-      drawGlyph(ctx, 'O', 0, 0, 555, 555, { fill: COL.paper, stem: 118 });
+      const oSize = isPortrait ? 510 : 555;
+      drawGlyph(ctx, 'O', 0, 0, oSize, oSize, { fill: COL.paper, stem: isPortrait ? 108 : 118 });
       ctx.restore();
 
       if (p < 0.58 && payload.reservedCount > 0) {
-        drawTrackedText(ctx, L.slateMore(payload.reservedCount), W * 0.5, H - 112, {
-          font: '700 12px "Menlo", "SF Mono", "PingFang SC", monospace',
-          tracking: 3.6,
+        drawTrackedText(ctx, L.slateMore(payload.reservedCount), W * 0.5, isPortrait ? H - 268 : H - 112, {
+          font: isPortrait
+            ? '700 24px "Menlo", "SF Mono", "PingFang SC", monospace'
+            : '700 12px "Menlo", "SF Mono", "PingFang SC", monospace',
+          tracking: isPortrait ? 4.2 : 3.6,
           color: COL.coral,
           align: 'center',
         });
@@ -1670,67 +2091,207 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
 
     if (!isPhaseB) {
       const enterP = Ease.expoOut(clamp(local / 0.28));
-      const gridW = 1680;
-      const gridH = 810;
-      const startX = (W - gridW) * 0.5;
-      const startY = (H - gridH) * 0.5 + 4;
-      const rows = 3;
-      const gapX = 18;
-      const gapY = 18;
 
-      const rowWeights: number[] = [];
-      let rowSum = 0;
-      for (let r = 0; r < rows; r++) {
-        const rw = 1.0 + 0.56 * Math.sin(t * 4.5 - r * 1.45);
-        rowWeights.push(rw);
-        rowSum += rw;
-      }
+      if (isPortrait) {
+        /* 竖屏满幅 4×2 瑞士海报可变字宽矩阵（YA / DO 双周期满高呼吸） */
+        const padX = 64;
+        const startX = padX;
+        const startY = 136;
+        const gridW = W - padX * 2;
+        const gridH = H - 418;
+        const rows = 4;
+        const cols = 2;
+        const gapX = 20;
+        const gapY = 20;
 
-      const word = ['Y', 'A', 'D', 'O'];
-      let curY = startY;
-      const availH = gridH - gapY * (rows - 1);
-
-      for (let r = 0; r < rows; r++) {
-        const rh = (rowWeights[r] / rowSum) * availH * enterP;
-        const rowAccent = accents[r % accents.length] ?? COL.coral;
-        const colWeights: number[] = [];
-        let colSum = 0;
-        for (let c = 0; c < 4; c++) {
-          const wave = Math.sin(t * 5.8 - c * 1.25 + r * 1.65);
-          const wgt = Math.pow(1.15 + 0.92 * wave, 2.2) + 0.22;
-          colWeights.push(wgt);
-          colSum += wgt;
+        const rowWeights: number[] = [];
+        let rowSum = 0;
+        for (let r = 0; r < rows; r++) {
+          const rw = 1.0 + 0.52 * Math.sin(t * 4.5 - r * 1.35);
+          rowWeights.push(rw);
+          rowSum += rw;
         }
 
-        const availW = gridW - gapX * 3;
-        let curX = startX;
+        const availH = gridH - gapY * (rows - 1);
+        const availW = gridW - gapX * (cols - 1);
+        let curY = startY;
 
-        for (let c = 0; c < 4; c++) {
-          const cw = (colWeights[c] / colSum) * availW;
-          const ch = word[(c + r) % 4];
-          const cx = curX + cw * 0.5;
-          const cy = curY + rh * 0.5;
-          const ratio = cw / availW;
+        for (let r = 0; r < rows; r++) {
+          const rh = (rowWeights[r] / rowSum) * availH * enterP;
+          const rowAccent = accents[r % accents.length] ?? COL.coral;
+          const pair = r % 2 === 0 ? ['Y', 'A'] : ['D', 'O'];
 
-          if (ratio > 0.43) {
-            ctx.fillStyle = rowAccent;
-            ctx.fillRect(curX, curY, cw, rh);
-            drawGlyph(ctx, ch, cx, cy, cw * 0.88, rh * 0.84, { fill: COL.obsidian });
-          } else if ((r + c) % 3 === 1) {
-            ctx.strokeStyle = 'rgba(236, 232, 225, 0.20)';
-            ctx.lineWidth = 1;
-            ctx.strokeRect(curX, curY, cw, rh);
-            drawGlyph(ctx, ch, cx, cy, cw * 0.92, rh * 0.86, {
-              stroke: rowAccent,
-              lineWidth: 2.2,
-            });
-          } else {
-            drawGlyph(ctx, ch, cx, cy, cw * 0.94, rh * 0.88, { fill: COL.paper });
+          const colWeights: number[] = [];
+          let colSum = 0;
+          for (let c = 0; c < cols; c++) {
+            const wave = Math.sin(t * 5.6 - c * 1.55 + r * 1.7);
+            const wgt = Math.pow(1.15 + 0.85 * wave, 2.0) + 0.28;
+            colWeights.push(wgt);
+            colSum += wgt;
           }
-          curX += cw + gapX;
+
+          let curX = startX;
+          for (let c = 0; c < cols; c++) {
+            const cw = (colWeights[c] / colSum) * availW;
+            const ch = pair[c];
+            const cx = curX + cw * 0.5;
+            const cy = curY + rh * 0.5;
+            const ratio = cw / availW;
+
+            if (ratio > 0.62) {
+              ctx.fillStyle = rowAccent;
+              ctx.fillRect(curX, curY, cw, rh);
+              drawGlyph(ctx, ch, cx, cy, cw * 0.86, rh * 0.84, { fill: COL.obsidian });
+            } else if ((r + c) % 3 === 1) {
+              ctx.strokeStyle = 'rgba(236, 232, 225, 0.24)';
+              ctx.lineWidth = 1.6;
+              ctx.strokeRect(curX, curY, cw, rh);
+              drawGlyph(ctx, ch, cx, cy, cw * 0.9, rh * 0.86, {
+                stroke: rowAccent,
+                lineWidth: 3.4,
+              });
+            } else {
+              drawGlyph(ctx, ch, cx, cy, cw * 0.92, rh * 0.88, { fill: COL.paper });
+            }
+            curX += cw + gapX;
+          }
+          curY += rh + gapY;
         }
-        curY += rh + gapY;
+      } else {
+        const gridW = 1680;
+        const gridH = 810;
+        const startX = (W - gridW) * 0.5;
+        const startY = (H - gridH) * 0.5 + 4;
+        const rows = 3;
+        const gapX = 18;
+        const gapY = 18;
+
+        const rowWeights: number[] = [];
+        let rowSum = 0;
+        for (let r = 0; r < rows; r++) {
+          const rw = 1.0 + 0.56 * Math.sin(t * 4.5 - r * 1.45);
+          rowWeights.push(rw);
+          rowSum += rw;
+        }
+
+        const word = ['Y', 'A', 'D', 'O'];
+        let curY = startY;
+        const availH = gridH - gapY * (rows - 1);
+
+        for (let r = 0; r < rows; r++) {
+          const rh = (rowWeights[r] / rowSum) * availH * enterP;
+          const rowAccent = accents[r % accents.length] ?? COL.coral;
+          const colWeights: number[] = [];
+          let colSum = 0;
+          for (let c = 0; c < 4; c++) {
+            const wave = Math.sin(t * 5.8 - c * 1.25 + r * 1.65);
+            const wgt = Math.pow(1.15 + 0.92 * wave, 2.2) + 0.22;
+            colWeights.push(wgt);
+            colSum += wgt;
+          }
+
+          const availW = gridW - gapX * 3;
+          let curX = startX;
+
+          for (let c = 0; c < 4; c++) {
+            const cw = (colWeights[c] / colSum) * availW;
+            const ch = word[(c + r) % 4];
+            const cx = curX + cw * 0.5;
+            const cy = curY + rh * 0.5;
+            const ratio = cw / availW;
+
+            if (ratio > 0.43) {
+              ctx.fillStyle = rowAccent;
+              ctx.fillRect(curX, curY, cw, rh);
+              drawGlyph(ctx, ch, cx, cy, cw * 0.88, rh * 0.84, { fill: COL.obsidian });
+            } else if ((r + c) % 3 === 1) {
+              ctx.strokeStyle = 'rgba(236, 232, 225, 0.20)';
+              ctx.lineWidth = 1;
+              ctx.strokeRect(curX, curY, cw, rh);
+              drawGlyph(ctx, ch, cx, cy, cw * 0.92, rh * 0.86, {
+                stroke: rowAccent,
+                lineWidth: 2.2,
+              });
+            } else {
+              drawGlyph(ctx, ch, cx, cy, cw * 0.94, rh * 0.88, { fill: COL.paper });
+            }
+            curX += cw + gapX;
+          }
+          curY += rh + gapY;
+        }
       }
+    } else if (isPortrait) {
+      /* 竖屏双层巨幅 YA / DO 狭缝扫描波形撕裂 */
+      const subT = local - half;
+      const bands = 36;
+      const boxTop = 156;
+      const boxH = H - 392;
+      const bandH = boxH / bands;
+      const wordW = W - 152;
+      const cellW = wordW * 0.5;
+      const baseLeft = (W - wordW) * 0.5;
+      const deckH = boxH * 0.43;
+      const deckY0 = boxTop + boxH * 0.265;
+      const deckY1 = boxTop + boxH * 0.735;
+
+      for (let b = 0; b < bands; b++) {
+        const u = b / (bands - 1);
+        const by = boxTop + b * bandH;
+        const wave1 = Math.sin(u * 8.2 - subT * 10.2) * 118;
+        const wave2 = Math.cos(u * 15.5 + subT * 6.4) * 30;
+        const envelope = Math.sin(clamp(subT / half) * Math.PI * 0.85 + 0.15);
+        const dx = (wave1 + wave2) * envelope;
+
+        let fillCol: string | null = COL.paper;
+        let strokeCol: string | null = null;
+        if (dx > 96) fillCol = accents[0] ?? COL.coral;
+        else if (dx < -96) fillCol = accents[1 % accents.length] ?? COL.glacier;
+        else if (Math.abs(dx) > 74 && b % 2 === 0) {
+          fillCol = null;
+          strokeCol = accents[b % accents.length] ?? COL.coral;
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, by - 0.5, W, bandH + 1.0);
+        ctx.clip();
+        const topPair = ['Y', 'A'];
+        const botPair = ['D', 'O'];
+        for (let i = 0; i < 2; i++) {
+          const lxTop = baseLeft + i * cellW + cellW * 0.5 + dx * (1 + (i - 0.5) * 0.2);
+          const lxBot = baseLeft + i * cellW + cellW * 0.5 - dx * (0.92 + (0.5 - i) * 0.2);
+          drawGlyph(ctx, topPair[i], lxTop, deckY0, cellW * 0.86, deckH, {
+            fill: fillCol,
+            stroke: strokeCol,
+            lineWidth: 3.6,
+          });
+          drawGlyph(ctx, botPair[i], lxBot, deckY1, cellW * 0.86, deckH, {
+            fill: fillCol,
+            stroke: strokeCol,
+            lineWidth: 3.6,
+          });
+        }
+        ctx.restore();
+      }
+
+      const scanY = boxTop + ((subT * 0.95) % 1.0) * boxH;
+      const scanCol = accents[0] ?? COL.coral;
+      ctx.strokeStyle = scanCol;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(56, scanY);
+      ctx.lineTo(W - 56, scanY);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(7, 7, 9, 0.92)';
+      ctx.fillRect(68, scanY - 46, 680, 38);
+      ctx.fillStyle = scanCol;
+      ctx.fillRect(80, scanY - 34, 14, 14);
+      drawTrackedText(ctx, L.waveBadge(Math.round(scanY)), 108, scanY - 26, {
+        font: '700 20px "Menlo", "SF Mono", "PingFang SC", monospace',
+        tracking: 2.2,
+        color: accents[1 % accents.length] ?? COL.glacier,
+      });
     } else {
       const subT = local - half;
       const bands = 28;
@@ -1821,22 +2382,43 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
 
       fillFullStage(ctx, COL.coral);
 
-      ctx.save();
-      ctx.translate(W * 0.5, H * 0.5);
-      ctx.rotate(-0.13 + p * 0.05);
-      const sc = lerp(1.34, 1.08, Ease.expoOut(p));
-      ctx.scale(sc, sc);
-      drawGlyph(ctx, 'Y', -390, 20, 740, 920, { fill: COL.obsidian });
-      drawGlyph(ctx, 'A', 390, 20, 760, 920, { fill: COL.obsidian });
-      ctx.restore();
+      if (isPortrait) {
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.48);
+        ctx.rotate(-0.11 + p * 0.04);
+        const sc = lerp(1.3, 1.06, Ease.expoOut(p));
+        ctx.scale(sc, sc);
+        drawGlyph(ctx, 'Y', -195, -265, 620, 760, { fill: COL.obsidian });
+        drawGlyph(ctx, 'A', 195, 255, 640, 760, { fill: COL.obsidian });
+        ctx.restore();
 
-      ctx.fillStyle = COL.obsidian;
-      ctx.fillRect(110, 118, 550, 58);
-      drawTrackedText(ctx, L.flood1, 136, 148, {
-        font: '700 20px "PingFang SC", "Helvetica Neue", sans-serif',
-        tracking: 3.8,
-        color: COL.paper,
-      });
+        const pillW = W - 136;
+        ctx.fillStyle = COL.obsidian;
+        ctx.fillRect(68, 152, pillW, 88);
+        drawTrackedText(ctx, L.flood1, W * 0.5, 197, {
+          font: '700 32px "PingFang SC", "Helvetica Neue", sans-serif',
+          tracking: payload.lang === 'en' ? 3.2 : 4.6,
+          color: COL.paper,
+          align: 'center',
+        });
+      } else {
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.5);
+        ctx.rotate(-0.13 + p * 0.05);
+        const sc = lerp(1.34, 1.08, Ease.expoOut(p));
+        ctx.scale(sc, sc);
+        drawGlyph(ctx, 'Y', -390, 20, 740, 920, { fill: COL.obsidian });
+        drawGlyph(ctx, 'A', 390, 20, 760, 920, { fill: COL.obsidian });
+        ctx.restore();
+
+        ctx.fillStyle = COL.obsidian;
+        ctx.fillRect(110, 118, 550, 58);
+        drawTrackedText(ctx, L.flood1, 136, 148, {
+          font: '700 20px "PingFang SC", "Helvetica Neue", sans-serif',
+          tracking: 3.8,
+          color: COL.paper,
+        });
+      }
 
       drawViewfinderHUD(ctx, t, frame, '04', L.scenes.s4Persona, COL.obsidian, true);
     } else if (local < c2End) {
@@ -1848,26 +2430,57 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
 
       ctx.fillStyle = COL.glacier;
       ctx.beginPath();
-      ctx.arc(W * 0.52, H * 0.5, 350 * Ease.springSnap(clamp(p * 1.8)), 0, Math.PI * 2);
+      ctx.arc(
+        W * 0.52,
+        isPortrait ? H * 0.48 : H * 0.5,
+        (isPortrait ? 430 : 350) * Ease.springSnap(clamp(p * 1.8)),
+        0,
+        Math.PI * 2,
+      );
       ctx.fill();
 
-      ctx.save();
-      ctx.translate(W * 0.5, H * 0.5);
-      ctx.rotate(0.1 - p * 0.04);
-      const sc = lerp(1.3, 1.06, Ease.expoOut(p));
-      ctx.scale(sc, sc);
-      drawGlyph(ctx, 'D', -390, 0, 740, 900, { fill: COL.obsidian });
-      drawGlyph(ctx, 'O', 390, 0, 740, 900, { stroke: COL.obsidian, lineWidth: 52 });
-      ctx.restore();
+      if (isPortrait) {
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.48);
+        ctx.rotate(0.09 - p * 0.035);
+        const sc = lerp(1.28, 1.05, Ease.expoOut(p));
+        ctx.scale(sc, sc);
+        drawGlyph(ctx, 'D', -195, -255, 620, 750, { fill: COL.obsidian });
+        drawGlyph(ctx, 'O', 195, 255, 620, 750, { stroke: COL.obsidian, lineWidth: 54 });
+        ctx.restore();
 
-      const pillW = payload.lang === 'en' ? 680 : 560;
-      ctx.fillStyle = COL.obsidian;
-      ctx.fillRect(W - 110 - pillW, H - 178, pillW, 58);
-      drawTrackedText(ctx, L.flood2, W - 110 - pillW + 26, H - 148, {
-        font: '600 18px "PingFang SC", "Helvetica Neue", sans-serif',
-        tracking: payload.lang === 'en' ? 2.6 : 3.2,
-        color: COL.glacier,
-      });
+        const pillW = W - 136;
+        const pillY = H - 332;
+        ctx.fillStyle = COL.obsidian;
+        ctx.fillRect(68, pillY, pillW, 88);
+        drawTrackedText(ctx, L.flood2, W * 0.5, pillY + 45, {
+          font:
+            payload.lang === 'en'
+              ? '700 24px "Helvetica Neue", sans-serif'
+              : '600 30px "PingFang SC", "Helvetica Neue", sans-serif',
+          tracking: payload.lang === 'en' ? 2.2 : 3.4,
+          color: COL.glacier,
+          align: 'center',
+        });
+      } else {
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.5);
+        ctx.rotate(0.1 - p * 0.04);
+        const sc = lerp(1.3, 1.06, Ease.expoOut(p));
+        ctx.scale(sc, sc);
+        drawGlyph(ctx, 'D', -390, 0, 740, 900, { fill: COL.obsidian });
+        drawGlyph(ctx, 'O', 390, 0, 740, 900, { stroke: COL.obsidian, lineWidth: 52 });
+        ctx.restore();
+
+        const pillW = payload.lang === 'en' ? 680 : 560;
+        ctx.fillStyle = COL.obsidian;
+        ctx.fillRect(W - 110 - pillW, H - 178, pillW, 58);
+        drawTrackedText(ctx, L.flood2, W - 110 - pillW + 26, H - 148, {
+          font: '600 18px "PingFang SC", "Helvetica Neue", sans-serif',
+          tracking: payload.lang === 'en' ? 2.6 : 3.2,
+          color: COL.glacier,
+        });
+      }
 
       drawViewfinderHUD(ctx, t, frame, '04', L.scenes.s4Manifesto, COL.obsidian, true);
     } else if (local < c3End) {
@@ -1897,7 +2510,7 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
       }
 
       const totalCells = cells.length;
-      const cols = totalCells <= 4 ? 2 : 3;
+      const cols = isPortrait ? 2 : totalCells <= 4 ? 2 : 3;
       const rows = Math.ceil(totalCells / cols);
 
       const cellDur = totemSpan / totalCells;
@@ -1908,9 +2521,9 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
       shaderState.rimColor = hexToNormRGB(cells[step].accent || COL.coral);
       if (sp < 0.24) shaderState.impact = 0.85;
 
-      const padX = 56;
-      const topY = 88;
-      const botY = H - 82;
+      const padX = isPortrait ? 44 : 56;
+      const topY = isPortrait ? 126 : 88;
+      const botY = isPortrait ? H - 262 : H - 82;
       const qw = (W - padX * 2) / cols;
       const qh = (botY - topY) / rows;
 
@@ -1921,7 +2534,7 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
         const qx = padX + colIdx * qw;
         const qy = topY + rowIdx * qh;
         const cx = qx + qw * 0.5;
-        const cy = qy + qh * 0.5 + 8;
+        const cy = qy + qh * 0.5 + (isPortrait ? 18 : 8);
 
         const isActive = q === step;
         const isDone = q < step;
@@ -1942,14 +2555,14 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
 
         if (cell.kind === 'logo') {
           ctx.save();
-          const fSc = 0.56 * gScale * (rows > 2 ? 0.75 : 1.0);
+          const fSc = (isPortrait ? 0.6 : 0.56) * gScale * (rows > 2 ? 0.75 : 1.0);
           ctx.translate(cx - 237.6 * fSc, cy - 253.5 * fSc);
           ctx.scale(fSc, fSc);
           ctx.fillStyle = isActive ? COL.obsidian : isDone ? COL.paper : 'rgba(236,232,225,0.18)';
           ctx.fill(faviconPath);
           ctx.restore();
         } else if (cell.kind === 'product') {
-          const pSize = (cols === 2 ? 345 : 275) * gScale;
+          const pSize = (isPortrait ? 340 : cols === 2 ? 345 : 275) * gScale;
           if (isActive) {
             drawProductMark(ctx, cell.prod, cx, cy, pSize, 1.0, {
               bodyColor: COL.obsidian,
@@ -1960,39 +2573,46 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
           } else {
             drawProductMark(ctx, cell.prod, cx, cy, pSize * 0.88, 1.0, {
               wireframeOnly: true,
-              strokeColor: `${cell.prod.accent}48`,
+              strokeColor: `${cell.prod.accent}52`,
+              lineWidth: isPortrait ? 2.4 : 2.0,
             });
           }
         } else {
-          const cardW = 280 * gScale;
-          const cardH = 165 * gScale;
+          const cardW = (isPortrait ? 350 : 280) * gScale;
+          const cardH = (isPortrait ? 215 : 165) * gScale;
           ctx.save();
-          ctx.strokeStyle = isActive ? COL.obsidian : 'rgba(236, 232, 225, 0.32)';
-          ctx.lineWidth = 2;
-          ctx.setLineDash([8, 6]);
+          ctx.strokeStyle = isActive ? COL.obsidian : 'rgba(236, 232, 225, 0.34)';
+          ctx.lineWidth = isPortrait ? 2.8 : 2;
+          ctx.setLineDash(isPortrait ? [11, 8] : [8, 6]);
           ctx.strokeRect(cx - cardW * 0.5, cy - cardH * 0.5, cardW, cardH);
           ctx.setLineDash([]);
-          drawTrackedText(ctx, L.slateTotemCenter(payload.reservedCount), cx, cy - 12, {
-            font: '700 26px "Menlo", "SF Mono", "PingFang SC", monospace',
+          drawTrackedText(ctx, L.slateTotemCenter(payload.reservedCount), cx, cy - (isPortrait ? 18 : 12), {
+            font: isPortrait
+              ? '700 36px "Menlo", "SF Mono", "PingFang SC", monospace'
+              : '700 26px "Menlo", "SF Mono", "PingFang SC", monospace',
             tracking: 3.0,
             color: isActive ? COL.obsidian : COL.paper,
             align: 'center',
           });
-          drawTrackedText(ctx, L.slateTotemSub, cx, cy + 26, {
-            font: '600 11px "Menlo", "SF Mono", "PingFang SC", monospace',
-            tracking: 2.5,
+          drawTrackedText(ctx, L.slateTotemSub, cx, cy + (isPortrait ? 34 : 26), {
+            font: isPortrait
+              ? '600 19px "Menlo", "SF Mono", "PingFang SC", monospace'
+              : '600 11px "Menlo", "SF Mono", "PingFang SC", monospace',
+            tracking: isPortrait ? 2.4 : 2.5,
             color: isActive ? COL.obsidian : COL.coral,
             align: 'center',
           });
           ctx.restore();
         }
 
-        ctx.strokeStyle = 'rgba(236, 232, 225, 0.20)';
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(236, 232, 225, 0.22)';
+        ctx.lineWidth = isPortrait ? 2.0 : 1.5;
         ctx.strokeRect(qx, qy, qw, qh);
-        drawTrackedText(ctx, cell.tag, qx + 24, qy + 28, {
-          font: '700 11px "Menlo", "SF Mono", "PingFang SC", monospace',
-          tracking: 2.0,
+        drawTrackedText(ctx, cell.tag, qx + 24, qy + (isPortrait ? 42 : 28), {
+          font: isPortrait
+            ? '700 20px "Menlo", "SF Mono", "PingFang SC", monospace'
+            : '700 11px "Menlo", "SF Mono", "PingFang SC", monospace',
+          tracking: isPortrait ? 1.6 : 2.0,
           color: isActive ? COL.obsidian : cell.accent,
         });
         ctx.restore();
@@ -2007,38 +2627,53 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
       shaderState.rimColor = hexToNormRGB(COL.coral);
 
       const letters = ['Y', 'A', 'D', 'O'];
-      const startOffsets: [number, number][] = [
-        [-640, -220],
-        [-220, 240],
-        [220, -240],
-        [640, 220],
-      ];
-      const targetXs = [-450, -150, 150, 450];
+      const convCY = isPortrait ? H * 0.455 : H * 0.5;
+      const startOffsets: [number, number][] = isPortrait
+        ? [
+            [-345, -520],
+            [-140, 480],
+            [140, -480],
+            [345, 520],
+          ]
+        : [
+            [-640, -220],
+            [-220, 240],
+            [220, -240],
+            [640, 220],
+          ];
+      const targetXs = isPortrait ? [-315, -105, 105, 315] : [-450, -150, 150, 450];
 
       ctx.save();
       ctx.strokeStyle = p > 0.84 ? COL.paper : COL.coral;
-      ctx.lineWidth = lerp(1, 7, Ease.expoIn(p));
+      ctx.lineWidth = lerp(isPortrait ? 1.8 : 1, isPortrait ? 9.5 : 7, Ease.expoIn(p));
       ctx.beginPath();
-      const beamHalf = lerp(120, 880, Ease.expoIn(p));
-      ctx.moveTo(W * 0.5 - beamHalf, H * 0.5);
-      ctx.lineTo(W * 0.5 + beamHalf, H * 0.5);
+      const beamHalf = lerp(isPortrait ? 90 : 120, isPortrait ? W * 0.46 : 880, Ease.expoIn(p));
+      ctx.moveTo(W * 0.5 - beamHalf, convCY);
+      ctx.lineTo(W * 0.5 + beamHalf, convCY);
       ctx.stroke();
       ctx.restore();
 
       const accents = payload.products.map((pr) => pr.accent);
+      const endGW = isPortrait ? 184 : 260;
+      const endGH = isPortrait ? 268 : 320;
+      const startGW = isPortrait ? 156 : 190;
+      const startGH = isPortrait ? 220 : 240;
+
       for (let i = 0; i < 4; i++) {
         const [ox, oy] = startOffsets[i];
         const gx = W * 0.5 + lerp(ox, targetXs[i], pull);
-        const gy = H * 0.5 + lerp(oy, 0, pull);
-        drawGlyph(ctx, letters[i], gx, gy, lerp(190, 260, pull), lerp(240, 320, pull), {
+        const gy = convCY + lerp(oy, 0, pull);
+        drawGlyph(ctx, letters[i], gx, gy, lerp(startGW, endGW, pull), lerp(startGH, endGH, pull), {
           stroke: accents[i % accents.length] ?? COL.coral,
-          lineWidth: lerp(1.8, 3.2, p),
+          lineWidth: lerp(isPortrait ? 2.6 : 1.8, isPortrait ? 4.4 : 3.2, p),
         });
       }
 
-      drawTrackedText(ctx, L.convergeCue, W * 0.5, H * 0.5 + 310, {
-        font: '700 12px "Menlo", "SF Mono", "PingFang SC", monospace',
-        tracking: 5.0,
+      drawTrackedText(ctx, L.convergeCue, W * 0.5, convCY + (isPortrait ? 375 : 310), {
+        font: isPortrait
+          ? '700 26px "Menlo", "SF Mono", "PingFang SC", monospace'
+          : '700 12px "Menlo", "SF Mono", "PingFang SC", monospace',
+        tracking: isPortrait ? 6.0 : 5.0,
         color: COL.coral,
         align: 'center',
       });
@@ -2070,6 +2705,7 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
     const shakeAmp = local < dur ? Math.exp(-local * 9.5) * 20.0 : 0.0;
     const shakeX = Math.sin(local * 95.0) * shakeAmp;
     const shakeY = Math.cos(local * 112.0) * shakeAmp * 0.7;
+    const centerY = isPortrait ? H * 0.455 : H * 0.5 + 4;
 
     ctx.save();
     ctx.translate(shakeX, shakeY);
@@ -2079,39 +2715,49 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
       if (rp > 0 && rp < 1) {
         ctx.strokeStyle =
           r === 0 ? `rgba(240, 103, 76, ${(1 - rp) * 0.58})` : `rgba(185, 217, 240, ${(1 - rp) * 0.45})`;
-        ctx.lineWidth = lerp(7, 1, Ease.expoOut(rp));
+        ctx.lineWidth = lerp(isPortrait ? 9 : 7, 1.2, Ease.expoOut(rp));
         ctx.beginPath();
-        ctx.arc(W * 0.5, H * 0.5 - 6, 120 + Ease.expoOut(rp) * 860, 0, Math.PI * 2);
+        ctx.arc(W * 0.5, centerY - 6, 120 + Ease.expoOut(rp) * (isPortrait ? 1080 : 860), 0, Math.PI * 2);
         ctx.stroke();
       }
     }
 
     const sigCrownP = clamp((local - 0.16) / 0.9);
     if (sigCrownP > 0.01) {
-      drawYadoSignature(ctx, W * 0.5, H * 0.5 - 262, 178, sigCrownP, {
-        color: COL.coral,
-        strokeWidth: 18,
-      });
+      drawYadoSignature(
+        ctx,
+        W * 0.5,
+        isPortrait ? centerY - 285 : H * 0.5 - 262,
+        isPortrait ? 256 : 178,
+        sigCrownP,
+        {
+          color: COL.coral,
+          strokeWidth: isPortrait ? 17 : 18,
+        },
+      );
     }
 
     const letters = ['Y', 'A', 'D', 'O'];
-    const glyphW = 248;
-    const glyphH = 308;
-    const kerning = lerp(108, 40, Ease.expoOut(clamp(local / 0.4)));
-    const dotSize = 50;
-    const totalLockupW = letters.length * glyphW + 3 * kerning + 26 + dotSize;
+    const glyphW = isPortrait ? 184 : 248;
+    const glyphH = isPortrait ? 268 : 308;
+    const kerning = isPortrait
+      ? lerp(72, 26, Ease.expoOut(clamp(local / 0.4)))
+      : lerp(108, 40, Ease.expoOut(clamp(local / 0.4)));
+    const dotGap = isPortrait ? 20 : 26;
+    const dotSize = isPortrait ? 42 : 50;
+    const totalLockupW = letters.length * glyphW + 3 * kerning + dotGap + dotSize;
     const startX = W * 0.5 - totalLockupW * 0.5;
-    const centerY = H * 0.5 + 4;
 
     const guideAlpha = clamp(invLerp(0.18, 0.6, local));
     if (guideAlpha > 0.01) {
-      ctx.strokeStyle = `rgba(236, 232, 225, ${0.12 * guideAlpha})`;
-      ctx.lineWidth = 1;
+      const guideInset = isPortrait ? 56 : 140;
+      ctx.strokeStyle = `rgba(236, 232, 225, ${(isPortrait ? 0.14 : 0.12) * guideAlpha})`;
+      ctx.lineWidth = isPortrait ? 1.4 : 1;
       ctx.beginPath();
-      ctx.moveTo(140, centerY - glyphH * 0.5);
-      ctx.lineTo(W - 140, centerY - glyphH * 0.5);
-      ctx.moveTo(140, centerY + glyphH * 0.5);
-      ctx.lineTo(W - 140, centerY + glyphH * 0.5);
+      ctx.moveTo(guideInset, centerY - glyphH * 0.5);
+      ctx.lineTo(W - guideInset, centerY - glyphH * 0.5);
+      ctx.moveTo(guideInset, centerY + glyphH * 0.5);
+      ctx.lineTo(W - guideInset, centerY + glyphH * 0.5);
       ctx.stroke();
     }
 
@@ -2122,7 +2768,7 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
       const gx = startX + i * (glyphW + kerning) + glyphW * 0.5;
 
       if (local < 0.32) {
-        const off = (1 - local / 0.32) * 15;
+        const off = (1 - local / 0.32) * (isPortrait ? 17 : 15);
         drawGlyph(ctx, letters[i], gx + off, centerY + off * 0.5, glyphW * s, glyphH * s, {
           fill: accents[i % accents.length] ?? COL.coral,
         });
@@ -2131,7 +2777,7 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
     }
 
     const dotPop = Ease.backOut(clamp((local - 0.14) / 0.34));
-    const dotX = startX + 4 * glyphW + 3 * kerning + 26;
+    const dotX = startX + 4 * glyphW + 3 * kerning + dotGap;
     const pulseT = TL.total - 0.72;
     const beatPulse = t <= TL.total ? 1.0 + 0.22 * Math.exp(-Math.pow((t - pulseT) * 10.0, 2)) : 1.0;
     const ds = dotSize * dotPop * beatPulse;
@@ -2142,75 +2788,170 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
     if (subReveal > 0.01) {
       ctx.save();
       ctx.globalAlpha = subReveal;
-      const lineY = centerY + glyphH * 0.5 + 54;
 
-      drawTrackedText(ctx, L.finalCreditLine, W * 0.5, lineY, {
-        font: '600 13px "Menlo", "SF Mono", "PingFang SC", monospace',
-        tracking: lerp(11.0, 4.4, subReveal),
-        color: COL.paper,
-        align: 'center',
-      });
+      if (isPortrait) {
+        /* 竖屏定版碑文：大字号分层出品署名 + 双层系列产品生态条 */
+        const creditY = centerY + glyphH * 0.5 + 88;
+        let nextRowY = creditY;
 
-      const stripY = lineY + 42;
-      const itemFont = '600 11px "Menlo", "SF Mono", "PingFang SC", monospace';
-      const itemTracking = 1.8;
-      ctx.font = itemFont;
-
-      const measureTracked = (str: string, trk: number): number => {
-        const chs = Array.from(str);
-        return chs.reduce((acc, c) => acc + ctx.measureText(c).width, 0) + Math.max(0, chs.length - 1) * trk;
-      };
-
-      type StripItem =
-        | { kind: 'prod'; prod: OpeningProductItem; label: string; width: number }
-        | { kind: 'reserved'; label: string; width: number };
-
-      const stripItems: StripItem[] = payload.products.map((pr) => {
-        const label = `${pr.codename} ${pr.name}`;
-        return { kind: 'prod', prod: pr, label, width: 26 + measureTracked(label, itemTracking) };
-      });
-      if (payload.reservedCount > 0) {
-        const rLabel = L.finalReservedChip(payload.reservedCount);
-        stripItems.push({ kind: 'reserved', label: rLabel, width: measureTracked(rLabel, itemTracking) + 20 });
-      }
-
-      const sepGap = 36;
-      const totalStripW =
-        stripItems.reduce((s, it) => s + it.width, 0) + Math.max(0, stripItems.length - 1) * sepGap;
-      let curStripX = W * 0.5 - totalStripW * 0.5;
-
-      stripItems.forEach((it, idx) => {
-        if (it.kind === 'prod') {
-          drawProductMark(ctx, it.prod, curStripX + 10, stripY, 22, 1.0);
-          drawTrackedText(ctx, it.label, curStripX + 26, stripY + 1, {
-            font: itemFont,
-            tracking: itemTracking,
-            color: it.prod.accent,
+        if (payload.lang === 'en') {
+          drawTrackedText(ctx, 'A YADO PRODUCTION  ·  INDIE DEVELOPER', W * 0.5, creditY, {
+            font: '600 25px "Menlo", "SF Mono", monospace',
+            tracking: lerp(6.8, 2.6, subReveal),
+            color: COL.paper,
+            align: 'center',
           });
+          drawTrackedText(ctx, 'YADO.RUN', W * 0.5, creditY + 46, {
+            font: '700 23px "Menlo", "SF Mono", monospace',
+            tracking: lerp(11.0, 6.2, subReveal),
+            color: COL.coral,
+            align: 'center',
+          });
+          nextRowY = creditY + 122;
         } else {
+          drawTrackedText(ctx, '芽豆出品  ·  独立开发  ·  YADO.RUN', W * 0.5, creditY, {
+            font: '600 28px "Menlo", "SF Mono", "PingFang SC", monospace',
+            tracking: lerp(9.5, 4.4, subReveal),
+            color: COL.paper,
+            align: 'center',
+          });
+          nextRowY = creditY + 86;
+        }
+
+        const itemFont = '600 25px "Menlo", "SF Mono", "PingFang SC", monospace';
+        const itemTracking = 2.2;
+        ctx.font = itemFont;
+
+        const measureTracked = (str: string, trk: number): number => {
+          const chs = Array.from(str);
+          return chs.reduce((acc, c) => acc + ctx.measureText(c).width, 0) + Math.max(0, chs.length - 1) * trk;
+        };
+
+        const prodEntries = payload.products.map((pr) => {
+          const label = `${pr.codename} ${pr.name}`;
+          return { prod: pr, label, width: 52 + measureTracked(label, itemTracking) };
+        });
+
+        /* 每行最多排 2 款公开产品，后续新增产品时自动纵向换行 */
+        const sepGap = 52;
+        for (let i = 0; i < prodEntries.length; i += 2) {
+          const rowSlice = prodEntries.slice(i, i + 2);
+          const rowW =
+            rowSlice.reduce((s, it) => s + it.width, 0) + Math.max(0, rowSlice.length - 1) * sepGap;
+          let curX = W * 0.5 - rowW * 0.5;
+
+          rowSlice.forEach((it, idx) => {
+            drawProductMark(ctx, it.prod, curX + 20, nextRowY, 42, 1.0);
+            drawTrackedText(ctx, it.label, curX + 52, nextRowY + 2, {
+              font: itemFont,
+              tracking: itemTracking,
+              color: it.prod.accent,
+            });
+            curX += it.width;
+            if (idx < rowSlice.length - 1) {
+              drawTrackedText(ctx, '/', curX + sepGap * 0.5, nextRowY + 2, {
+                font: '400 24px "Menlo", monospace',
+                tracking: 0,
+                color: COL.chalkDim,
+                align: 'center',
+              });
+              curX += sepGap;
+            }
+          });
+          nextRowY += 74;
+        }
+
+        if (payload.reservedCount > 0) {
+          const rLabel = L.finalReservedChip(payload.reservedCount);
+          const rFont = '600 23px "Menlo", "SF Mono", "PingFang SC", monospace';
+          const rTrack = 3.2;
+          ctx.font = rFont;
+          const rW = measureTracked(rLabel, rTrack) + 56;
+          const rH = 48;
           ctx.save();
-          ctx.strokeStyle = 'rgba(236, 232, 225, 0.30)';
-          ctx.setLineDash([3, 3]);
-          ctx.strokeRect(curStripX, stripY - 11, it.width, 22);
+          ctx.strokeStyle = 'rgba(236, 232, 225, 0.34)';
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([6, 5]);
+          ctx.strokeRect(W * 0.5 - rW * 0.5, nextRowY - rH * 0.5, rW, rH);
           ctx.restore();
-          drawTrackedText(ctx, it.label, curStripX + it.width * 0.5, stripY + 1, {
-            font: itemFont,
-            tracking: itemTracking,
+          drawTrackedText(ctx, rLabel, W * 0.5, nextRowY + 1, {
+            font: rFont,
+            tracking: rTrack,
             color: COL.chalkDim,
             align: 'center',
           });
         }
-        curStripX += it.width;
-        if (idx < stripItems.length - 1) {
-          drawTrackedText(ctx, '/', curStripX + sepGap * 0.5, stripY + 1, {
-            font: '400 11px "Menlo", monospace',
-            tracking: 0,
-            color: COL.chalkDim,
-            align: 'center',
-          });
-          curStripX += sepGap;
+      } else {
+        const lineY = centerY + glyphH * 0.5 + 54;
+
+        drawTrackedText(ctx, L.finalCreditLine, W * 0.5, lineY, {
+          font: '600 13px "Menlo", "SF Mono", "PingFang SC", monospace',
+          tracking: lerp(11.0, 4.4, subReveal),
+          color: COL.paper,
+          align: 'center',
+        });
+
+        const stripY = lineY + 42;
+        const itemFont = '600 11px "Menlo", "SF Mono", "PingFang SC", monospace';
+        const itemTracking = 1.8;
+        ctx.font = itemFont;
+
+        const measureTracked = (str: string, trk: number): number => {
+          const chs = Array.from(str);
+          return chs.reduce((acc, c) => acc + ctx.measureText(c).width, 0) + Math.max(0, chs.length - 1) * trk;
+        };
+
+        type StripItem =
+          | { kind: 'prod'; prod: OpeningProductItem; label: string; width: number }
+          | { kind: 'reserved'; label: string; width: number };
+
+        const stripItems: StripItem[] = payload.products.map((pr) => {
+          const label = `${pr.codename} ${pr.name}`;
+          return { kind: 'prod', prod: pr, label, width: 26 + measureTracked(label, itemTracking) };
+        });
+        if (payload.reservedCount > 0) {
+          const rLabel = L.finalReservedChip(payload.reservedCount);
+          stripItems.push({ kind: 'reserved', label: rLabel, width: measureTracked(rLabel, itemTracking) + 20 });
         }
-      });
+
+        const sepGap = 36;
+        const totalStripW =
+          stripItems.reduce((s, it) => s + it.width, 0) + Math.max(0, stripItems.length - 1) * sepGap;
+        let curStripX = W * 0.5 - totalStripW * 0.5;
+
+        stripItems.forEach((it, idx) => {
+          if (it.kind === 'prod') {
+            drawProductMark(ctx, it.prod, curStripX + 10, stripY, 22, 1.0);
+            drawTrackedText(ctx, it.label, curStripX + 26, stripY + 1, {
+              font: itemFont,
+              tracking: itemTracking,
+              color: it.prod.accent,
+            });
+          } else {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(236, 232, 225, 0.30)';
+            ctx.setLineDash([3, 3]);
+            ctx.strokeRect(curStripX, stripY - 11, it.width, 22);
+            ctx.restore();
+            drawTrackedText(ctx, it.label, curStripX + it.width * 0.5, stripY + 1, {
+              font: itemFont,
+              tracking: itemTracking,
+              color: COL.chalkDim,
+              align: 'center',
+            });
+          }
+          curStripX += it.width;
+          if (idx < stripItems.length - 1) {
+            drawTrackedText(ctx, '/', curStripX + sepGap * 0.5, stripY + 1, {
+              font: '400 11px "Menlo", monospace',
+              tracking: 0,
+              color: COL.chalkDim,
+              align: 'center',
+            });
+            curStripX += sepGap;
+          }
+        });
+      }
 
       ctx.restore();
     }
@@ -2221,28 +2962,50 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
     drawViewfinderHUD(ctx, t, frame, '05', L.scenes.s5Premiere, COL.coral, false, hudFadeOut);
   }
 
-  /** 根据真实容器宽高比同步全画幅分辨率与 1920x1080 居中坐标映射 */
+  /** 根据真实容器宽高比切换「桌面横银幕母版」与「移动竖海报母版」，并同步 GPU 渲染缓冲 */
   function syncCanvasMetrics(): boolean {
     const cssW = Math.max(320, stageEl!.clientWidth || window.innerWidth);
     const cssH = Math.max(320, stageEl!.clientHeight || window.innerHeight);
     const aspect = cssW / cssH;
 
-    let nextW = W;
-    let nextH = H;
-    if (aspect >= W / H) {
-      nextH = H;
-      nextW = Math.round(H * aspect);
-    } else if (aspect >= 1.0) {
-      nextW = W;
-      nextH = Math.round(W / aspect);
+    const nextPortrait = aspect < 0.82;
+    let nextStageW = LAND_W;
+    let nextStageH = LAND_H;
+    let nextBufW = LAND_W;
+    let nextBufH = LAND_H;
+
+    if (nextPortrait) {
+      if (aspect <= PORT_BASE_W / PORT_MIN_H) {
+        nextStageW = PORT_BASE_W;
+        nextStageH = Math.round(PORT_BASE_W / aspect);
+      } else {
+        nextStageH = PORT_MIN_H;
+        nextStageW = Math.round(PORT_MIN_H * aspect);
+      }
+      const dpr = Math.min(window.devicePixelRatio || 2, 2.5);
+      nextBufH = Math.round(clamp(cssH * dpr, 1360, 1920));
+      nextBufW = Math.max(540, Math.round(nextBufH * aspect));
+    } else if (aspect >= LAND_W / LAND_H) {
+      nextBufH = LAND_H;
+      nextBufW = Math.round(LAND_H * aspect);
     } else {
-      nextH = 1680;
-      nextW = Math.max(540, Math.round(nextH * aspect));
+      nextBufW = LAND_W;
+      nextBufH = Math.round(LAND_W / aspect);
     }
 
-    const changed = nextW !== bufW || nextH !== bufH || (glCanvas !== null && glCanvas.width !== nextW);
-    bufW = nextW;
-    bufH = nextH;
+    const changed =
+      nextPortrait !== isPortrait ||
+      nextStageW !== W ||
+      nextStageH !== H ||
+      nextBufW !== bufW ||
+      nextBufH !== bufH ||
+      (glCanvas !== null && glCanvas.width !== nextBufW);
+
+    isPortrait = nextPortrait;
+    W = nextStageW;
+    H = nextStageH;
+    bufW = nextBufW;
+    bufH = nextBufH;
     artScale = Math.min(bufW / W, bufH / H);
     artOffX = (bufW - W * artScale) * 0.5;
     artOffY = (bufH - H * artScale) * 0.5;
