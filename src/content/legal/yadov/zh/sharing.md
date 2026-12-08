@@ -1,8 +1,8 @@
 ---
 app: 芽豆空间
 title: 第三方信息共享清单
-updated: 2026-12-03
-effective: 2026-12-03
+updated: 2026-12-07
+effective: 2026-12-07
 ---
 
 本清单是[《隐私政策》](/zh/legal/yadov/privacy/)的组成部分，说明本 App 向第三方提供个人信息、委托第三方处理个人信息，以及 App 内使用第三方组件的情况。
@@ -30,8 +30,9 @@ effective: 2026-12-03
 | iCloud（CloudKit 私有数据库） | Apple | 只在你打开 iCloud 后 | 加密过的照片、视频、空间和钥匙包，**都是加密的**（除了隐私政策里列出的少量技术信息，比如每一项是照片还是视频），存在你自己 Apple 账号的 iCloud 里，占用你自己的空间 |
 | 面容 ID | Apple（在你的手机上完成） | 你开启面容 ID 解锁时 | 面容数据由 iOS 系统在手机上处理，App 拿不到 |
 | 系统选图器、系统相册 | Apple（在你的手机上完成） | 导入、删除原图、存回系统相册时 | 你选中的照片和视频；只在手机上处理 |
+| App Store（App 内购买） | Apple | 你查看价格、购买、恢复购买时 | 购买、付款、续费和退款都由 Apple 完成，我们拿不到你的付款信息和 Apple 账号；App 在手机上验证 Apple 签名的交易记录 |
 
-iCloud 等服务适用 [Apple 隐私政策](https://www.apple.com.cn/legal/privacy/szh/)。Apple 账号国家或地区为中国大陆的，iCloud 由云上艾珀（贵州）技术有限公司运营，适用其相应条款。
+iCloud、App Store 等服务适用 [Apple 隐私政策](https://www.apple.com.cn/legal/privacy/szh/)。Apple 账号国家或地区为中国大陆的，iCloud 由云上艾珀（贵州）技术有限公司运营，适用其相应条款。
 
 ## 五、我们的网站和邮箱用到的服务
 

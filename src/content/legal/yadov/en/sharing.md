@@ -1,8 +1,8 @@
 ---
 app: Yado Vault
 title: Third-Party Sharing List
-updated: 2026-12-03
-effective: 2026-12-03
+updated: 2026-12-07
+effective: 2026-12-07
 ---
 
 This list is part of our [Privacy Policy](/legal/yadov/privacy/). It explains whether the App provides personal information to third parties, has it processed by service providers, or contains third-party libraries.
@@ -30,8 +30,9 @@ The services below are provided by iOS and your own Apple Account. You turn them
 | iCloud (CloudKit private database) | Apple | Only after you turn on iCloud | Your encrypted photos, videos, spaces and keybag, **encrypted** (except a few technical details listed in the Privacy Policy, such as whether an item is a photo or a video), stored in your own Apple Account's iCloud using your own storage |
 | Face ID | Apple (on your phone) | When you unlock with Face ID | Face data is processed by iOS on your phone; the App never receives it |
 | System photo picker and Photos | Apple (on your phone) | When you import, delete originals or save back to your library | The photos and videos you choose, processed on your phone only |
+| App Store (in-app purchases) | Apple | When you view prices, buy or restore purchases | Purchases, payment, renewals and refunds are handled by Apple, and we never receive your payment details or Apple Account; the App verifies Apple-signed transactions on your phone |
 
-These services are covered by [Apple's Privacy Policy](https://www.apple.com/legal/privacy/). For Apple Accounts whose country or region is mainland China, iCloud is operated by AIPO Cloud (Guizhou) Technology Co. Ltd under its own terms.
+iCloud, the App Store and these other services are covered by [Apple's Privacy Policy](https://www.apple.com/legal/privacy/). For Apple Accounts whose country or region is mainland China, iCloud is operated by AIPO Cloud (Guizhou) Technology Co. Ltd under its own terms.
 
 ## 5. Services used by our website and mailbox
 

@@ -1,8 +1,8 @@
 ---
 app: Yado Vault
 title: Privacy Policy
-updated: 2026-12-03
-effective: 2026-12-03
+updated: 2026-12-07
+effective: 2026-12-07
 ---
 
 Yado Vault ("the App") is a private space for your photos and videos that only you can open, developed and operated by the independent developer **YU JUNJIE** ("we", "us"). This policy explains in plain language what information the App handles, where it is kept, who is involved, and how you can control it.
@@ -13,7 +13,7 @@ Yado Vault ("the App") is a private space for your photos and videos that only y
 
 - **The App collects no data from you.** Your photos and videos live on your phone and, only if you turn it on, in your own iCloud, and they are encrypted in both places. **We run no servers and can neither see nor reach them.**
 - No accounts, nothing to sign up for or sign in to. No ads, no analytics, no crash reporting, and no third-party SDKs of any kind.
-- **The App's only network traffic is to Apple's CloudKit, and only after you turn on iCloud.** Opening this policy or the other documents in the App loads our website in the system's Safari view; see section 1, "Viewing these documents in the App".
+- **The App talks only to Apple's servers: CloudKit, after you turn on iCloud, and the App Store, for in-app purchases.** Purchases are handled by Apple, and we never receive your payment details or Apple Account; see section 1, "In-app purchases". Opening this policy or the other documents in the App loads our website in the system's Safari view; see section 1, "Viewing these documents in the App".
 - **Only you know your password and recovery key. If you lose both (and Face ID unlock doesn't work either), your content cannot be recovered, and we cannot help.**
 
 ## 1. What the App handles
@@ -60,7 +60,15 @@ The App asks for a permission only when you use the related feature, and you can
 | Photos (add only) | Saving a photo or video back to your photo library | You can't save back to your library, but you can still export through the share sheet |
 | Face ID | Unlocking with your face | You unlock with your password only |
 
-**About your photo library**: photos and videos are chosen with the system picker, which gives the App only the items you select. It can't see the rest of your library, so **importing needs no photo library permission**.
+**About your photo library**: photos and videos are chosen with the system picker, which gives the App only the items you select. It can't see the rest of your library, so **importing needs no photo library permission**. "Save to Photos" in the disguise saves the current wallpaper to your library, also with add-only permission.
+
+### Disguise (optional, off by default)
+
+You can turn on Disguise in Settings. The App then opens to a wallpaper app, and Face ID or your password appears only after you do what you set up: draw a shape, or follow a sequence of changing wallpapers and tapping "About".
+
+- The shape you draw (the coordinates of a few strokes) and your sequence (as a salted hash) **are stored only in this phone's Keychain. They are not included in backups, not stored in iCloud, and never sent to us**;
+- The Disguise settings, recognition strictness and the look of the wallpaper are stored on this phone;
+- The shape and sequence only lead you to the door. They play no part in encryption, and Face ID or your password is still needed behind it.
 
 ### Viewing these documents in the App
 
@@ -69,6 +77,17 @@ This policy, the Terms of Use and the Third-Party Sharing List are published on 
 - The request is made by the system's Safari view, just like opening a web page in a browser: our website's hosting provider receives your IP address, browser and system information, the time and the page requested, in order to deliver the page and keep the website secure;
 - These pages contain **no analytics, advertising or tracking code and set no cookies**. The App attaches no identifier and cannot see what you do in the Safari view;
 - Other than this, **the App itself never sends a request to our servers**.
+
+### In-app purchases
+
+The App can be used for free, and also offers a paid full version (monthly or yearly auto-renewing subscriptions, or a one-time lifetime purchase).
+
+- **Purchases, payment, renewals, cancellations and refunds are all handled by Apple through the App Store.** We never receive your payment method, Apple Account or contact details;
+- The App uses Apple's StoreKit to get prices from the App Store, make purchases and check what you have bought. Transactions are signed by Apple and verified on this phone, **without going through any server of ours**;
+- The App records on this phone when you first set your password, only to work out how long the new-user price remains available. This is not sent to anyone;
+- Apple gives us sales reports (for example, how many were sold and the proceeds in each country or region). These reports contain nothing that identifies you.
+
+Purchase information is handled by Apple under its privacy policy.
 
 ### Feedback
 
@@ -102,7 +121,9 @@ We will not disclose your personal information publicly unless you give separate
 | Photos, videos, spaces and keybag (all encrypted) | The App's folder on your phone | Under your control, until you delete them or delete the App |
 | The above, encrypted (only if you turn on iCloud). With "Keep in iCloud", some originals are kept only here and the phone keeps just their thumbnails | The private iCloud database of your own Apple Account | Under your control, until you delete them, subject to Apple's terms |
 | Copy of the master key used for Face ID | This phone's Keychain, not included in backups | Until you turn off Face ID, your face data changes, or you delete the App |
+| Disguise shape and sequence | This phone's Keychain, not included in backups | Until you turn off Disguise or delete the App |
 | Recovery key | Only wherever you wrote it down | Kept by you |
+| Purchase records | Apple; a copy is kept on this phone by iOS | Under Apple's rules |
 | Feedback emails you send us | Our mailbox | As long as needed to handle your feedback; you can ask us to delete them |
 
 **Device backups**: like other apps on your phone, the App's encrypted data is included in iCloud Backup, computer backups and phone-to-phone transfers (as ciphertext). Deleting the App does not delete existing backups.
@@ -119,9 +140,9 @@ We will not disclose your personal information publicly unless you give separate
 ## 6. Your choices and rights
 
 - **Access, copy and export**: your photos and videos are always visible in the App, and you can export the originals or save them back to your photo library at any time, always for free.
-- **Delete**: delete any photo, video or space in the App (it goes to Recently Deleted for 30 days first, or you can delete it permanently right away).
+- **Delete**: delete any photo, video or space in the App (it goes to Recently Deleted first, for 7 days in the free version or for as long as you choose in the full version, or you can delete it permanently right away).
 - **Delete all your data**: the App has no accounts, so there is no account to delete. **Deleting the App deletes all of its data on this phone.** Your data in iCloud can be deleted under Storage in the App, or under Manage Storage for iCloud in iOS Settings. Old device backups have to be deleted by you in iOS. **If you use "Keep in iCloud", deleting your iCloud data also deletes the originals kept only there.**
-- **Withdraw consent**: turn off iCloud, turn off Face ID, or revoke permissions in iOS Settings, at any time.
+- **Withdraw consent**: turn off iCloud, Face ID or Disguise, or revoke permissions in iOS Settings, at any time.
 - **Feedback emails**: you can ask us to access, correct or delete emails you sent us.
 - **Ask and complain**: contact us for an explanation of this policy.
 

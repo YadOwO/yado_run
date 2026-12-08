@@ -1,8 +1,8 @@
 ---
 app: Yado Vault
 title: Terms of Use
-updated: 2026-12-03
-effective: 2026-12-03
+updated: 2026-12-07
+effective: 2026-12-07
 ---
 
 Welcome to Yado Vault ("the App"). These Terms are an agreement between you and the developer and operator of the App, the independent developer **YU JUNJIE** ("we", "us").
@@ -18,6 +18,8 @@ The App is a private space only you can open:
 - You can store photos and videos (including Live Photos) from your photo library, organize them in several spaces, and view, export or save them back to your library at any time;
 - The App has its own password, and your phone's passcode cannot open it; you can also turn on Face ID to unlock;
 - By default your content stays on this phone only ("This iPhone Only"). You can also turn on iCloud to store your encrypted content in your own iCloud;
+- You can turn on Disguise, so the App opens to a wallpaper app and shows the unlock screen only after you draw your shape or follow your sequence;
+- There is a free version and a paid full version; see section 6;
 - The App has no accounts, requires no sign-up or sign-in, and has no servers of ours.
 
 We may add, change or remove features. We will tell you in the App in advance about changes that significantly affect you.
@@ -41,16 +43,24 @@ We may add, change or remove features. We will tell you in the App in advance ab
 1. The App does its best never to lose your content, but any software or device can fail.
 2. **With "This iPhone Only", your content exists on this one phone. If you delete the App, or your phone is lost or damaged, and you have no device backup, your content cannot be recovered.** Back up what matters, or turn on iCloud.
 3. With "Keep in iCloud", some originals exist only in iCloud. **If your iCloud data is deleted (for example in iOS Settings, or because your Apple Account can no longer be used), those originals cannot be recovered.** Content not yet uploaded to iCloud is also lost if your phone is lost.
-4. Content you delete permanently in the App, or that stays in Recently Deleted for 30 days, cannot be restored.
+4. Content you delete permanently in the App, or that stays in Recently Deleted for the retention period (7 days in the free version, or what you choose in the full version), cannot be restored.
 5. The App has no accounts. See the Privacy Policy for how to delete all your data.
 
 ## 5. iCloud
 
 iCloud is provided by Apple and is a service you use yourself. **Whether iCloud is available, how much storage you have and how long data is kept are decided by Apple and your iCloud settings, under Apple's terms.** If your iCloud storage is full, you sign out of iCloud, or Apple's service is unavailable, syncing pauses; the App does not delete the content on your phone because of it.
 
-## 6. Price
+## 6. Free version, full version and payment
 
-This version is free, with no in-app purchases. **Viewing and exporting what you have already stored will always be free.** If we introduce paid features in the future, we will explain them in the App beforehand.
+1. **The free version** can be used free of charge indefinitely, with these limits: 1 space; 10 photos and 10 videos (not counting Recently Deleted); no Live Photos; password unlock only; "This iPhone Only" storage only; and a fixed 7-day Recently Deleted period.
+2. **The full version** removes these limits and adds Face ID, iCloud (sync and Keep in iCloud), Disguise, a Recently Deleted period of your choice, and paid features we add later. The paywall in the App describes exactly what is included.
+3. **How to buy**:
+   - **Auto-renewing subscriptions**, monthly or yearly. Payment is charged to your Apple Account when you confirm the purchase. **Your subscription renews automatically for the same period at the then-current price unless auto-renew is turned off at least 24 hours before the end of the current period**; your account is charged for renewal within 24 hours before the end of the current period. You can manage or cancel your subscription at any time in your iPhone's Settings > Apple Account > Subscriptions; after canceling, you keep access until the end of the current period.
+   - **Lifetime purchase**: a one-time payment for continued access to the full version, with no renewal. New users see a new-user price for 72 hours after first setting their password; both prices unlock exactly the same features, and after that period only the standard price is offered.
+   - Prices are as shown in the App before you buy, including applicable local taxes. We may change prices for future purchases; if a subscription price goes up, Apple will notify you and ask for your consent where required under its rules.
+4. **Payments and refunds are handled by Apple.** To request a refund, follow Apple's process; we cannot issue refunds directly. On a new phone or after reinstalling, use "Restore Purchases" in the App. The full version does not currently support Family Sharing.
+5. **If your subscription ends, is canceled or refunded, you return to the free version, and what you have stored is not affected:** all your photos, videos and spaces stay, and **you can always view, play, export and delete them**; items in Recently Deleted can always be restored, and anything already in iCloud can always be downloaded back. Items over the free limits just can't be added to. A Disguise you have set up stays as it is and keeps working, but can't be changed; Face ID is turned off and you unlock with your password.
+6. **Viewing, exporting, deleting and restoring what you have already stored will always be free.**
 
 ## 7. Intellectual property
 
@@ -72,7 +82,7 @@ The App's software, interface design, icons, text and other content belong to us
 These Terms are between you and us, not Apple:
 
 1. We, not Apple, are responsible for the App and its content. Apple has no obligation to provide any maintenance or support for the App.
-2. If the App fails to conform to any applicable warranty, you may notify Apple, and Apple will refund the purchase price (if any). To the extent permitted by law, Apple has no other warranty obligation for the App.
+2. If the App fails to conform to any applicable warranty, you may notify Apple, and Apple will refund the purchase price (if any, including in-app purchases). To the extent permitted by law, Apple has no other warranty obligation for the App.
 3. We, not Apple, are responsible for any claims relating to the App, including product liability claims, claims that the App fails to meet legal or regulatory requirements, and consumer protection claims.
 4. If a third party claims the App infringes their intellectual property, we, not Apple, are responsible for the investigation, defense, settlement and discharge of that claim.
 5. You represent that you are not located in a country subject to a U.S. Government embargo or designated as "terrorist supporting", and that you are not on any U.S. Government list of prohibited or restricted parties.
