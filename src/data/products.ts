@@ -188,7 +188,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'yadoa',
     codename: 'yadoA',
-    name: { en: 'yado Assets', zh: '芽豆资产' },
+    name: { en: 'Yado Asset', zh: '芽豆资产' },
     status: 'coming-soon',
     accent: '#F0674C',
     platform: 'iOS 18+',
@@ -254,7 +254,7 @@ export const PRODUCTS: Product[] = [
         zh: '芽豆资产（Yado Asset）是一款面向 iPhone（iOS 18+）的账户资产管理与 AI 语音记账 App。说一句话就能记成多笔账，支持拍照识小票、多账户净资产汇总、订阅管理、周期记账与外币记账；基础记账不登录也能用，数据默认存在本机，云同步默认关闭。',
       },
       category: 'FinanceApplication',
-      alternateNames: ['Yado Asset', 'yado Assets', '芽豆资产', '芽豆資產', 'yadoA'],
+      alternateNames: ['Yado Asset', '芽豆资产', '芽豆資產', 'yadoA'],
       features: {
         en: [
           'Voice, text, and receipt-photo bookkeeping via Yado Assistant (split one sentence into multiple entries)',

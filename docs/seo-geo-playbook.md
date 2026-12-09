@@ -45,7 +45,7 @@ ChatGPT、Perplexity、Google AI Overview、DeepSeek 推荐 App 时，**第三�
 
 ### 1. 统一实体命名（非常重要）
 全网发帖、目录提交、个人简介里保持一致写法，避免 AI 把同一产品拆成多个实体：
-- 芽豆资产：`Yado Asset` / `芽豆资产`（建议择机将 `yado_run/src/data/products.ts` 里的 `yado Assets` 同步改为 `Yado Asset`，与 App 桌面名、App Store 名称、隐私政策保持完全一致）
+- 芽豆资产：`Yado Asset` / `芽豆资产`（已与 App 桌面名、App Store 名称、隐私政策统一）
 - 芽豆有物：`yado Items` / `芽豆有物`
 - 芽豆空间：`Yado Vault` / `芽豆空间`
 
@@ -86,4 +86,4 @@ App Store 真实评价里的自然词句会被 Apple 和 AI 抓取。后续可�
 
 `yadoA` 已于 2026-12-09 完成一轮高质量四语言 ASO（zh-Hans / en-US / zh-Hant / en-GB 名称+副标题+关键词全去重并逼近字数上限，严格符合审核指南）。当前无需重写，仅附两条上架后迭代建议：
 1. **上架 2 周后看 App Store Connect 搜索展示数据**：根据真实曝光词微调 100 字符关键词字段，优先保留带来下载转化的词（如 `net worth`、`voice`、`receipt`、`subscription`、`多币种`、`净资产`）。
-2. **统一英文名口径**：确认后将 `yado_run/src/data/products.ts` 中的 `yado Assets` 同步改为 `Yado Asset`，让官网标题、App Store 标题与 AI 知识库完全对齐。
+2. **英文名口径已统一**：`yado_run`、App 桌面名、App Store 名称与隐私政策均已统一为 `Yado Asset`。
