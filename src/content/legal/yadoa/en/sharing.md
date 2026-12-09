@@ -22,7 +22,7 @@ AI bookkeeping needs a large language model to understand what you say and the i
 
 **Never sent:** your account ID, nickname, email, device identifier or IP address. Our server sends the information over an encrypted connection; the provider uses it to produce the result and processes it under its own terms and privacy policy.
 
-Which providers we use depends on the region of your App Store account when you signed in or signed up: **accounts in mainland China use only the providers in China; accounts in all other regions use OpenRouter (United States).** OpenRouter forwards each request to a host that runs the model. We only allow hosts that don't keep request content beyond processing it and don't use it to train models; these hosts may be in the United States or in other countries or regions.
+Which providers we use depends on the region of your App Store account when you signed in or signed up (or, when trying it without an account, its current region): **accounts in mainland China use only the providers in China; accounts in all other regions use OpenRouter (United States).** OpenRouter forwards each request to a host that runs the model. We only allow hosts that don't keep request content beyond processing it and don't use it to train models; these hosts may be in the United States or in other countries or regions.
 
 | Provider | Operated by | Location | Used for users in | Website |
 | --- | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ Which providers we use depends on the region of your App Store account when you 
 | --- | --- | --- | --- | --- |
 | Sign in with Apple | Apple Inc. | When you choose to sign in with Apple | Your Apple identifier, and the name and email you choose to share (which may be an Apple relay address) | Apple verifies your identity and provides this information to us |
 | Apple speech recognition | Apple Inc. | Voice bookkeeping on devices or iOS versions without on-device recognition | Your speech | Sent by iOS directly to Apple; we are not involved and never receive the audio |
+| Free-trial abuse prevention (DeviceCheck) | Apple Inc. | When you try AI bookkeeping without an account | A one-time device token from Apple DeviceCheck; a "used up" marker when the trial runs out | Apple confirms the request comes from a genuine Apple device and keeps whether the trial is used up for that device; Apple doesn't tell us who the device belongs to |
 | In-app purchases | Apple Inc. | When you buy points or become a member in the App | A randomly generated purchase identifier (contains none of your account information); payment details are handled by Apple and never reach us | Apple handles payment through the App Store and uses the identifier to tell which account a purchase belongs to |
 
 These services are covered by [Apple's Privacy Policy](https://www.apple.com/legal/privacy/).

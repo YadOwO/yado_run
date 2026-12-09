@@ -16,7 +16,7 @@ If you are under 18, please read these Terms with a parent or guardian and use t
 The App is a personal bookkeeping app:
 
 - **Core features**: manual entries, accounts and categories, charts, recurring entries, reminders, import and export. They need no account, and your data stays on your device;
-- **Optional features**: with an account, you can use Sync, AI bookkeeping (voice, text, images), AI points and daily check-in, and feedback.
+- **Optional features**: with an account, you can use Sync, AI bookkeeping (voice, text, images), AI points and daily check-in, and feedback. Without an account, each device can try AI bookkeeping a few times for free, as shown in the App; after that, you need to sign in to keep using it.
 
 We may add, change or remove features. We will tell you in the App in advance about changes that significantly affect you.
 
@@ -57,7 +57,7 @@ You must not:
 
 1. Yado Asset Plus ("membership") is an auto-renewable subscription in the App, billed monthly or yearly, at the price shown in the App and the App Store before you buy. New members may get an introductory price for the first period; after that, it renews at the renewal price shown when you bought it.
 2. **Within 24 hours before the current period ends, Apple charges your Apple Account for the next period and the membership renews automatically. To cancel, turn off auto-renewal in Settings › Apple Account › Subscriptions on your iPhone at least 24 hours before the current period ends; you keep the membership until the end of that period.**
-3. A membership belongs to the Yado account you were signed in to when you bought it. A membership bought with one Apple Account can be used by only one Yado account.
+3. You don't need an account to become a member. A membership bought while signed in is linked to that Yado account; one bought while signed out is linked to the first Yado account you sign in to afterwards. A membership bought with one Apple Account can be linked to only one Yado account, and monthly membership points go only to that account; the other member features work on any device signed in to the same Apple Account. If the linked Yado account is deleted, the membership can be linked to the next Yado account you sign in to.
 4. Members receive AI points every month, in the amount shown in the App. **Membership points expire as shown in the App; unused points are void after they expire and don't carry over to the next month.**
 5. The features included in membership are those described on the membership page in the App. When the membership ends or is canceled, member features stop working. Data you recorded as a member is not deleted, and records over the free version's limits are kept and can still be viewed, edited and deleted.
 6. Payments, renewals and refunds are handled by Apple, and refunds are requested from Apple under Apple's rules. If Apple refunds a period, the membership for that period ends immediately and we remove the unused points given for that period.
