@@ -129,7 +129,10 @@ const themeStyle = theme ? themeVars(theme) : undefined;
     <slot name="head" />
   </head>
   <body data-runtime={runtime}>
-    <div class="cad-backdrop" aria-hidden="true"></div>
+    {
+      /* 产品自己的世界里不铺网格：App 里没有这层网格，产品页的规格表、看点、上映信息又都有自己的线，叠在网格上会交错 */
+      !theme && <div class="cad-backdrop" aria-hidden="true"></div>
+    }
     <Hud lang={lang} path={path} firstScene={firstScene} opening={opening} />
 
     <main>
