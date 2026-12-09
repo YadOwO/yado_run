@@ -3045,6 +3045,20 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
     gl = glCanvas.getContext('webgl2', { antialias: false, powerPreference: 'high-performance' });
     if (!gl) return true;
 
+    /** 画布已被锁定为 webgl2，getContext('2d') 会返回 null：着色器失败时换一块新画布走 2D 回退 */
+    const fallBackTo2d = (): boolean => {
+      const fresh = document.createElement('canvas');
+      fresh.className = 'opening__canvas';
+      fresh.width = bufW;
+      fresh.height = bufH;
+      glCanvas?.replaceWith(fresh);
+      glCanvas = fresh;
+      gl = null;
+      glProg = null;
+      typoTex = null;
+      return true;
+    };
+
     const compile = (type: number, src: string): WebGLShader | null => {
       const s = gl!.createShader(type);
       if (!s) return null;
@@ -3055,13 +3069,14 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
 
     const vs = compile(gl.VERTEX_SHADER, VERT_SRC);
     const fs = compile(gl.FRAGMENT_SHADER, FRAG_SRC);
-    if (!vs || !fs) return true;
+    if (!vs || !fs) return fallBackTo2d();
 
     glProg = gl.createProgram();
-    if (!glProg) return true;
+    if (!glProg) return fallBackTo2d();
     gl.attachShader(glProg, vs);
     gl.attachShader(glProg, fs);
     gl.linkProgram(glProg);
+    if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) return fallBackTo2d();
 
     const quadBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
@@ -3275,22 +3290,33 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
   /** 主播放帧循环：播满 15.00s 后无缝衔接为首页第一屏 */
   function tick(now: number): void {
     if (!playing) return;
-    if (!lastRAF) lastRAF = now;
-    const dt = Math.min(0.05, (now - lastRAF) / 1000);
-    lastRAF = now;
+    try {
+      if (!lastRAF) lastRAF = now;
+      const dt = Math.min(0.05, (now - lastRAF) / 1000);
+      lastRAF = now;
 
-    currentTime += dt;
-    if (currentTime >= TL.total) {
-      currentTime = TL.total;
+      currentTime += dt;
+      if (currentTime >= TL.total) {
+        currentTime = TL.total;
+        syncHudControls();
+        settleAsHero(TL.total);
+        return;
+      }
+
+      audio.update(currentTime, TL);
+      renderAtTime(currentTime);
       syncHudControls();
-      settleAsHero(TL.total);
-      return;
+      rafId = requestAnimationFrame(tick);
+    } catch (err) {
+      // 播放中任何异常都不能把首页锁在 overflow:hidden 的全黑首屏：尽量收束为首屏，至少解锁滚动
+      console.error(err);
+      try {
+        settleAsHero(TL.total);
+      } catch (settleErr) {
+        console.error(settleErr);
+        root.dataset.opening = 'skip';
+      }
     }
-
-    audio.update(currentTime, TL);
-    renderAtTime(currentTime);
-    syncHudControls();
-    rafId = requestAnimationFrame(tick);
   }
 
   /** 启动 15 秒开场短片（withSound = true 用于用户主动点击 HUD「重播片头」） */

@@ -5,7 +5,7 @@
  * 卡片照 App 的样子画：平整的表面、上亮下暗的细描边、强调色淡淡铺底的图标块、衬线数字。
  * 滚动到眼前时只演一次；传了 scrub 就改成跟着滚动演，往回滚会倒着演。
  */
-import type { ItemsStillData, StillItem } from '@/data/products';
+import { dailyCost, type ItemsStillData, type StillItem } from '@/data/products';
 import { htmlLang, strings, type Lang } from '@/i18n';
 
 interface Props {
@@ -32,9 +32,6 @@ function cue(a: number, b: number) {
 
 const whole = new Intl.NumberFormat(htmlLang[lang], { maximumFractionDigits: 0 });
 const cents = new Intl.NumberFormat(htmlLang[lang], { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-/** 每天花多少：卖掉的先扣掉售价，再除以持有天数；和 App 的每日成本同一个算法 */
-const daily = (item: StillItem) => (item.price - (item.salePrice ?? 0)) / Math.max(item.days, 1);
 
 /** 还持有的（使用中、已退役）购入总值，已售出的不算 */
 const heldTotal = still.items.filter((item) => item.status !== 'sold').reduce((sum, item) => sum + item.price, 0);
@@ -70,7 +67,7 @@ const icons: Record<StillItem['icon'], string> = {
               <span class="nums">
                 <span class="price">{whole.format(item.price)}</span>
                 <span class="daily" data-scrub={act('fade')} style={cue(0.5 + i * 0.08, 0.6 + i * 0.08)}>
-                  {cents.format(daily(item))}
+                  {cents.format(dailyCost(item))}
                   <span class="unit">{t.perDay}</span>
                 </span>
               </span>

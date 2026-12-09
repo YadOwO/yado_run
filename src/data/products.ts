@@ -56,6 +56,9 @@ export interface StillItem {
   days: number;
 }
 
+/** 每天花多少：卖掉的先扣掉售价，再除以持有天数；和 App 的每日成本同一个算法 */
+export const dailyCost = (item: StillItem) => (item.price - (item.salePrice ?? 0)) / Math.max(item.days, 1);
+
 /**
  * 产品自己的世界：产品页换成产品 App 深色外观的底色和墨色，线条照 App 的样子画，标题改用系统衬线（与 App 一致）。
  * 用深色外观而不是浅色，是为了和站点的暗场一路衔接：点进来仍然是暗的，但已经是这个 App 的样子。

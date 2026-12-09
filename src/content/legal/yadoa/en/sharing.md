@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Third-Party Sharing List
-updated: 2026-12-03
+updated: 2026-12-08
 effective: 2026-11-09
 ---
 
@@ -36,7 +36,7 @@ Which providers we use depends on the region of your App Store account when you 
 | --- | --- | --- | --- | --- |
 | Sign in with Apple | Apple Inc. | When you choose to sign in with Apple | Your Apple identifier, and the name and email you choose to share (which may be an Apple relay address) | Apple verifies your identity and provides this information to us |
 | Apple speech recognition | Apple Inc. | Voice bookkeeping on devices or iOS versions without on-device recognition | Your speech | Sent by iOS directly to Apple; we are not involved and never receive the audio |
-| In-app purchases | Apple Inc. | When you buy points in the App | A randomly generated purchase identifier (contains none of your account information); payment details are handled by Apple and never reach us | Apple handles payment through the App Store and uses the identifier to tell which account a purchase belongs to |
+| In-app purchases | Apple Inc. | When you buy points or become a member in the App | A randomly generated purchase identifier (contains none of your account information); payment details are handled by Apple and never reach us | Apple handles payment through the App Store and uses the identifier to tell which account a purchase belongs to |
 
 These services are covered by [Apple's Privacy Policy](https://www.apple.com/legal/privacy/).
 
@@ -46,8 +46,8 @@ Which set of servers you use depends on the region of your App Store account whe
 
 | Service provider | Operated by | Purpose | Information | Location |
 | --- | --- | --- | --- | --- |
-| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: runs our servers, database and sign-in service, and holds daily backups | Account information, Sync data, AI point records, feedback, Data Linking authorization records, server logs | Guangzhou, Guangdong, China |
-| Tencent Cloud (servers) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: runs our servers, database and sign-in service | Account information, Sync data, AI point records, feedback, Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
+| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: runs our servers, database and sign-in service, and holds daily backups | Account information, Sync data, AI point and membership records, feedback, Data Linking authorization records, server logs | Guangzhou, Guangdong, China |
+| Tencent Cloud (servers) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: runs our servers, database and sign-in service | Account information, Sync data, AI point and membership records, feedback, Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
 | Alibaba Cloud DirectMail | Alibaba Cloud Computing Co., Ltd. | All regions: sends verification-code emails for signing in, signing up and resetting your password | Your email address, the verification code | China |
 
 Daily backups for accounts in all other regions are kept on the server itself in the United States and on our own devices in the United States, and are not given to any other third party. These cloud providers supply infrastructure on our instructions and do not use your information for their own purposes.

@@ -7,13 +7,9 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import cs2Raw from '@/assets/hobbies/cs2.svg?raw';
-import psRaw from '@/assets/hobbies/playstation.svg?raw';
-import swRaw from '@/assets/hobbies/switch.svg?raw';
-import vinylRaw from '@/assets/hobbies/vinyl.svg?raw';
 import { productMarks } from '@/components/productMarks';
 import { hobbies } from '@/data/about';
-import { PRODUCTS, SLATE_PUBLIC, filmProducts, type Product, type ProductPage } from '@/data/products';
+import { PRODUCTS, SLATE_PUBLIC, dailyCost, filmProducts, type Product, type ProductPage } from '@/data/products';
 import { strings, type Lang } from '@/i18n';
 import type { OpeningDurations, OpeningPayload, OpeningProductItem } from '@/scripts/openingMotion';
 
@@ -44,7 +40,19 @@ function extractFirstPathD(raw: string): string {
 
 const faviconRaw = readFileSync(join(process.cwd(), 'public', 'favicon.svg'), 'utf8');
 const faviconPath = extractFirstPathD(faviconRaw);
-const hobbyPaths = [cs2Raw, psRaw, swRaw, vinylRaw].map(extractFirstPathD);
+/** 爱好图标按每条爱好自己的 mark 取路径（与 data/about.ts 同一批模块实例），增删、重排爱好时不会错位 */
+const hobbyMarkMeta = import.meta.glob<ImageMetadata>('/src/assets/hobbies/*.svg', { eager: true, import: 'default' });
+const hobbyMarkRaw = import.meta.glob<string>('/src/assets/hobbies/*.svg', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+const hobbyPaths = hobbies.map((h) => {
+  if (!h.mark) return '';
+  const key = Object.keys(hobbyMarkMeta).find((k) => hobbyMarkMeta[k] === h.mark);
+  const raw = key ? hobbyMarkRaw[key] : undefined;
+  return raw ? extractFirstPathD(raw) : '';
+});
 
 /** 与 Signature.astro 完全一致的三笔手写签名轨迹 */
 const sigStrokes = [
@@ -62,7 +70,7 @@ function formatStillFlash(product: Product & { page: ProductPage }): string | un
   }
   const first = still.items[0];
   if (!first) return undefined;
-  const daily = ((first.price - (first.salePrice ?? 0)) / Math.max(first.days, 1)).toFixed(2);
+  const daily = dailyCost(first).toFixed(2);
   return `${first.name[lang].toUpperCase()} · ${t.itemsStill.status[first.status].toUpperCase()} · ${t.itemsStill.days(first.days).toUpperCase()} · ¥${daily}${t.itemsStill.perDay.toUpperCase()}`;
 }
 
@@ -143,7 +151,15 @@ const payload: OpeningPayload = {
   import { mountOpeningMotion } from '@/scripts/openingMotion';
 
   const overlay = document.querySelector<HTMLElement>('[data-opening-overlay]');
-  if (overlay) mountOpeningMotion(overlay);
+  if (overlay) {
+    try {
+      mountOpeningMotion(overlay);
+    } catch (err) {
+      // 开场挂载失败时解开首帧前加的滚动锁并放出 HUD，首页不能停在全黑首屏
+      document.documentElement.dataset.opening = 'skip';
+      console.error(err);
+    }
+  }
 </script>
 
 <style>
