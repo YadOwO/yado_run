@@ -2,6 +2,8 @@
 /**
  * 片尾演职员表：当作全站页脚。
  * 采用开场 Showreel 第五幕的纪念碑中轴线 + CAD 工程铭牌语言，交代导演、设计、工程与幕后 Agent。
+ * 片尾在黑场上滚：背景的 CAD 网格在这一节顶上淡出去。演职员表不再每行画线（和网格的线一深一浅交错，很乱），
+ * 职务靠右、名字靠左，分在一条中轴线两边，像电影的片尾字幕。
  */
 import Signature from './Signature.astro';
 import { contact, strings, type Lang } from '@/i18n';
@@ -23,7 +25,7 @@ const host = Astro.site?.host ?? 'my.yado1225.top';
     <p class="meta heading">// {t.credits.heading}</p>
   </div>
 
-  <dl class="roll">
+  <dl class="roll" data-inview>
     {
       t.credits.roles.map((r, i) => (
         <div class="row" data-reveal style={`--i:${i}`}>
@@ -63,6 +65,16 @@ const host = Astro.site?.host ?? 'my.yado1225.top';
     text-align: center;
   }
 
+  /* 黑场：盖住固定在底层的 CAD 网格，从这一节的顶上淡入，到演职员表时已经全黑；左右铺满整屏，不留出两边的网格 */
+  .credits::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(-1 * var(--gutter));
+    background: linear-gradient(to bottom, transparent, var(--bg) clamp(96px, 16svh, 180px));
+    pointer-events: none;
+  }
+
   .head {
     display: flex;
     flex-direction: column;
@@ -82,24 +94,45 @@ const host = Astro.site?.host ?? 'my.yado1225.top';
   }
 
   .roll {
+    position: relative;
     display: grid;
     max-width: 36rem;
     margin: 0 auto;
-    border-top: 1px solid var(--line);
+  }
+
+  /* 中轴线：接着标题上那一笔往下走，两头淡出；滚到眼前时从上往下画出来 */
+  .roll::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--line-strong) 12%, var(--line-strong) 88%, transparent);
+    transform-origin: top;
+  }
+
+  :global(.js) .roll::before {
+    transform: scaleY(0);
+  }
+
+  :global(.js) .roll.is-in::before {
+    transform: none;
+    transition: transform 1.6s var(--ease-pen);
   }
 
   .row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    /* 两栏一样宽，中轴线才正好落在两栏中间；放不下的内容自己折行，不把另一栏挤窄 */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: baseline;
-    gap: clamp(20px, 3vw, 40px);
-    padding: 15px 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+    gap: clamp(28px, 4vw, 48px);
+    padding: 11px 0;
   }
 
+  /* 联系方式和上面的职务隔开一段，不另画线 */
   .row--gap {
-    margin-top: 28px;
-    border-top: 1px solid var(--line);
+    margin-top: 36px;
   }
 
   dt {
@@ -118,6 +151,29 @@ const host = Astro.site?.host ?? 'my.yado1225.top';
     font-size: 0.85rem;
     letter-spacing: 0.04em;
     color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+
+  /* 手机上一栏放不下邮箱：职务在上、名字在下，居中叠着排，不要中轴线 */
+  @media (max-width: 640px) {
+    .roll::before {
+      display: none;
+    }
+
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+      padding: 10px 0;
+    }
+
+    dt,
+    dd {
+      text-align: center;
+    }
+
+    .row--gap {
+      margin-top: 28px;
+    }
   }
 
   .end {
