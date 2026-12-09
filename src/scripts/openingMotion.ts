@@ -276,6 +276,17 @@ const FRAG_SRC = `#version 300 es
         float pillar = sdBox(qi, vec3(0.52, 1.42, 0.32)) - 0.04;
         float slice = abs(qi.y + qi.x * 0.58) - 0.13;
         return max(pillar, -slice);
+      } else if (u_glyphIndex > 3.5) {
+        // yadoV：V 的左边一笔，右边一笔是钥匙（杆、顶上的圆环、一块齿）
+        vec3 qv = p + vec3(0.1, 0.0, 0.0);
+        qv.xz *= rot(0.3 + u_time * 0.34);
+        float arm = sdCapsule(qv, vec3(-0.92, 1.3, 0.0), vec3(-0.12, -1.2, 0.0), 0.2);
+        float shaft = sdCapsule(qv, vec3(-0.12, -1.2, 0.0), vec3(0.46, 0.55, 0.0), 0.2);
+        float ring = sdTorus(qv - vec3(0.62, 1.02, 0.0), vec2(0.3, 0.13));
+        vec3 qb = qv - vec3(0.34, -0.28, 0.0);
+        qb.xy *= rot(-0.29);
+        float bit = sdBox(qb, vec3(0.2, 0.2, 0.12)) - 0.04;
+        return smin(smin(smin(arm, shaft, 0.12), ring, 0.08), bit, 0.06);
       } else {
         vec3 pO = p; pO.xz *= rot(u_time * 0.55);
         return sdTorus(pO, vec2(1.34, 0.28));

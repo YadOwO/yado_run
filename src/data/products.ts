@@ -25,7 +25,7 @@ export interface Highlight {
  * 剧照：在产品页的底色和墨色上，把一个核心动作演一遍；有了真实截图后可换成图片。
  * 每个产品演的动作不同，用 kind 区分，产品页按它挑组件（components/product/）。
  */
-export type Still = VoiceStillData | ItemsStillData;
+export type Still = VoiceStillData | ItemsStillData | VaultStillData;
 
 /** 语音记账（芽豆资产）：一句话写出来，记成几笔账 */
 export interface VoiceStillData {
@@ -56,6 +56,21 @@ export interface StillItem {
   days: number;
 }
 
+/**
+ * 解锁（芽豆空间）：输入密码，六个点依次点亮；门开了先看到的是空间列表，只有名字和张数，看不到一张照片。
+ * 和 App 的解锁页、首页一个样子（yadoV docs/ui/lock-dark.png、home-dark.png）。
+ */
+export interface VaultStillData {
+  kind: 'vault';
+  caption: L10n;
+  /** 解锁页上那一行：「输入密码」 */
+  prompt: L10n;
+  /** 空间列表的大标题和下面那一行 */
+  title: L10n;
+  summary: L10n;
+  spaces: { name: L10n; count: L10n }[];
+}
+
 /** 每天花多少：卖掉的先扣掉售价，再除以持有天数；和 App 的每日成本同一个算法 */
 export const dailyCost = (item: StillItem) => (item.price - (item.salePrice ?? 0)) / Math.max(item.days, 1);
 
@@ -76,6 +91,13 @@ export interface ProductTheme {
    * fine 是平整的直细线（芽豆有物的卡片和分隔线就是这样）。照着 App 自己的样子选。
    */
   lines: 'hand' | 'fine';
+  /**
+   * App 深色图标的底色（渐变左上那一档）。不填就用卡片色往墨色提一点，是石墨色（芽豆资产、芽豆有物的图标就是这样）；
+   * 图标的底带颜色时填上（芽豆空间是暖褐色），首屏和首页正片里的图标才是那个图标。
+   */
+  icon?: string;
+  /** 中文标题：默认和西文一样用系统衬线；App 的中文标题用苹方的填 sans（芽豆空间不用宋体） */
+  zhTitles?: 'sans';
 }
 
 /**
@@ -83,7 +105,11 @@ export interface ProductTheme {
  * 产品页是整页（Base 写在 <html> 上），首页正片和片单海报是其中一块。
  */
 export function themeVars(theme: ProductTheme): string {
-  return `--bg:${theme.paper};--bg-raise:${theme.surface};--ink:${theme.ink}`;
+  const vars = [`--bg:${theme.paper}`, `--bg-raise:${theme.surface}`, `--ink:${theme.ink}`];
+  // 图标底色：左上是它，中段往页面底色过渡，右下接上页面（KeyArt、home/Film 读这两个变量）
+  if (theme.icon) vars.push(`--icon-top:${theme.icon}`, `--icon-mid:color-mix(in srgb, ${theme.icon} 55%, ${theme.paper})`);
+  if (theme.zhTitles === 'sans') vars.push('--zh-display:var(--font-sans)');
+  return vars.join(';');
 }
 
 export interface ProductPage {
@@ -265,6 +291,82 @@ export const PRODUCTS: Product[] = [
         body: {
           en: 'Each achievement brings a mystery box. Tear the seal sideways to open it: inside is a skin or a new display for Home. Glacier is the default skin, near-black with ice-blue accents, and it is the one this page is drawn in.',
           zh: '达成成就会收到一个盲盒，横着撕开封条才能拆开，里面是一套皮肤或首页的新展台。冰川是默认的那一套：近黑的底色，冰蓝的强调色，这一页用的就是它。',
+        },
+      },
+    },
+  },
+  {
+    slug: 'yadov',
+    codename: 'yadoV',
+    // 英文名和 App、法律文档一致（大写 Y）
+    name: { en: 'Yado Vault', zh: '芽豆空间' },
+    status: 'coming-soon',
+    // App 深色外观的陶土色（yadoV Assets.xcassets/Clay）：只用在「这是你的」的时刻
+    accent: '#D58B6C',
+    platform: 'iOS 18+',
+    year: 2026,
+    series: {},
+    logline: {
+      en: "A space only you can open. Not even your phone's passcode gets in.",
+      zh: '只有你打得开的空间。锁屏密码也不行。',
+    },
+    page: {
+      // App 深色外观的纸色、卡片色、墨色（yadoV Assets.xcassets/Paper、Surface、Ink）；卡片靠一圈细线分开。
+      // 图标的底是暖褐色（yadoV AppIcon.icon 深色那一套），中文标题照 App 用苹方
+      theme: { paper: '#1A1916', surface: '#24231F', ink: '#ECE7DC', lines: 'fine', icon: '#3B2B24', zhTitles: 'sans' },
+      format: { en: 'iPhone · iPad', zh: 'iPhone · iPad' },
+      account: {
+        en: 'No account · encrypted on this device, optionally in your own iCloud',
+        zh: '不用账号 · 加密存在本机，可选你自己的 iCloud',
+      },
+      // 和 App 首页的样子一样：三个空间，只有名字和张数（yadoV docs/ui/home-dark.png）
+      still: {
+        kind: 'vault',
+        caption: { en: 'Still 01 — Unlock', zh: '剧照 01 — 解锁' },
+        prompt: { en: 'Enter Password', zh: '输入密码' },
+        title: { en: 'Spaces', zh: '空间' },
+        summary: { en: '3 spaces · Only on this iPhone', zh: '3 个空间 · 只在这台手机上' },
+        spaces: [
+          { name: { en: 'Photos', zh: '照片' }, count: { en: '13 photos, 2 videos', zh: '13 张照片、2 段视频' } },
+          { name: { en: 'Travel', zh: '旅行' }, count: { en: '4 photos', zh: '4 张照片' } },
+          { name: { en: 'IDs', zh: '证件' }, count: { en: '2 photos', zh: '2 张照片' } },
+        ],
+      },
+      highlights: [
+        {
+          title: { en: "Your phone's passcode won't open it.", zh: '锁屏密码打不开。' },
+          body: {
+            en: 'The Hidden album and locked apps open with the passcode. Yado Vault has a password of its own, and Face ID only works on top of it. Once inside, you see your spaces first, not your photos.',
+            zh: '系统的「已隐藏」相簿、上了锁的 App，知道锁屏密码就能打开。芽豆空间有自己的密码，面容 ID 只是在它之上的方便。打开后先看到的是空间，不是照片。',
+          },
+        },
+        {
+          title: { en: 'No account. No server of ours.', zh: '没有账号，不连我们的服务器。' },
+          body: {
+            en: 'Photos and videos are encrypted on the phone, and iCloud, if you turn it on, only ever holds the encrypted copy. No sign-in, no ads, no data collected.',
+            zh: '照片和视频在手机上加密存放；开了 iCloud，传上去的也只有密文。不登录、没有广告，也不收集任何数据。',
+          },
+        },
+        {
+          title: { en: 'It never loses a photo.', zh: '一张照片都不会丢。' },
+          body: {
+            en: 'Each import is read back and checked before it counts, and anything you delete goes to Recently Deleted first. Whatever is inside, you can always view and save back to Photos, paid or not.',
+            zh: '每一张存进来都读回核对过才算数，删掉的先进最近删除。存进来的东西，付不付费都能看、都能存回系统相册。',
+          },
+        },
+        {
+          title: { en: 'Or it can look like a wallpaper app.', zh: '门前也可以是一个壁纸 App。' },
+          body: {
+            en: 'Turn on Disguise and opening the app shows a wallpaper app that really works. Draw a shape only you know, or tap through your own sequence, and the door appears, with Face ID or your password still behind it.',
+            zh: '打开「伪装」，点开 App 先看到一个真能用的壁纸 App。画对只有你知道的形状，或按你定的顺序点几下，门才出现，门后还是面容 ID 或密码。',
+          },
+        },
+      ],
+      behind: {
+        title: { en: 'Clay is only for what is yours.', zh: '陶土色只给属于你的。' },
+        body: {
+          en: 'The interface is paper and ink: fine lines, no shadows, no colored icons. Clay appears only in moments that are yours: the key in the icon, the dots as you type your password, the hand-drawn tick that says it is you. This page is drawn in its dark appearance.',
+          zh: '界面只有纸色和墨色，靠细线分开，没有阴影，也没有彩色图标。陶土色只出现在属于你的时刻：图标里那把钥匙、输密码时亮起的点、认出是你的那一笔对勾。这一页用的就是它的深色外观。',
         },
       },
     },

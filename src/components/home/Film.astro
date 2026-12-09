@@ -486,11 +486,16 @@ const markers = scenes.map((scene, i) => {
     mask-image: linear-gradient(to bottom, transparent, #000 14svh, #000 calc(100% - 16svh), transparent);
   }
 
-  /* 有自己世界的产品：App 图标的底，石墨色从左上的亮面过渡到右下的底色（和产品页首屏一样） */
+  /* 有自己世界的产品：App 图标的底，石墨色（或 theme.icon 的底色）从左上的亮面过渡到右下的底色（和产品页首屏一样） */
   .world__bg--app {
     background:
       radial-gradient(ellipse 60% 52% at 26% 0%, rgb(255 255 255 / 0.05), transparent 72%),
-      linear-gradient(150deg, color-mix(in srgb, var(--bg-raise) 92%, var(--ink)) 0%, var(--bg-raise) 38%, var(--bg) 78%);
+      linear-gradient(
+        150deg,
+        var(--icon-top, color-mix(in srgb, var(--bg-raise) 92%, var(--ink))) 0%,
+        var(--icon-mid, var(--bg-raise)) 38%,
+        var(--bg) 78%
+      );
   }
 
   /* 标志的位置和大小照着产品页首屏（KeyArt 的 full），两边才对得上 */

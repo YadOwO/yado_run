@@ -1,0 +1,320 @@
+---
+/**
+ * 剧照：芽豆空间的解锁。用页面的底色和墨色（产品页有 theme 时就是 App 深色外观），演一遍
+ * 「输入密码 → 六个点依次亮起 → 门开了，先看到空间列表」：只有名字和张数，看不到一张照片。
+ * 照 App 的样子画（yadoV docs/ui/lock-dark.png、home-dark.png）：卡片只比底亮一点，靠一圈细线分开，没有阴影；
+ * 陶土色只在「这是你的」的时刻出现：标志里那道门、亮起来的密码点。
+ * 解锁页和空间列表叠在同一块地方：点亮完，解锁页淡出，空间列表浮上来。
+ * 滚动到眼前时只演一次；传了 scrub 就改成跟着滚动演，往回滚会倒着演。
+ * 没有脚本、或者要求减少动态效果时，停在演完的那一帧（空间列表）。
+ */
+import type { VaultStillData } from '@/data/products';
+import type { Lang } from '@/i18n';
+
+interface Props {
+  still: VaultStillData;
+  lang: Lang;
+  /** 跟着滚动演：这场戏在滚动时间线上的起止（contain 百分比）；时间线由外面用 --scrub-timeline 指定 */
+  scrub?: { from: number; to: number };
+  /** 只要画面：上下留白收紧，不带图注 */
+  compact?: boolean;
+}
+
+const { still, lang, scrub, compact = false } = Astro.props;
+
+/** 密码是 6 位数字，和 App 的解锁页一样六个点 */
+const DOTS = 6;
+
+/** data-scrub 的值（见 global.css）；不跟滚动时不输出这个属性 */
+const act = (kind: 'fade' | 'rise' | 'out') => (scrub ? kind : undefined);
+
+/** 这场戏里的一步：a、b 是戏内 0–1 的进度，换算成时间线上的一段 */
+function cue(a: number, b: number) {
+  if (!scrub) return undefined;
+  const at = (x: number) => `contain ${(scrub.from + (scrub.to - scrub.from) * x).toFixed(1)}%`;
+  return `--from:${at(a)};--to:${at(b)}`;
+}
+---
+
+<figure class:list={['still', { 'still--compact': compact }]} data-inview>
+  <div class="stage">
+    <div class="screen">
+      <!-- 空间列表：演完的那一帧，撑起整块的大小 -->
+      <div class="home">
+        <p class="head" data-scrub={act('rise')} style={cue(0.54, 0.68)}>
+          <span class="title">{still.title[lang]}</span>
+          <span class="summary">{still.summary[lang]}</span>
+        </p>
+        <ul class="spaces">
+          {
+            still.spaces.map((space, i) => (
+              <li class="card" data-scrub={act('rise')} style={`--r:${i};${cue(0.6 + i * 0.09, 0.74 + i * 0.09) ?? ''}`}>
+                {/* 描线的小拱门，里面一道暗着的小门：门在这里不亮，亮的只有标志里那一道 */}
+                <svg class="arch" viewBox="0 0 30 40" aria-hidden="true">
+                  <path class="arch__frame" d="M1.5 39V15a13.5 13.5 0 0 1 27 0v24z" />
+                  <path class="arch__door" d="M10 39v-6.5a5 5 0 0 1 10 0V39z" />
+                </svg>
+                <span class="text">
+                  <span class="name">{space.name[lang]}</span>
+                  <span class="count">{space.count[lang]}</span>
+                </span>
+                <svg class="chevron" viewBox="0 0 8 14" aria-hidden="true">
+                  <path d="M1.5 1.5 6.5 7l-5 5.5" />
+                </svg>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- 解锁页：标志、输入密码、六个点；点亮完淡出 -->
+      <div class="lock" aria-hidden="true" data-scrub={act('out')} style={cue(0.47, 0.57)}>
+        <svg class="mark" viewBox="0 0 40 54">
+          <path class="mark__arch" d="M0 54V20a20 20 0 0 1 40 0v34z" />
+          <path class="mark__door" d="M12.5 54V36.5a7.5 7.5 0 0 1 15 0V54z" />
+        </svg>
+        <span class="prompt">{still.prompt[lang]}</span>
+        <ol class="dots">
+          {
+            Array.from({ length: DOTS }, (_, i) => (
+              <li class="dot" style={`--r:${i}`}>
+                <i data-scrub={act('fade')} style={cue(0.05 + i * 0.065, 0.09 + i * 0.065)} />
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+  <figcaption class="meta">{still.caption[lang]}</figcaption>
+</figure>
+
+<style>
+  .still {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  /* 地灯打在画面下面，收得比别的剧照淡：App 本身没有渐变和阴影 */
+  .stage {
+    position: relative;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding: clamp(56px, 10svh, 112px) 0;
+    background: radial-gradient(ellipse 40% 60% at 50% 100%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 70%);
+  }
+
+  .still--compact .stage {
+    padding: clamp(20px, 4svh, 44px) 0 clamp(36px, 7svh, 72px);
+    background: radial-gradient(ellipse 36% 38% at 50% 74%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 70%);
+  }
+
+  .still--compact figcaption {
+    display: none;
+  }
+
+  .screen {
+    position: relative;
+    width: min(340px, 86vw);
+    font-family: var(--font-sans);
+    color: var(--ink);
+  }
+
+  /* ---------- 空间列表 ---------- */
+  .home {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 4px;
+  }
+
+  /* 大标题：英文是系统衬线，中文是苹方（--font-display 跟着 theme.zhTitles 换） */
+  .title {
+    font-family: var(--font-display);
+    font-size: 2.125rem;
+    line-height: 1.1;
+  }
+
+  :lang(zh) .title {
+    font-size: 1.875rem;
+  }
+
+  .summary {
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+
+  .spaces {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* App 的空间卡片：只比底亮一点，一圈细线，没有阴影 */
+  .card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px 12px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: var(--bg-raise);
+  }
+
+  .arch {
+    width: 26px;
+    height: 35px;
+  }
+
+  .arch__frame {
+    fill: none;
+    stroke: var(--ink-3);
+    stroke-width: 1.5;
+  }
+
+  .arch__door {
+    fill: var(--line-strong);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    line-height: 1.25;
+  }
+
+  :lang(zh) .name {
+    font-weight: 500;
+    font-size: 1.0625rem;
+  }
+
+  .count {
+    font-size: 0.75rem;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chevron {
+    width: 8px;
+    height: 14px;
+    fill: none;
+    stroke: var(--ink-4);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- 解锁页 ---------- */
+  .lock {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    pointer-events: none;
+    /* 演完的那一帧里已经解锁了 */
+    opacity: 0;
+  }
+
+  .mark {
+    width: 34px;
+    height: 46px;
+    margin-bottom: 6px;
+  }
+
+  .mark__arch {
+    fill: var(--ink);
+  }
+
+  /* 标志里那道门：陶土色，是「你的」 */
+  .mark__door {
+    fill: var(--accent);
+  }
+
+  .prompt {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+
+  .dots {
+    display: flex;
+    gap: 18px;
+    margin-top: 12px;
+  }
+
+  .dot {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--ink-3);
+  }
+
+  /* 已输入的点：陶土色填满 */
+  .dot i {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ---------- 不跟滚动时：点依次亮起 → 解锁页淡出 → 空间列表浮上来 ---------- */
+  :global(.js) .lock {
+    opacity: 1;
+  }
+
+  :global(.js) .dot i {
+    opacity: 0;
+  }
+
+  :global(.js) .head,
+  :global(.js) .card {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  :global(.js) .is-in .dot i {
+    opacity: 1;
+    transition: opacity 0.2s ease calc(0.4s + var(--r, 0) * 0.2s);
+  }
+
+  :global(.js) .is-in .lock {
+    opacity: 0;
+    transition: opacity 0.5s ease 1.85s;
+  }
+
+  :global(.js) .is-in .head,
+  :global(.js) .is-in .card {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.8s var(--ease-film),
+      transform 0.8s var(--ease-film);
+    transition-delay: 2.1s;
+  }
+
+  :global(.js) .is-in .card {
+    transition-delay: calc(2.25s + var(--r, 0) * 0.15s);
+  }
+</style>

@@ -21,7 +21,7 @@ const { lang } = Astro.props;
 const t = strings[lang];
 
 /**
- * 各幕固定时长（秒）：当前 2 款公开作品合计正好 15.00 秒。
+ * 各幕固定时长（秒）：2 款公开作品时合计正好 15.00 秒，每多一款多 perProduct（现在 3 款，16.45 秒）。
  * 后续新增公开产品时，直接按需调整这里的数字即可。
  */
 const OPENING_DURATIONS: OpeningDurations = {
@@ -68,6 +68,9 @@ function formatStillFlash(product: Product & { page: ProductPage }): string | un
   if (still.kind === 'voice') {
     return `${still.heard[lang]}  →  ${still.done[lang]} ✓`;
   }
+  if (still.kind === 'vault') {
+    return `${still.prompt[lang].toUpperCase()} ●●●●●● → ${still.title[lang].toUpperCase()}`;
+  }
   const first = still.items[0];
   if (!first) return undefined;
   const daily = dailyCost(first).toFixed(2);
@@ -82,7 +85,7 @@ const activeProducts: OpeningProductItem[] = filmProducts.map((p, idx) => {
     codename: p.codename,
     accent: p.accent,
     linesStyle: p.page.theme?.lines ?? 'fine',
-    sdfShape: p.slug === 'yadoa' ? 1.0 : p.slug === 'yadoi' ? 2.0 : idx % 2 === 0 ? 1.0 : 2.0,
+    sdfShape: p.slug === 'yadoa' ? 1.0 : p.slug === 'yadoi' ? 2.0 : p.slug === 'yadov' ? 4.0 : idx % 2 === 0 ? 1.0 : 2.0,
     name: p.name[lang],
     status: `${t.status[p.status].toUpperCase()} · ${p.platform}`,
     logline: p.logline?.[lang] ?? '',
@@ -96,6 +99,15 @@ const activeProducts: OpeningProductItem[] = filmProducts.map((p, idx) => {
       : undefined,
   };
 });
+
+/** 片长：和 openingMotion.ts 的 buildTimeline 同一个算法；脚本接手前，控制条上先写这个 */
+const openingTotal =
+  OPENING_DURATIONS.act1 +
+  Math.max(1, activeProducts.length) * OPENING_DURATIONS.perProduct +
+  OPENING_DURATIONS.slatePortal +
+  OPENING_DURATIONS.act3 +
+  OPENING_DURATIONS.act4 +
+  OPENING_DURATIONS.act5;
 
 const reservedCount = SLATE_PUBLIC ? 0 : PRODUCTS.filter((p) => !p.page && p.status !== 'now-showing').length;
 
@@ -136,7 +148,7 @@ const payload: OpeningPayload = {
       <div class="opening__ticks" data-opening-ticks></div>
     </div>
 
-    <span class="meta opening__time" data-opening-time>00.00s / 15.00s</span>
+    <span class="meta opening__time" data-opening-time>00.00s / {openingTotal.toFixed(2)}s</span>
 
     <button class="meta opening__btn" type="button" data-opening-mute>
       {t.opening.soundOff}

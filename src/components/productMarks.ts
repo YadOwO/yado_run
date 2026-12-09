@@ -1,9 +1,11 @@
 /**
  * 产品标志：从原始 SVG 里取出路径，供主视觉（KeyArt）和首页正片（home/Film）共用。
- * 最后一条路径是强调色那一笔（芽豆资产的对勾、芽豆有物的切面），画的时候给它加遮罩，遮罩矩形展开，就像写出来的。
+ * 最后一条路径是强调色那一笔（芽豆资产的对勾、芽豆有物的切面、芽豆空间的钥匙），画的时候给它加遮罩，遮罩矩形展开，就像写出来的。
+ * 芽豆空间的图标是描边画的（yadoV `AppIcon.icon/Assets/`），这里的 SVG 是把描边换算成填充轮廓、配上深色那一套的颜色；图标改了要重新换算。
  */
 import yadoaMark from '@/assets/yadoa-mark.svg?raw';
 import yadoiMark from '@/assets/yadoi-mark.svg?raw';
+import yadovMark from '@/assets/yadov-mark.svg?raw';
 
 export interface ProductMark {
   viewBox: string;
@@ -12,7 +14,7 @@ export interface ProductMark {
   defs: string;
   /** 遮罩矩形：盖住强调色那一笔的 x、y、宽、高 */
   wipe: [number, number, number, number];
-  /** 遮罩往哪个方向展开：x 从左往右（对勾），y 从上往下（竖着的切面） */
+  /** 遮罩往哪个方向展开：x 从左往右（对勾；钥匙从 V 的底部接着往右上写），y 从上往下（竖着的切面） */
   wipeAxis: 'x' | 'y';
 }
 
@@ -27,6 +29,7 @@ function parse(raw: string): Pick<ProductMark, 'viewBox' | 'paths' | 'defs'> {
 export const productMarks: Partial<Record<string, ProductMark>> = {
   yadoa: { ...parse(yadoaMark), wipe: [330, 490, 440, 260], wipeAxis: 'x' },
   yadoi: { ...parse(yadoiMark), wipe: [584, 152, 52, 214], wipeAxis: 'y' },
+  yadov: { ...parse(yadovMark), wipe: [518, 148, 302, 596], wipeAxis: 'x' },
 };
 
 /**

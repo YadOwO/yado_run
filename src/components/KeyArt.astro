@@ -156,9 +156,15 @@ const art = mark && markInstance(mark, `${product.slug}-${variant}`);
   }
 
   /* ---------- App 图标（深色外观） ---------- */
-  /* 石墨色从左上的亮面过渡到右下的底色，和 App 图标的底色渐变一样；右下正好接上页面底色 */
+  /* 石墨色从左上的亮面过渡到右下的底色，和 App 图标的底色渐变一样；右下正好接上页面底色。
+     图标的底带颜色的产品（theme.icon）换成它自己的底色，见 themeVars() */
   .keyart--app {
-    background: linear-gradient(150deg, color-mix(in srgb, var(--bg-raise) 92%, var(--ink)) 0%, var(--bg-raise) 38%, var(--bg) 78%);
+    background: linear-gradient(
+      150deg,
+      var(--icon-top, color-mix(in srgb, var(--bg-raise) 92%, var(--ink))) 0%,
+      var(--icon-mid, var(--bg-raise)) 38%,
+      var(--bg) 78%
+    );
   }
 
   /* 不用舞台地灯，只留左上一层很淡的反光 */
