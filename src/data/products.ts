@@ -1,4 +1,4 @@
-import type { L10n } from '@/i18n';
+import type { L10n, Lang } from '@/i18n';
 
 /**
  * 片单：芽豆系列的全部作品。
@@ -123,6 +123,29 @@ export interface ProductPage {
   behind: { title: L10n; body: L10n };
 }
 
+export interface ProductFaqItem {
+  question: L10n;
+  answer: L10n;
+}
+
+/**
+ * 面向搜索引擎与 AI（SEO / GEO）的事实层数据：
+ * 驱动 meta description、JSON-LD（SoftwareApplication / FAQPage）、独立 FAQ 页和 /llms-full.txt。
+ * 不改动产品主视觉里的精简文案，同时保证所有事实与法律文档、App Store 上架口径一致。
+ */
+export interface ProductSeo {
+  /** 80~150 字的产品事实简介（用于 <meta name="description">、JSON-LD 与 llms.txt） */
+  description: L10n;
+  /** Schema.org SoftwareApplication.applicationCategory */
+  category: 'FinanceApplication' | 'LifestyleApplication' | 'UtilitiesApplication';
+  /** 已知别名（中英文与代号），帮助搜索引擎与 AI 归并同一产品实体 */
+  alternateNames: string[];
+  /** 核心功能事实列表（JSON-LD featureList、FAQ 页与 llms-full.txt 共用） */
+  features: Record<Lang, string[]>;
+  /** 常见问题与直白回答 */
+  faqs: ProductFaqItem[];
+}
+
 export interface Product {
   /** 代号的小写形式，也是产品页地址的最后一段（见 productPath()：/works/yadoa/） */
   slug: string;
@@ -142,6 +165,8 @@ export interface Product {
   testFlight?: string;
   /** 填了才会出现在各 App 的「更多芽豆产品」里，见 `seriesProducts` */
   series?: SeriesListing;
+  /** SEO / GEO 事实与问答数据 */
+  seo?: ProductSeo;
 }
 
 /**
@@ -223,6 +248,104 @@ export const PRODUCTS: Product[] = [
         },
       },
     },
+    seo: {
+      description: {
+        en: 'Yado Asset is an iPhone ledger and net-worth tracker (iOS 18+). Record multiple entries in one sentence by voice, text, or receipt photos, manage accounts, subscriptions, recurring entries, and foreign currencies, with on-device storage first and optional cloud sync.',
+        zh: '芽豆资产（Yado Asset）是一款面向 iPhone（iOS 18+）的账户资产管理与 AI 语音记账 App。说一句话就能记成多笔账，支持拍照识小票、多账户净资产汇总、订阅管理、周期记账与外币记账；基础记账不登录也能用，数据默认存在本机，云同步默认关闭。',
+      },
+      category: 'FinanceApplication',
+      alternateNames: ['Yado Asset', 'yado Assets', '芽豆资产', '芽豆資產', 'yadoA'],
+      features: {
+        en: [
+          'Voice, text, and receipt-photo bookkeeping via Yado Assistant (split one sentence into multiple entries)',
+          'Account-centered ledger covering cash, debit, credit cards, virtual accounts, investments, debts, and receivables with net-worth summary',
+          'Subscription tracking with renewal reminders and recurring transactions (up to 3 each without Plus; unlimited with Yado Asset Plus)',
+          'Weekly, monthly, and yearly income/expense charts, plus category breakdowns and asset analytics (Yado Asset Plus)',
+          'Ledger currency selection and foreign-currency entries automatically converted to your main currency (Yado Asset Plus)',
+          'On-device first: basic bookkeeping works without signing in; cloud sync is off by default; full data export/restore and Face ID / Passcode Lock',
+        ],
+        zh: [
+          '语音记账、打字与拍小票记账（芽豆助手）：一句话自动拆成多笔、分好类并匹配账户，也支持语音修改、删除和查询',
+          '以账户为中心管理现金、储蓄卡、信用卡、虚拟账户、投资、负债与债权，账户页自动汇总净资产',
+          '订阅管理（扣费前提醒）与周期记账（未开通会员时各至多 3 条，会员不限数量）',
+          '按周、月、年查看收支图表；分类统计与资产分析（会员）支持趋势、负债率与构成分析',
+          '自定义账本主币种；外币记账（会员）自动按汇率折算成主币种',
+          '本机优先：基础记账不登录也能用，云端同步默认关闭；支持面容 ID / 密码锁与完整数据导出备份',
+        ],
+      },
+      faqs: [
+        {
+          question: {
+            en: 'What is Yado Asset and how is it different from a typical expense tracker?',
+            zh: '芽豆资产（Yado Asset）是什么？和普通记账 App 有什么不同？',
+          },
+          answer: {
+            en: 'Yado Asset is an account-centered personal ledger and net-worth tracker for iPhone (iOS 18+). Instead of burying balances under forms, the home screen is the ledger itself: you can hold to speak a sentence like "Lunch 32, taxi 28" to log multiple categorized entries at once, and always see what is left in every account and your overall net worth.',
+            zh: '芽豆资产是一款面向 iPhone（iOS 18+）的账户资产管理与 AI 语音记账 App。它以账户和净资产为核心，首页就是账本，打开就能记；按住说一句「午饭 32，打车 28」就能自动拆成两笔、分好类并关联账户，让钱去了哪、每个账户还剩多少都心里有数。',
+          },
+        },
+        {
+          question: {
+            en: 'Can I use Yado Asset without creating an account or turning on cloud sync?',
+            zh: '不登录账号也能用吗？账本数据默认存在哪里？',
+          },
+          answer: {
+            en: 'Yes. Basic bookkeeping—manual entries, accounts, net worth, categories, weekly/monthly/yearly charts, reminders, and export/restore—works without signing in, and your ledger stays on your iPhone by default. Cloud sync is off by default even after you sign in; you choose whether to turn it on and can turn it off or delete cloud data at any time.',
+            zh: '可以。手动记账、账户与净资产、分类、周/月/年图表、记账提醒、数据导出与恢复都不需要登录，账本默认只存在你的 iPhone 本机。即使登录了账号，云端同步默认也是关闭的，要不要同步完全由你打开，随时可以关闭或删除云端数据。',
+          },
+        },
+        {
+          question: {
+            en: 'How does voice entry work, and is my audio uploaded to Yado servers?',
+            zh: '语音记账怎么用？我的录音会上传到芽豆的服务器吗？',
+          },
+          answer: {
+            en: 'Hold the microphone button and speak naturally—you can log, edit, delete, or query entries in one sentence, or type and attach receipt photos in Yado Assistant. Speech-to-text is handled by iOS on your device (or by Apple on older devices without on-device dictation); your audio recording is never sent to or stored by Yado servers. Only the recognized text or selected image and necessary ledger context are processed when you use AI entry, without your account ID.',
+            zh: '按住底部麦克风自然说话即可，支持一句话记多笔、改账、删账和查账；不方便说话时也可以在芽豆助手里打字或拍小票。语音转文字由 iOS 系统完成，录音不会发送到芽豆的服务器，我们也不保存录音。只有当你主动使用 AI 记账时，转好的文字或你选中的图片才会在不附带账号标识的情况下发给 AI 处理，处理完服务端不保留对话内容。',
+          },
+        },
+        {
+          question: {
+            en: 'How do AI Points and Yado Asset Plus (membership) work?',
+            zh: 'AI 点数和「芽豆资产会员」是怎么算的？哪些功能不需要会员？',
+          },
+          answer: {
+            en: 'Without signing in, each device can try AI bookkeeping 5 times (voice, text, or receipt photo). Continuing requires signing in and uses AI Points—earned via welcome grants, daily check-ins, in-app point packs (purchased points never expire), or monthly grants with Yado Asset Plus (300 points/month, valid for that month). Yado Asset Plus (monthly or yearly auto-renewing subscription) unlocks category statistics, asset analytics, foreign-currency entries, and unlimited subscriptions and recurring rules. Basic bookkeeping, accounts, net worth, weekly/monthly/yearly charts, daily check-ins, and data export/backup do not require membership.',
+            zh: '不登录时，每台设备可试用 5 次 AI 记账（语音、打字、拍小票）；用完后登录即可继续，AI 记账会消耗 AI 点数。点数可通过新账号赠送、每日签到免费领取、App 内购买（购买的点数永不过期）或开通会员获得。芽豆资产会员（月付/年付自动续期订阅）包含每月 300 点当月有效 AI 点数，并解锁分类统计、资产分析、外币记账，以及不限个数的订阅管理和周期记账（未开通会员时各至多 3 个）。其余基础记账、账户与净资产、周/月/年图表、每日签到和数据导出备份都不需要会员。',
+          },
+        },
+        {
+          question: {
+            en: 'Does Yado Asset support foreign currencies and subscription tracking?',
+            zh: '支持外币记账和订阅管理吗？',
+          },
+          answer: {
+            en: 'Yes. You can set your ledger currency in settings without membership. With Yado Asset Plus, you can log entries, recurring items, and subscriptions in foreign currencies and have them converted to your main currency automatically. Subscription tracking keeps streaming, cloud, and AI tool renewals in one list with advance renewal reminders.',
+            zh: '支持。你可以随时在设置中更改账本主币种（不需要会员）；开通会员后，记账、周期记账和订阅都可以直接记外币并自动折算为主币种。订阅管理可以把影音、云存储、AI 工具等周期扣费集中管理，看清每月总支出，并在扣费前提前提醒。',
+          },
+        },
+        {
+          question: {
+            en: 'How is my data protected and backed up?',
+            zh: '数据安全怎么保障？换手机怎么备份和恢复？',
+          },
+          answer: {
+            en: 'Network traffic uses HTTPS (TLS), credentials are stored in the iOS Keychain, and Yado Asset includes no third-party analytics or ad tracking SDKs. Note that optional cloud sync is encrypted in transit and stored on Yado servers, not end-to-end encrypted. You can also lock the app with Face ID or a passcode, and export all data locally at any time to back up or restore on a new iPhone.',
+            zh: '所有网络传输均采用 HTTPS（TLS）加密，登录凭证保存在系统钥匙串，App 未接入任何第三方统计或广告追踪 SDK；同时支持面容 ID / 密码锁保护打开入口。需要说明的是，可选的云端同步在传输中加密，但在服务端不是端到端加密。你也可以随时在设置中「导出全部数据」做本地备份，换手机时直接「从备份恢复」。',
+          },
+        },
+        {
+          question: {
+            en: 'Which devices and iOS versions are supported?',
+            zh: '支持哪些设备和系统版本？',
+          },
+          answer: {
+            en: 'Yado Asset 1.0 is designed for iPhone in portrait mode and requires iOS 18 or later.',
+            zh: '芽豆资产 1.0 面向 iPhone 竖屏体验设计，需要 iOS 18 或更高版本。',
+          },
+        },
+      ],
+    },
   },
   {
     slug: 'yadoi',
@@ -293,6 +416,94 @@ export const PRODUCTS: Product[] = [
           zh: '达成成就会收到一个盲盒，横着撕开封条才能拆开，里面是一套皮肤或首页的新展台。冰川是默认的那一套：近黑的底色，冰蓝的强调色，这一页用的就是它。',
         },
       },
+    },
+    seo: {
+      description: {
+        en: 'yado Items is an iPhone personal inventory and cost-per-day tracker (iOS 18+). Catalog what you own with on-device photo cutout stickers, track cost per day, lifecycle statuses (in use, retired, sold), purchase timelines, and warranty reminders without signing in.',
+        zh: '芽豆有物（yado Items）是一款面向 iPhone（iOS 18+）的个人物品管理与日均成本计算 App。拍张照在本机自动抠图成贴纸，自动计算每件物品每天花多少，记录使用中、已退役、已售出全生命周期，并提供时间轴与保修到期提醒；不登录也能完整使用。',
+      },
+      category: 'LifestyleApplication',
+      alternateNames: ['yado Items', 'Yado Items', '芽豆有物', 'yadoI'],
+      features: {
+        en: [
+          'Quick capture: add an item with a photo, emoji, or built-in icon and fill in price or dates later',
+          'On-device subject cutout turns item photos into clean stickers—photos never leave your iPhone',
+          'Automatic cost-per-day calculation (purchase price minus sale price if sold, divided by days owned) plus total held value',
+          'Full item lifecycle: in use, retired, and sold, organized on a purchase timeline',
+          'Local warranty expiration reminders scheduled directly on iOS',
+          'Achievement mystery boxes unlocking themes and Home displays; optional yado account sync for text fields and full local export backup',
+        ],
+        zh: [
+          '先记下再补全：拍照、选表情或内置图标即可记录物品，价格和日期以后随时补充',
+          '本机主体抠图：照片直接在 iPhone 上抠出主体做成贴纸，物品照片不会上传到服务器',
+          '自动计算每天花多少（买价除以持有天数；已售出先扣掉卖出价），并统计购入总额与在用件数',
+          '完整物品生命周期：使用中、已退役、已售出三种状态，按购入日期生成时间轴',
+          '保修到期提醒：填写保修截止日期后由 iOS 本地通知提前提醒',
+          '成就盲盒与皮肤展台；不登录即可完整使用，可选登录同步文字信息，支持本地完整备份导出',
+        ],
+      },
+      faqs: [
+        {
+          question: {
+            en: 'What is yado Items made for?',
+            zh: '芽豆有物（yado Items）是用来做什么的？',
+          },
+          answer: {
+            en: 'yado Items is a personal belongings tracker for iPhone (iOS 18+). It helps you catalog cameras, headphones, gadgets, furniture, or anything you own, see what each item costs per day, follow items from purchase to retirement or resale, and get reminded before warranties expire.',
+            zh: '芽豆有物是一款面向 iPhone（iOS 18+）的个人物品记录 App。它帮你把相机、耳机、数码设备或日常物件整理在一处，算清每件东西每天花多少，记录从买来到退役或卖出的全过程，并在保修快到期前提醒你。',
+          },
+        },
+        {
+          question: {
+            en: 'How does yado Items calculate cost per day?',
+            zh: '「每天花多少」是怎么算出来的？',
+          },
+          answer: {
+            en: 'For items in use or retired, yado Items divides the purchase price by the number of days you have owned it. For sold items, it subtracts the sale price first so you see the true net daily cost. Held items (in use and retired) are summed into your total held purchase value; sold items are excluded from the held total.',
+            zh: '使用中或已退役的物品，用购入价除以持有天数，就是每天的使用成本；已售出的物品会先扣掉卖出价再除以持有天数，算出真实净日均成本。在用和退役的物品会计入「持有购入总值」，已售出的不计入持有合计。',
+          },
+        },
+        {
+          question: {
+            en: 'Are my item photos uploaded to a server?',
+            zh: '我拍的物品照片会上传到服务器吗？',
+          },
+          answer: {
+            en: 'No. Item photos stay strictly on your iPhone. Subject cutout, framing, and image recognition run locally using iOS on-device capabilities. Even if you sign in for cloud sync, only text fields (names, prices, dates, statuses, categories) sync—photos are never uploaded.',
+            zh: '不会。物品照片只保存在你的 iPhone 本机，照片的抠图、取景和识别全部使用 iOS 系统能力在本地完成，不联网也不上传。即使你登录了芽豆账号开启同步，上传的也只有物品名称、价格、日期、状态和分类等文字信息，照片本身不会上传。',
+          },
+        },
+        {
+          question: {
+            en: 'Do I need an account to use yado Items?',
+            zh: '需要注册登录账号吗？有没有广告或追踪？',
+          },
+          answer: {
+            en: 'No. Every feature—recording items, categories, statistics, timeline, achievements, skins, warranty reminders, and full backup export—works without signing in. Signing in with a yado account is optional and only needed to sync item records across devices. yado Items includes no ads, no third-party analytics, no crash-reporting SDKs, and no in-app purchases.',
+            zh: '不需要。记录物品、分类、统计、时间轴、成就皮肤、保修提醒和导出备份全部可以不登录直接使用。登录芽豆账号只是为了在多台设备间同步物品文字记录。芽豆有物没有广告、没有第三方统计或追踪 SDK，目前也没有 App 内购买。',
+          },
+        },
+        {
+          question: {
+            en: 'How do warranty reminders and backups work?',
+            zh: '保修提醒和换机备份怎么用？',
+          },
+          answer: {
+            en: 'When you add a warranty end date to an item, yado Items schedules a local iOS notification before it expires—nothing passes through a server. You can export a full backup file (including items, categories, photos, achievements, and skin settings) from the Profile tab at any time.',
+            zh: '只要给物品填上保修截止日期，App 就会在设备本地安排 iOS 通知提醒，不经过服务器。换手机或想存档时，可以在「我的」里随时导出包含物品、分类、照片、成就和皮肤设置的完整备份文件。',
+          },
+        },
+        {
+          question: {
+            en: 'How does yado Items connect with Yado Asset?',
+            zh: '芽豆有物和芽豆资产有什么联动？',
+          },
+          answer: {
+            en: 'If you use both apps with the same yado account (US server), you can optionally authorize data linkage inside Yado Asset so your held item valuation appears on the Yado Asset accounts screen and counts toward net worth. Linkage is off by default and only shares aggregate totals and item counts—never item names, photos, categories, or notes.',
+            zh: '如果你用同一个芽豆账号同时使用芽豆有物和芽豆资产，可以在芽豆资产的「数据联动」中主动授权，把你的持有物品估值显示在账户页并计入净资产。该功能默认关闭，授权后只读取购入价合计与件数，绝不读取物品名称、照片、分类或备注明细，且随时可取消授权。',
+          },
+        },
+      ],
     },
   },
   {
@@ -370,6 +581,106 @@ export const PRODUCTS: Product[] = [
         },
       },
     },
+    seo: {
+      description: {
+        en: 'Yado Vault is an encrypted private photo and video vault for iPhone and iPad (iOS 18+). Protected by its own password—not your phone passcode—with AES-256-GCM encryption via Apple CryptoKit, zero accounts or Yado servers, optional encrypted iCloud sync, and an optional working wallpaper app disguise.',
+        zh: '芽豆空间（Yado Vault）是一款面向 iPhone 和 iPad（iOS 18+）的独立密码加密私密相册。手机锁屏密码打不开它，采用系统原生 AES-256-GCM 加密，无账号、无开发者服务器、无广告无追踪；可选加密同步至你自己的 iCloud，还支持伪装成真能用的壁纸 App。',
+      },
+      category: 'UtilitiesApplication',
+      alternateNames: ['Yado Vault', '芽豆空间', '芽豆空間', 'yadoV'],
+      features: {
+        en: [
+          'Independent vault password—your iPhone or iPad lock-screen passcode cannot open it; optional Face ID on top',
+          'Per-item AES-256-GCM encryption using Apple native CryptoKit and CommonCrypto; decrypted only in memory while viewing',
+          'Zero account, zero Yado servers, zero ads, zero analytics, and zero third-party SDKs',
+          'Multiple encrypted spaces supporting photos, videos, and Live Photos, with read-back verification on import and Recently Deleted protection',
+          'Optional iCloud storage in your own private CloudKit database—only encrypted ciphertext is uploaded',
+          'Optional Disguise mode: opens as a working wallpaper app until you draw your secret shape or tap your chosen sequence',
+          'Viewing, exporting, saving back to Photos, and deleting anything already stored is always free',
+        ],
+        zh: [
+          '独立密码保护：手机锁屏密码和 Apple 账号密码都打不开，面容 ID 只是在独立密码之上的便捷解锁',
+          '每项独立密钥的 AES-256-GCM 加密，仅使用 Apple 原生 CryptoKit / CommonCrypto，查看时只在内存解密',
+          '没有账号、没有我们的服务器、没有广告、没有统计与崩溃上报、没有任何第三方 SDK',
+          '支持多个加密空间与照片、视频、实况照片；每次导入均读回核对，删除先进「最近删除」',
+          '可选开启你自己的 iCloud 私有数据库存储或同步，传上去的全是密文，开发者与 Apple 都无法查看',
+          '可选「伪装」模式：打开先是一个真能用的壁纸 App，画出设定形状或按顺序点几下才出现解锁入口',
+          '无论免费版还是完整版，查看、播放、导出和存回系统相册永远不收费',
+        ],
+      },
+      faqs: [
+        {
+          question: {
+            en: 'Why use Yado Vault instead of the iPhone Hidden album or Face ID app lock?',
+            zh: 'iPhone 自带「已隐藏」相簿和 App 锁，为什么还需要芽豆空间？',
+          },
+          answer: {
+            en: 'iOS Hidden albums and locked apps fall back to your device passcode—anyone who knows your lock-screen passcode can open them. Yado Vault uses its own independent password that protects the encryption master key, and opening the vault shows a clean list of spaces rather than immediately flashing photos on screen.',
+            zh: '系统的「已隐藏」相簿和 App 锁，只要知道手机锁屏密码就能直接打开。芽豆空间使用与锁屏密码无关的独立密码保护加密主密钥，锁屏密码打不开它；而且解锁后先看到的是空间名称和数量，不会一进门就满屏露出照片。',
+          },
+        },
+        {
+          question: {
+            en: 'How are my photos and videos encrypted, and do you have a server?',
+            zh: '照片和视频怎么加密？芽豆有服务器吗？',
+          },
+          answer: {
+            en: 'Every photo, video, Live Photo, and space name is encrypted on import with its own random key using Apple native frameworks (CryptoKit and CommonCrypto: AES-256-GCM, PBKDF2-HMAC-SHA256) and decrypted only in memory when viewed. Yado Vault has no accounts, no developer servers, no ads, and no third-party SDKs—we cannot see or access your content.',
+            zh: '每张照片、视频、实况照片和空间名称在导入时就用各自的随机密钥加密，只使用 Apple 系统自带的 CryptoKit 与 CommonCrypto（AES-256-GCM、PBKDF2-HMAC-SHA256），查看时只在内存里解密。芽豆空间没有账号、没有我们的服务器、没有广告、也没有任何第三方 SDK，我们看不到也拿不到你的任何内容。',
+          },
+        },
+        {
+          question: {
+            en: 'How does optional iCloud sync work?',
+            zh: '可选的 iCloud 同步安全吗？Apple 能看到我的照片吗？',
+          },
+          answer: {
+            en: 'iCloud is off by default (on-device only). If you turn it on, encrypted photos, videos, space names, and your password-protected keybag are stored in your own Apple account private CloudKit database. Because encryption happens on your device before upload, neither Apple nor the developer can read your media.',
+            zh: 'iCloud 默认关闭（仅存在本机）。你主动打开后，已加密的照片、视频、空间名和受密码保护的钥匙包会存进你自己 Apple 账号的 iCloud 私有数据库（CloudKit）。因为上传前已经在本机加密，Apple 和开发者都看不到里面的内容。',
+          },
+        },
+        {
+          question: {
+            en: 'What happens if I forget my password?',
+            zh: '忘了密码怎么办？开发者能帮我找回吗？',
+          },
+          answer: {
+            en: 'When you set your password, Yado Vault generates a Recovery Key on your device for you to write down and keep safe. You can reset your password using that Recovery Key (or after unlocking with Face ID if still active on the same device). Neither Yado nor Apple stores your password or Recovery Key—if both are lost and Face ID cannot unlock the vault, the contents cannot be recovered.',
+            zh: '设置密码时，App 会在本机生成一串恢复密钥供你抄写保管。忘记密码时可以用恢复密钥重设密码（如果这台设备的面容 ID 仍有效，也可面容解锁后重设）。开发者和 Apple 都不保存你的密码和恢复密钥，因此如果密码和恢复密钥同时丢失且面容 ID 无法使用，空间内容将无法找回。',
+          },
+        },
+        {
+          question: {
+            en: 'How does Disguise mode work?',
+            zh: '「伪装」模式是怎么工作的？',
+          },
+          answer: {
+            en: 'When Disguise is enabled, opening Yado Vault displays a genuinely usable wallpaper app. Only when you draw your custom secret shape or tap through your chosen sequence does the unlock screen appear—still protected by Face ID or your independent password. Your secret gesture and sequence are stored only in this device Keychain and never enter backups or iCloud.',
+            zh: '开启「伪装」后，点开 App 先呈现一个真能用的壁纸 App。只有画出你设定的秘密形状，或按你设定的顺序操作，才会呼出解锁界面，后面依然需要面容 ID 或独立密码。秘密手势和顺序只存在本机钥匙串里，不进备份也不进 iCloud。',
+          },
+        },
+        {
+          question: {
+            en: 'What is included in the free tier vs. the full version, and what if I cancel?',
+            zh: '免费版和完整版有什么区别？取消订阅后照片会锁住吗？',
+          },
+          answer: {
+            en: 'The free version works forever with 1 space, up to 10 photos and 10 videos (excluding Recently Deleted), password unlock, on-device storage, and 7-day Recently Deleted retention. The full version (monthly/yearly subscription or one-time lifetime purchase) removes those limits and unlocks Live Photos, Face ID, iCloud sync/storage, Disguise mode, and custom retention. If a subscription ends or is canceled, your stored items are never locked: you can always view, play, export, save back to Photos, restore from Recently Deleted, and download from iCloud for free.',
+            zh: '免费版可一直免费使用：1 个空间、照片 10 张、视频 10 段（不含最近删除）、密码解锁、仅本机存储、最近删除保留 7 天。完整版（月付/年付订阅或终身买断）解除上述限制，并解锁实况照片、面容 ID、iCloud 同步与存储、伪装模式和自定义最近删除保留期。即使订阅到期或取消，你已经存进去的内容绝不会被锁住——查看、播放、导出、存回系统相册、恢复最近删除和从 iCloud 下载回来永远免费。',
+          },
+        },
+        {
+          question: {
+            en: 'Does Yado Vault support iPad?',
+            zh: '支持 iPad 吗？',
+          },
+          answer: {
+            en: 'Yes. Yado Vault supports both iPhone and iPad (with wide-screen two-column layout on iPad) running iOS / iPadOS 18 or later.',
+            zh: '支持。芽豆空间原生适配 iPhone 和 iPad（iPad 支持宽屏两栏布局），需要 iOS / iPadOS 18 或更高版本。',
+          },
+        },
+      ],
+    },
   },
   {
     slug: 'yadol',
@@ -398,6 +709,21 @@ export function productPath(product: Product): string {
   return `/works/${product.slug}/`;
 }
 
+/** 产品常见问题与规格页：/works/yadoa/faq/ */
+export function productFaqPath(product: Product): string {
+  return `/works/${product.slug}/faq/`;
+}
+
+/** 产品专属社交分享卡片图路径 */
+export function productOgImage(product: Product): string {
+  return `/og/${product.slug}.png`;
+}
+
+/** App Store 下载页链接（仅在上架并填写 series.appStoreId 后存在） */
+export function appStoreUrl(appStoreId: string): string {
+  return `https://apps.apple.com/app/id${appStoreId}`;
+}
+
 /**
  * 片单上的作品：主推之外、还没上映的。
  * 海报墙不公开时，其中有产品页的露出海报（点进产品页），其余只占一个空白海报位。
@@ -413,6 +739,10 @@ export const seriesProducts = PRODUCTS.filter(
 );
 
 export const productsWithPage = PRODUCTS.filter((p): p is Product & { page: ProductPage } => !!p.page);
+
+export const productsWithFaq = PRODUCTS.filter(
+  (p): p is Product & { page: ProductPage; seo: ProductSeo } => !!p.page && !!p.seo && p.seo.faqs.length > 0,
+);
 
 /** 首页正片里的作品：有产品页的一部一个镜头，主推在前，其余按片单顺序跟在后面 */
 export const filmProducts = [...productsWithPage].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));

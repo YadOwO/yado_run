@@ -16,10 +16,18 @@ import { href, htmlLang, strings, type Lang } from '@/i18n';
 
 interface Props {
   lang: Lang;
-  /** 不带语言前缀的路径，例如 `/` 或 `/yadoa/` */
+  /** 不带语言前缀的路径，例如 `/` 或 `/works/yadoa/` */
   path: string;
   title?: string;
   description?: string;
+  /** 社交分享卡片图路径（相对站点根目录），默认 `/og-image.png` */
+  ogImage?: string;
+  /** 社交分享卡片图替代文字 */
+  ogImageAlt?: string;
+  /** App Store 数字 ID；填了就输出 iOS Smart App Banner */
+  appStoreId?: string;
+  /** 结构化数据（JSON-LD），可传单个或多个对象 */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** 是否播放片头（只有首页） */
   opening?: boolean;
   /** 首屏场景标签，例如 `01 — Manifesto` */
@@ -30,13 +38,17 @@ interface Props {
   theme?: ProductTheme;
 }
 
-const { lang, path, opening = false, firstScene, runtime = 90, theme } = Astro.props;
+const { lang, path, opening = false, firstScene, runtime = 90, theme, appStoreId, jsonLd } = Astro.props;
 const t = strings[lang];
 const title = Astro.props.title ?? t.site.title;
 const description = Astro.props.description ?? t.site.description;
 const site = Astro.site ?? new URL('https://my.yado1225.top');
 const canonical = new URL(href(lang, path), site).href;
-const ogImage = new URL('/og-image.png', site).href;
+const ogImage = new URL(Astro.props.ogImage ?? '/og-image.png', site).href;
+const ogImageAlt = Astro.props.ogImageAlt ?? title;
+const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_US';
+const ogAltLocale = lang === 'zh' ? 'en_US' : 'zh_CN';
+const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const themeStyle = theme ? themeVars(theme) : undefined;
 ---
 
@@ -56,10 +68,29 @@ const themeStyle = theme ? themeVars(theme) : undefined;
     <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).href} />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.site.title} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogAltLocale} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    {appStoreId && <meta name="apple-itunes-app" content={`app-id=${appStoreId}`} />}
+    {
+      ldBlocks.map((block) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />
+      ))
+    }
 
     {/* 产品主题的标题用系统衬线，不需要预载 Instrument Serif */}
     {!theme && <link rel="preload" href={serifWoff2} as="font" type="font/woff2" crossorigin />}

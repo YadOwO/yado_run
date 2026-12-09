@@ -9,6 +9,7 @@ import Chapters from '@/components/home/Chapters.astro';
 import Film from '@/components/home/Film.astro';
 import Hero from '@/components/home/Hero.astro';
 import { filmProducts } from '@/data/products';
+import { websiteJsonLd } from '@/data/seo';
 import { strings, type Lang } from '@/i18n';
 
 interface Props {
@@ -17,16 +18,18 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = strings[lang];
+const site = Astro.site ?? new URL('https://my.yado1225.top');
+const jsonLd = websiteJsonLd(lang, site);
 ---
 
 {
   filmProducts.length > 0 ? (
-    <Base lang={lang} path="/" opening firstScene={`01 — ${t.hud.prologue}`}>
+    <Base lang={lang} path="/" opening jsonLd={jsonLd} firstScene={`01 — ${t.hud.prologue}`}>
       <Film lang={lang} products={filmProducts} />
       <Credits lang={lang} scene="04" slot="footer" />
     </Base>
   ) : (
-    <Base lang={lang} path="/" firstScene={`01 — ${t.scenes.manifesto}`}>
+    <Base lang={lang} path="/" jsonLd={jsonLd} firstScene={`01 — ${t.scenes.manifesto}`}>
       <Hero lang={lang} />
       <Chapters lang={lang} scene="02" />
       <Credits lang={lang} scene="03" slot="footer" />

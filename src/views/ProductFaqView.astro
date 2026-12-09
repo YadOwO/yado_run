@@ -1,0 +1,463 @@
+---
+/**
+ * 产品常见问题与规格页（/works/<slug>/faq/）：
+ * 沿用产品自己的深色世界（theme、InkRule、字体），把面向搜索引擎与 AI 的事实信息整理成克制、易读的说明书。
+ */
+import Base from '@/layouts/Base.astro';
+import Credits from '@/components/Credits.astro';
+import Cta from '@/components/Cta.astro';
+import StatusChip from '@/components/StatusChip.astro';
+import InkRule from '@/components/ink/InkRule.astro';
+import { legalEntries, legalPath } from '@/data/legal';
+import {
+  appStoreUrl,
+  productFaqPath,
+  productOgImage,
+  productPath,
+  type Product,
+  type ProductPage,
+  type ProductSeo,
+} from '@/data/products';
+import { faqJsonLd } from '@/data/seo';
+import { contact, href, otherLang, strings, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  product: Product & { page: ProductPage; seo: ProductSeo };
+}
+
+const { lang, product } = Astro.props;
+const { page, seo } = product;
+const t = strings[lang];
+const other = otherLang(lang);
+const { theme } = page;
+const hand = theme?.lines === 'hand';
+const pad = (n: number) => String(n).padStart(2, '0');
+const site = Astro.site ?? new URL('https://my.yado1225.top');
+
+const productHref = href(lang, productPath(product));
+const storeHref = product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
+
+const entries = await legalEntries(lang);
+const hasPrivacy = entries.some(({ ref }) => ref.app === product.slug && ref.doc === 'privacy');
+const hasTerms = entries.some(({ ref }) => ref.app === product.slug && ref.doc === 'terms');
+const privacyHref = hasPrivacy ? href(lang, legalPath(product.slug, 'privacy')) : undefined;
+const termsHref = hasTerms ? href(lang, legalPath(product.slug, 'terms')) : undefined;
+
+const specs = [
+  { label: t.product.specs.platform, value: product.platform, mono: true },
+  { label: t.product.specs.format, value: page.format[lang] },
+  { label: t.product.specs.status, value: product.testFlight ? t.product.testFlightStatus : t.status[product.status] },
+  { label: t.product.specs.account, value: page.account[lang], small: true },
+];
+---
+
+<Base
+  lang={lang}
+  path={productFaqPath(product)}
+  title={`${product.name[lang]} ${t.scenes.faq} — ${t.site.title}`}
+  description={seo.description[lang]}
+  ogImage={productOgImage(product)}
+  ogImageAlt={`${product.name[lang]} — ${t.product.faqHeading}`}
+  appStoreId={product.series?.appStoreId}
+  jsonLd={faqJsonLd(product, lang, site)}
+  firstScene={`01 — ${t.scenes.faq}`}
+  runtime={45}
+  theme={theme}
+>
+  <div class:list={['faq', { 'faq--app': !!theme, 'faq--hand': hand }]} style={`--accent:${product.accent}`}>
+    <!-- 01 标题与概览 -->
+    <section class="head" data-scene="01" data-scene-label={t.scenes.faq} data-scene-accent={product.accent}>
+      <nav class="crumbs meta" aria-label="Breadcrumb" data-enter>
+        <a class="link" href={href(lang, '/works/')}>{t.works.title}</a>
+        <span aria-hidden="true">/</span>
+        <a class="link" href={productHref}>{product.name[lang]}</a>
+        <span aria-hidden="true">/</span>
+        <span>{t.scenes.faq}</span>
+      </nav>
+
+      <div class="head__main">
+        <div class="head__title">
+          <div data-enter><StatusChip status={product.status} lang={lang} /></div>
+          <h1 class="display title" data-enter-lines>
+            <span class="mask-line"><span style="--i:1">{product.name[lang]} · {t.product.faqHeading}</span></span>
+          </h1>
+          <p class="meta case" data-enter style="--i:2">
+            {t.product.originalTitle} {product.name[other]} // {product.codename}
+          </p>
+        </div>
+
+        <div class="head__side" data-enter style="--i:3">
+          <p class="lede">{seo.description[lang]}</p>
+          <div class="actions">
+            {
+              storeHref ? (
+                <Cta href={storeHref} rel="noopener">
+                  {t.product.appStore}
+                </Cta>
+              ) : product.testFlight ? (
+                <Cta href={product.testFlight} rel="noopener">
+                  {t.product.testFlight}
+                </Cta>
+              ) : null
+            }
+            <Cta href={productHref} quiet={!!(storeHref || product.testFlight)}>
+              {t.product.faqBack}
+            </Cta>
+          </div>
+        </div>
+      </div>
+
+      <InkRule hand={hand} heavy seed={`${product.slug}-faq-specs`} class="head__rule" />
+      <dl class="specs">
+        {
+          specs.map((s) => (
+            <div class="spec">
+              <dt class="meta">{s.label}</dt>
+              <dd class:list={{ mono: s.mono, small: s.small }}>{s.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <!-- 02 主要功能事实 -->
+    <section class="features" data-scene="02" data-scene-label={t.product.faqFeatures} data-scene-accent={product.accent}>
+      <p class="meta kicker" data-reveal>// {t.product.faqFeatures}</p>
+      <ul class="feature-list">
+        {
+          seo.features[lang].map((feature, i) => (
+            <li class="feature-item" data-reveal style={`--i:${Math.min(i, 4)}`}>
+              <span class="meta feature-no">{pad(i + 1)}</span>
+              <p>{feature}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- 03 常见问题清单 -->
+    <section class="qa" data-scene="03" data-scene-label={t.scenes.faq} data-scene-accent={product.accent}>
+      <InkRule hand={hand} heavy seed={`${product.slug}-faq-list`} />
+      <ol class="qa-list">
+        {
+          seo.faqs.map((item, i) => (
+            <li class="qa-item" data-reveal>
+              <article>
+                <span class="meta qa-no">{pad(i + 1)}</span>
+                <h2 class="display qa-q">{item.question[lang]}</h2>
+                <p class="qa-a">{item.answer[lang]}</p>
+              </article>
+              <InkRule hand={hand} seed={`${product.slug}-faq-item-${i}`} class="qa-rule" />
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- 04 相关文档与入口 -->
+    <section class="links-sec" data-scene="04" data-scene-label={t.product.faqLinks} data-scene-accent={product.accent}>
+      <p class="meta kicker" data-reveal>// {t.product.faqLinks}</p>
+      <ul class="doc-links" data-reveal>
+        <li>
+          <a class="doc-link" href={productHref}>
+            <span>{t.product.faqBack}</span>
+            <span class="meta arrow" aria-hidden="true">↗</span>
+          </a>
+          <InkRule hand={hand} seed={`${product.slug}-faq-back`} class="doc-rule" />
+        </li>
+        {
+          privacyHref && (
+            <li>
+              <a class="doc-link" href={privacyHref}>
+                <span>{t.product.privacy}</span>
+                <span class="meta arrow" aria-hidden="true">↗</span>
+              </a>
+              <InkRule hand={hand} seed={`${product.slug}-faq-privacy`} class="doc-rule" />
+            </li>
+          )
+        }
+        {
+          termsHref && (
+            <li>
+              <a class="doc-link" href={termsHref}>
+                <span>{t.product.terms}</span>
+                <span class="meta arrow" aria-hidden="true">↗</span>
+              </a>
+              <InkRule hand={hand} seed={`${product.slug}-faq-terms`} class="doc-rule" />
+            </li>
+          )
+        }
+        <li>
+          <a class="doc-link" href={`mailto:${contact.email}`}>
+            <span>{t.product.support}</span>
+            <span class="meta">{contact.email}</span>
+          </a>
+          <InkRule hand={hand} seed={`${product.slug}-faq-support`} class="doc-rule" />
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <Credits lang={lang} scene="05" slot="footer" />
+</Base>
+
+<style>
+  .head {
+    padding: calc(var(--hud-inset) + 84px) var(--gutter) clamp(40px, 7svh, 72px);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: clamp(28px, 5svh, 48px);
+    color: var(--ink-3);
+  }
+
+  .head__main {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+    row-gap: 28px;
+    align-items: end;
+    margin-bottom: clamp(40px, 7svh, 72px);
+  }
+
+  .head__title {
+    grid-column: 1 / span 7;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .title {
+    font-size: clamp(2rem, 4.2vw, 4rem);
+    line-height: 1.12;
+  }
+
+  .head__side {
+    grid-column: 8 / span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+  }
+
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2fr);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .spec {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 18px 22px 0;
+  }
+
+  .spec:not(:first-child) {
+    padding-left: 18px;
+    border-left: 1px solid var(--line);
+  }
+
+  .spec dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-3);
+  }
+
+  .spec dt::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: var(--accent);
+  }
+
+  .spec dd {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+    line-height: 1.3;
+  }
+
+  .spec dd.mono {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    padding-top: 0.25em;
+  }
+
+  .spec dd.small {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  /* ---------- 主要功能 ---------- */
+  .features {
+    padding: clamp(32px, 6svh, 56px) var(--gutter);
+    display: grid;
+    gap: 28px;
+  }
+
+  .kicker {
+    color: var(--accent);
+  }
+
+  .feature-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px var(--gutter);
+  }
+
+  .feature-item {
+    display: grid;
+    grid-template-columns: 2.5em 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg-raise) 75%, transparent);
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+
+  .faq--app .feature-item {
+    border-radius: 14px;
+  }
+
+  .feature-no {
+    color: var(--accent);
+  }
+
+  /* ---------- 问答列表 ---------- */
+  .qa {
+    padding: clamp(32px, 6svh, 64px) var(--gutter);
+  }
+
+  .qa-item {
+    position: relative;
+    padding: clamp(28px, 4.5svh, 44px) 0;
+  }
+
+  .qa-item article {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+    row-gap: 14px;
+    align-items: baseline;
+  }
+
+  .qa-no {
+    grid-column: 1 / span 1;
+    color: var(--accent);
+  }
+
+  .qa-q {
+    grid-column: 2 / span 5;
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.3;
+  }
+
+  :lang(zh) .qa-q {
+    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+    line-height: 1.45;
+  }
+
+  .qa-a {
+    grid-column: 8 / span 5;
+    font-size: 0.96875rem;
+    line-height: 1.78;
+    color: var(--ink-2);
+  }
+
+  .qa-item > :global(.qa-rule) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+  }
+
+  /* ---------- 相关链接 ---------- */
+  .links-sec {
+    padding: clamp(36px, 7svh, 72px) var(--gutter) 0;
+    display: grid;
+    gap: 24px;
+  }
+
+  .doc-links li {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    padding: 16px 0;
+    max-width: 34rem;
+    color: var(--ink-2);
+  }
+
+  .doc-link {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    transition: color 0.35s var(--ease-film);
+  }
+
+  .doc-link:hover {
+    color: var(--ink);
+  }
+
+  .doc-link:hover .arrow {
+    color: var(--accent);
+  }
+
+  .doc-links li > :global(.doc-rule) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+  }
+
+  /* ---------- 窄屏 ---------- */
+  @media (max-width: 900px) {
+    .head__main,
+    .qa-item article {
+      grid-template-columns: 1fr;
+    }
+
+    .head__title,
+    .head__side,
+    .qa-no,
+    .qa-q,
+    .qa-a {
+      grid-column: 1 / -1;
+      min-width: 0;
+    }
+
+    .specs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .spec:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .spec:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+
+    .feature-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

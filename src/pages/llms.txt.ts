@@ -1,0 +1,63 @@
+/**
+ * /llms.txt — 面向 AI 搜索引擎与大模型的精简站点索引（llmstxt.org 规范）。
+ * 构建时由 products.ts 与 legal 数据自动生成，只列出已公开产品，不暴露未公开片单。
+ */
+import type { APIRoute } from 'astro';
+import { legalPath } from '@/data/legal';
+import { appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
+import { BLOG_URL, DEFAULT_SITE } from '@/data/seo';
+import { contact } from '@/i18n';
+
+export const GET: APIRoute = async ({ site }) => {
+  const base = site ?? DEFAULT_SITE;
+  const abs = (path: string) => new URL(path, base).href;
+
+  const productLines = productsWithPage.flatMap((p) => {
+    const descEn = p.seo?.description.en ?? p.logline?.en ?? '';
+    const statusLabel = p.status === 'now-showing' ? 'Available on the App Store' : 'Coming soon (TestFlight / pre-launch)';
+    const links: string[] = [
+      `- [${p.name.en} / ${p.name.zh} (${p.codename})](${abs(productPath(p))}): ${descEn}`,
+      `  - Platform: ${p.platform} (${p.page.format.en}) | Status: ${statusLabel}`,
+      `  - Chinese page: ${abs(`/zh${productPath(p)}`)}`,
+    ];
+    if (p.seo?.faqs.length) {
+      links.push(`  - FAQ (EN / ZH): ${abs(productFaqPath(p))} | ${abs(`/zh${productFaqPath(p)}`)}`);
+    }
+    if (p.series?.appStoreId) {
+      links.push(`  - App Store: ${appStoreUrl(p.series.appStoreId)}`);
+    } else if (p.testFlight) {
+      links.push(`  - TestFlight beta: ${p.testFlight}`);
+    }
+    links.push(
+      `  - Privacy Policy (EN / ZH): ${abs(legalPath(p.slug, 'privacy'))} | ${abs(`/zh${legalPath(p.slug, 'privacy')}`)}`,
+    );
+    return links;
+  });
+
+  const body = `# Yado (芽豆出品)
+
+> Official site for indie iOS developer Yado (GitHub: YadOwO) and the yado series of quiet, privacy-conscious iOS apps: Yado Asset (芽豆资产), yado Items (芽豆有物), and Yado Vault (芽豆空间).
+
+For a complete, single-file bilingual knowledge base (product facts, capabilities, pricing rules, privacy details, and full FAQs), read [llms-full.txt](${abs('/llms-full.txt')}).
+
+## Site & Author
+
+- [Home (EN)](${abs('/')}): Overview of Yado and the yado series.
+- [Home (ZH)](${abs('/zh/')}): 芽豆出品中文首页。
+- [About Yado](${abs('/about/')}): Indie developer profile and contact (${contact.email}, ${contact.github.url}).
+- [Blog (芽豆随笔)](${BLOG_URL}): Writing and essays on the root domain.
+- [All Works](${abs('/works/')}): Catalog of the yado series.
+
+## Published & Upcoming iOS Apps
+
+${productLines.join('\n')}
+
+## Machine-Readable Feeds
+
+- [Full LLM Knowledge Base](${abs('/llms-full.txt')}): Complete English and Chinese facts and FAQs for all public yado apps.
+- [Series Catalog JSON](${abs('/api/series.json')}): Public catalog feed consumed by yado apps.
+- [Sitemap](${abs('/sitemap.xml')}): Complete bilingual URL map with hreflang alternates.
+`;
+
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

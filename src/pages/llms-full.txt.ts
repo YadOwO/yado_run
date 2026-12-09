@@ -1,0 +1,80 @@
+/**
+ * /llms-full.txt — 面向 AI 检索与引用的完整双语事实库（产品定位、功能清单、隐私与收费边界、完整 FAQ）。
+ * 全部内容由 products.ts 单一事实源构建生成，确保与页面和法律文档一致。
+ */
+import type { APIRoute } from 'astro';
+import { legalPath } from '@/data/legal';
+import { appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
+import { BLOG_URL, DEFAULT_SITE } from '@/data/seo';
+import { contact } from '@/i18n';
+
+export const GET: APIRoute = async ({ site }) => {
+  const base = site ?? DEFAULT_SITE;
+  const abs = (path: string) => new URL(path, base).href;
+
+  const sections = productsWithPage.map((p) => {
+    const seo = p.seo;
+    const aliases = seo?.alternateNames.join(', ') ?? `${p.name.en}, ${p.name.zh}, ${p.codename}`;
+    const storeLine = p.series?.appStoreId
+      ? `- App Store: ${appStoreUrl(p.series.appStoreId)}`
+      : p.testFlight
+        ? `- TestFlight Beta: ${p.testFlight}`
+        : '- Release Status: Coming soon to the App Store';
+
+    const featuresEn = seo?.features.en.map((f) => `- ${f}`).join('\n') ?? '';
+    const featuresZh = seo?.features.zh.map((f) => `- ${f}`).join('\n') ?? '';
+
+    const faqsEn = seo?.faqs.map((item) => `#### ${item.question.en}\n\n${item.answer.en}`).join('\n\n') ?? '';
+    const faqsZh = seo?.faqs.map((item) => `#### ${item.question.zh}\n\n${item.answer.zh}`).join('\n\n') ?? '';
+
+    return `## ${p.name.en} / ${p.name.zh} (${p.codename})
+
+- Canonical Names & Aliases: ${aliases}
+- Platform & Form Factor: ${p.platform} (${p.page.format.en})
+- Account & Storage Model: ${p.page.account.en} / ${p.page.account.zh}
+${storeLine}
+- Product Page (EN): ${abs(productPath(p))}
+- Product Page (ZH): ${abs(`/zh${productPath(p)}`)}
+- FAQ Page (EN): ${abs(productFaqPath(p))}
+- FAQ Page (ZH): ${abs(`/zh${productFaqPath(p)}`)}
+- Privacy Policy (EN / ZH): ${abs(legalPath(p.slug, 'privacy'))} | ${abs(`/zh${legalPath(p.slug, 'privacy')}`)}
+- Terms of Use (EN / ZH): ${abs(legalPath(p.slug, 'terms'))} | ${abs(`/zh${legalPath(p.slug, 'terms')}`)}
+
+### Summary
+
+- EN: ${seo?.description.en ?? p.logline?.en ?? ''}
+- ZH: ${seo?.description.zh ?? p.logline?.zh ?? ''}
+
+### Key Capabilities (EN)
+
+${featuresEn}
+
+### 主要功能 (ZH)
+
+${featuresZh}
+
+### FAQ (EN)
+
+${faqsEn}
+
+### 常见问题 (ZH)
+
+${faqsZh}`;
+  });
+
+  const body = `# Yado (芽豆出品) — Complete Product & Author Fact Sheet
+
+- Site: ${base.origin}
+- Author: Yado (余俊杰, indie iOS developer)
+- GitHub: ${contact.github.url}
+- Support Email: ${contact.email}
+- Blog: ${BLOG_URL}
+- Languages: English (/) and Simplified Chinese (/zh/)
+
+---
+
+${sections.join('\n\n---\n\n')}
+`;
+
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

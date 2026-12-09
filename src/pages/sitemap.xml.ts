@@ -5,11 +5,17 @@
 import type { APIRoute } from 'astro';
 import { CHAPTERS, chapterPath } from '@/data/chapters';
 import { legalPaths } from '@/data/legal';
-import { productPath, productsWithPage } from '@/data/products';
+import { productFaqPath, productPath, productsWithFaq, productsWithPage } from '@/data/products';
 import { LOCALES, href, htmlLang } from '@/i18n';
 
 export const GET: APIRoute = async ({ site }) => {
-  const paths = ['/', ...CHAPTERS.map(chapterPath), ...productsWithPage.map(productPath), ...(await legalPaths())];
+  const paths = [
+    '/',
+    ...CHAPTERS.map(chapterPath),
+    ...productsWithPage.map(productPath),
+    ...productsWithFaq.map(productFaqPath),
+    ...(await legalPaths()),
+  ];
   const base = site ?? new URL('https://my.yado1225.top');
   const abs = (path: string) => new URL(path, base).href;
 

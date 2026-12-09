@@ -1,0 +1,13 @@
+---
+import '@fontsource/noto-serif-sc/500.css';
+import ProductFaqView from '@/views/ProductFaqView.astro';
+import { productsWithFaq } from '@/data/products';
+
+export function getStaticPaths() {
+  return productsWithFaq.map((product) => ({ params: { product: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props;
+---
+
+<ProductFaqView lang="zh" product={product} />

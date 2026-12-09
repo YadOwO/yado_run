@@ -10,6 +10,7 @@ import Signature from '@/components/Signature.astro';
 import TitleCard from '@/components/TitleCard.astro';
 import { hobbies, profile } from '@/data/about';
 import { chapterNo, chapterPath, getChapter } from '@/data/chapters';
+import { aboutJsonLd } from '@/data/seo';
 import { contact, href, strings, type Lang } from '@/i18n';
 
 interface Props {
@@ -22,6 +23,7 @@ const chapter = getChapter('about');
 const label = chapter.title[lang];
 const worksHref = href(lang, chapterPath(getChapter('works')));
 const pad = (n: number) => String(n).padStart(2, '0');
+const site = Astro.site ?? new URL('https://my.yado1225.top');
 
 ---
 
@@ -30,6 +32,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   path="/about/"
   title={`${label} — ${t.site.title}`}
   description={chapter.logline[lang]}
+  jsonLd={aboutJsonLd(lang, site)}
   firstScene={`01 — ${label}`}
 >
   <!-- 01 标题卡：签名当片名，旁边是一张 CAD 铭牌式人物介绍卡 -->

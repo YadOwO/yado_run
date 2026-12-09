@@ -11,6 +11,7 @@ import Feature from '@/components/works/Feature.astro';
 import Slate from '@/components/works/Slate.astro';
 import { chapterNo, getChapter } from '@/data/chapters';
 import { featuredProduct } from '@/data/products';
+import { worksJsonLd } from '@/data/seo';
 import { strings, type Lang } from '@/i18n';
 
 interface Props {
@@ -21,6 +22,7 @@ const { lang } = Astro.props;
 const t = strings[lang];
 const chapter = getChapter('works');
 const label = chapter.title[lang];
+const site = Astro.site ?? new URL('https://my.yado1225.top');
 ---
 
 <Base
@@ -28,6 +30,7 @@ const label = chapter.title[lang];
   path="/works/"
   title={`${label} — ${t.site.title}`}
   description={chapter.logline[lang]}
+  jsonLd={worksJsonLd(lang, site)}
   firstScene={`01 — ${label}`}
 >
   <TitleCard scene="01" label={label} cue={{ href: '#coming-soon', label: t.hero.scroll }}>

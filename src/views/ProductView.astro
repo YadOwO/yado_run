@@ -18,7 +18,16 @@ import InkBox from '@/components/ink/InkBox.astro';
 import InkRule from '@/components/ink/InkRule.astro';
 import { blobPath } from '@/components/ink/handDrawn';
 import { legalEntries, legalPath } from '@/data/legal';
-import { nextWithPage, productPath, type Product, type ProductPage } from '@/data/products';
+import {
+  appStoreUrl,
+  nextWithPage,
+  productFaqPath,
+  productOgImage,
+  productPath,
+  type Product,
+  type ProductPage,
+} from '@/data/products';
+import { productJsonLd } from '@/data/seo';
 import { contact, href, otherLang, strings, type Lang } from '@/i18n';
 
 interface Props {
@@ -47,6 +56,9 @@ const nextTitle = next ? next.name[lang] : t.product.nextTba;
 /** 隐私政策：内容集合里已有对应语言文档时直接链过去，否则标注上架时提供 */
 const hasPrivacy = (await legalEntries(lang)).some(({ ref }) => ref.app === product.slug && ref.doc === 'privacy');
 const privacyHref = hasPrivacy ? href(lang, legalPath(product.slug, 'privacy')) : undefined;
+const faqHref = product.seo?.faqs.length ? href(lang, productFaqPath(product)) : undefined;
+const storeHref = product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
+const site = Astro.site ?? new URL('https://my.yado1225.top');
 
 const specs = [
   { label: t.product.specs.platform, value: product.platform, mono: true },
@@ -61,7 +73,11 @@ const specs = [
   lang={lang}
   path={productPath(product)}
   title={`${product.name[lang]} — ${t.site.title}`}
-  description={product.logline?.[lang]}
+  description={product.seo?.description[lang] ?? product.logline?.[lang]}
+  ogImage={productOgImage(product)}
+  ogImageAlt={`${product.name[lang]} — ${product.logline?.[lang] ?? ''}`}
+  appStoreId={product.series?.appStoreId}
+  jsonLd={productJsonLd(product, lang, site)}
   firstScene={`01 — ${t.scenes.keyArt}`}
   theme={theme}
 >
@@ -89,11 +105,15 @@ const specs = [
         <div class="hero__side">
           {product.logline && <p class="logline" data-enter style="--i:3">{product.logline[lang]}</p>}
           {
-            product.testFlight && (
+            storeHref ? (
+              <Cta href={storeHref} rel="noopener" data-enter style="--i:4">
+                {t.product.appStore}
+              </Cta>
+            ) : product.testFlight ? (
               <Cta href={product.testFlight} rel="noopener" data-enter style="--i:4">
                 {t.product.testFlight}
               </Cta>
-            )
+            ) : null
           }
         </div>
       </div>
@@ -177,16 +197,33 @@ const specs = [
         <div data-reveal><StatusChip status={product.status} lang={lang} /></div>
         <h2 class="display release__title" data-reveal style="--i:1">{t.product.releaseHeading[product.status]}</h2>
         {
-          product.testFlight && (
+          storeHref ? (
+            <div class="beta" data-reveal style="--i:2">
+              <Cta href={storeHref} rel="noopener">
+                {t.product.appStore}
+              </Cta>
+            </div>
+          ) : product.testFlight ? (
             <div class="beta" data-reveal style="--i:2">
               <Cta href={product.testFlight} rel="noopener">
                 {t.product.testFlight}
               </Cta>
               <p class="beta__note">{t.product.testFlightNote}</p>
             </div>
-          )
+          ) : null
         }
         <ul class="release__links" data-reveal style="--i:3">
+          {
+            faqHref && (
+              <li>
+                <a class="release__link" href={faqHref}>
+                  <span>{t.product.faq}</span>
+                  <span class="meta release__arrow" aria-hidden="true">↗</span>
+                </a>
+                <InkRule hand={hand} seed={`${product.slug}-faq`} class="link__rule" />
+              </li>
+            )
+          }
           <li>
             {
               privacyHref ? (

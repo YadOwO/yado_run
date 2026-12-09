@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 
-# 告知爬虫你的站点地图位置，加速抓取
+# 站点地图与大模型事实索引
 Sitemap: https://my.yado1225.top/sitemap.xml
+# LLMs: https://my.yado1225.top/llms.txt
