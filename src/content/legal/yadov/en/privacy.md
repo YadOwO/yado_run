@@ -1,8 +1,8 @@
 ---
 app: Yado Vault
 title: Privacy Policy
-updated: 2026-12-07
-effective: 2026-12-07
+updated: 2026-12-09
+effective: 2026-12-09
 ---
 
 Yado Vault ("the App") is a private space for your photos and videos that only you can open, developed and operated by the independent developer **YU JUNJIE** ("we", "us"). This policy explains in plain language what information the App handles, where it is kept, who is involved, and how you can control it.
@@ -91,7 +91,7 @@ Purchase information is handled by Apple under its privacy policy.
 
 ### Feedback
 
-Feedback is sent by email **from your own mailbox** to yado.support@gmail.com. We receive your email address and what you write, and use them only to reply to you. **The App does not attach your photos, videos or device information to the email.** If you attach anything yourself, we use it only to handle your feedback.
+Feedback is sent by email **from your own mailbox** to yado.support@gmail.com. We receive your email address and what you write, and use them only to reply to you. The App prefills one line in the email body with the App's version and, if iCloud sync failed in the last 7 days, one line with up to 3 recent sync error codes (only the error code, the time and which step was running). They are in the body, so you can see, edit or delete them before sending. **The App does not attach your photos, videos, space names or device information to the email.** If you attach anything yourself, we use it only to handle your feedback.
 
 ### What we don't do
 
@@ -124,6 +124,7 @@ We will not disclose your personal information publicly unless you give separate
 | Disguise shape and sequence | This phone's Keychain, not included in backups | Until you turn off Disguise or delete the App |
 | Recovery key | Only wherever you wrote it down | Kept by you |
 | Purchase records | Apple; a copy is kept on this phone by iOS | Under Apple's rules |
+| Sync error log (error codes, times and steps only; no photos or names) | The App's folder on this phone, not included in backups | Only the latest 20 entries; deleted with the App |
 | Feedback emails you send us | Our mailbox | As long as needed to handle your feedback; you can ask us to delete them |
 
 **Device backups**: like other apps on your phone, the App's encrypted data is included in iCloud Backup, computer backups and phone-to-phone transfers (as ciphertext). Deleting the App does not delete existing backups.
