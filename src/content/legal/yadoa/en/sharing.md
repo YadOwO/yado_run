@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Third-Party Sharing List
-updated: 2026-12-08
+updated: 2026-12-10
 effective: 2026-11-09
 ---
 
@@ -26,8 +26,7 @@ Which providers we use depends on the region of your App Store account when you 
 
 | Provider | Operated by | Location | Used for users in | Website |
 | --- | --- | --- | --- | --- |
-| ModelScope API-Inference | ModelScope community (part of Alibaba Group) | China | Mainland China | [modelscope.cn](https://www.modelscope.cn) |
-| Alibaba Cloud Model Studio (Bailian) (backup, not currently used) | Alibaba Cloud Computing Co., Ltd. | China | Mainland China | [aliyun.com](https://www.aliyun.com) |
+| Alibaba Cloud Model Studio (Bailian) | Alibaba Cloud Computing Co., Ltd. | China | Mainland China | [aliyun.com](https://www.aliyun.com) |
 | OpenRouter | OpenRouter, Inc. | United States | Outside mainland China | [openrouter.ai](https://openrouter.ai) |
 
 ## 2. Sign-in and system services
