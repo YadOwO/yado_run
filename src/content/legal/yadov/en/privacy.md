@@ -132,7 +132,7 @@ We will not disclose your personal information publicly unless you give separate
 
 - Photos, videos and space names are encrypted as soon as they are imported or saved. Each item has its own random key, and viewing decrypts in memory only;
 - **Encryption uses only components built into Apple's operating system** (CryptoKit, CommonCrypto) with industry-standard algorithms (such as AES-256-GCM and PBKDF2-HMAC-SHA256), and no third-party cryptography libraries;
-- Files are also protected by iOS Data Protection: when your phone is locked, the App's files can't be read;
+- Files are also protected by iOS Data Protection: the index, keybag and similar files can't be read while your phone is locked. Photos and videos are already encrypted; so that uploads to iCloud can continue after you lock your phone, their encrypted files can be read once the phone has been unlocked after starting up;
 - When the App locks, it discards the keys and decrypted images in memory, and it covers its screen in the app switcher.
 
 **Please mind your password's strength.** Your keybag is included in device backups and, if you turn it on, in iCloud. Anyone who gets it can try passwords offline, and the App's wait-after-wrong-attempts can't stop that. A 6-digit passcode keeps out people around you, but not someone with your backup and the right tools. To protect against that, switch to a longer alphanumeric password in Settings.
