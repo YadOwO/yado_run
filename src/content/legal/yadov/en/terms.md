@@ -1,8 +1,8 @@
 ---
 app: Yado Vault
 title: Terms of Use
-updated: 2026-12-07
-effective: 2026-12-07
+updated: 2026-12-10
+effective: 2026-12-10
 ---
 
 Welcome to Yado Vault ("the App"). These Terms are an agreement between you and the developer and operator of the App, the independent developer **YU JUNJIE** ("we", "us").
