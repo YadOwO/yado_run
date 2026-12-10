@@ -1,7 +1,7 @@
 ---
 app: 芽豆资产
 title: 第三方信息共享清单
-updated: 2026-12-08
+updated: 2026-12-10
 effective: 2026-11-09
 ---
 
@@ -26,8 +26,7 @@ AI 记账需要由大模型理解你说的话和发送的图片。我们会根�
 
 | 服务商 | 运营方 | 所在地 | 适用地区 | 官网 |
 | --- | --- | --- | --- | --- |
-| 魔搭社区（ModelScope）API 推理 | 阿里巴巴集团旗下的魔搭社区 | 中国境内 | 中国大陆 | [modelscope.cn](https://www.modelscope.cn) |
-| 阿里云百炼（备用，目前未使用） | 阿里云计算有限公司 | 中国境内 | 中国大陆 | [aliyun.com](https://www.aliyun.com) |
+| 阿里云百炼 | 阿里云计算有限公司 | 中国境内 | 中国大陆 | [aliyun.com](https://www.aliyun.com) |
 | OpenRouter | OpenRouter, Inc. | 美国 | 中国大陆以外的地区 | [openrouter.ai](https://openrouter.ai) |
 
 ## 二、登录和系统服务
