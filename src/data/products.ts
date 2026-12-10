@@ -510,12 +510,12 @@ export const PRODUCTS: Product[] = [
     codename: 'yadoV',
     // 英文名和 App、法律文档一致（大写 Y）
     name: { en: 'Yado Vault', zh: '芽豆空间' },
-    status: 'coming-soon',
+    status: 'now-showing',
     // App 深色外观的陶土色（yadoV Assets.xcassets/Clay）：只用在「这是你的」的时刻
     accent: '#D58B6C',
     platform: 'iOS 18+',
     year: 2026,
-    series: {},
+    series: { appStoreId: '6844404373' },
     logline: {
       en: "A space only you can open. Not even your phone's passcode gets in.",
       zh: '只有你打得开的空间。锁屏密码也不行。',
@@ -724,10 +724,10 @@ export function appStoreUrl(appStoreId: string): string {
 }
 
 /**
- * 片单上的作品：主推之外、还没上映的。
+ * 片单上的作品：主推之外的其余作品。
  * 海报墙不公开时，其中有产品页的露出海报（点进产品页），其余只占一个空白海报位。
  */
-export const slateProducts = PRODUCTS.filter((p) => !p.featured && p.status !== 'now-showing');
+export const slateProducts = PRODUCTS.filter((p) => !p.featured);
 
 /**
  * 各 App「更多芽豆产品」里能看到的产品：打了 `series` 且已经对外（即将上映或已上映）。

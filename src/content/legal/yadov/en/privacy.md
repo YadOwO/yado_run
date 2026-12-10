@@ -1,8 +1,8 @@
 ---
 app: Yado Vault
 title: Privacy Policy
-updated: 2026-12-09
-effective: 2026-12-09
+updated: 2026-12-10
+effective: 2026-12-10
 ---
 
 Yado Vault ("the App") is a private space for your photos and videos that only you can open, developed and operated by the independent developer **YU JUNJIE** ("we", "us"). This policy explains in plain language what information the App handles, where it is kept, who is involved, and how you can control it.
