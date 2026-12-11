@@ -1,5 +1,5 @@
 /**
- * 手绘笔迹：照搬芽豆资产 App 里的 HandDrawnRule / HandDrawnBox / HandDrawnBlob（yadoA Components/HandDrawnShapes.swift）。
+ * 手绘笔迹：照搬芽豆账本 App 里的 HandDrawnRule / HandDrawnBox / HandDrawnBlob（yadoA Components/HandDrawnShapes.swift）。
  * 只在构建时运行，产出 SVG 路径字符串，不给页面增加任何脚本。
  * 同一个种子永远画成同一个样子，和 App 一样“像随手画的，但每次都一样”。
  */
@@ -123,7 +123,7 @@ export function blobPath(width: number, height: number, seed: Seed = 0): string 
 }
 
 /**
- * 芽豆资产的那一笔对勾：先短促下顿、再向右上提笔。
+ * 芽豆账本的那一笔对勾：先短促下顿、再向右上提笔。
  * 直接取自品牌标志的第二条路径，与 App 图标、启动图、HandDrawnTick 同源。
  */
 export const tick = {

@@ -4,7 +4,7 @@
  */
 import type { APIRoute } from 'astro';
 import { legalPath } from '@/data/legal';
-import { appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
+import { YADOA_NAME, appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
 import { BLOG_URL, DEFAULT_SITE } from '@/data/seo';
 import { contact } from '@/i18n';
 
@@ -36,7 +36,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const body = `# Yado (芽豆出品)
 
-> Official site for indie iOS developer Yado (GitHub: YadOwO) and the yado series of quiet, privacy-conscious iOS apps: Yado Asset (芽豆资产), yado Items (芽豆有物), and Yado Vault (芽豆空间).
+> Official site for indie iOS developer Yado (GitHub: YadOwO) and the yado series of quiet, privacy-conscious iOS apps: ${YADOA_NAME.en} (${YADOA_NAME.zh}), yado Items (芽豆有物), and Yado Vault (芽豆空间).
 
 For a complete, single-file bilingual knowledge base (product facts, capabilities, pricing rules, privacy details, and full FAQs), read [llms-full.txt](${abs('/llms-full.txt')}).
 
