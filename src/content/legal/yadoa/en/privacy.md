@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Privacy Policy
-updated: 2026-12-10
+updated: 2026-12-11
 effective: 2026-11-17
 ---
 
@@ -19,7 +19,7 @@ Yado Asset ("the App") is a bookkeeping app developed and operated by the indepe
 
 ## 1. What we collect and why
 
-The App has core features and optional features. Core features (manual entries, accounts, categories, charts, subscriptions, reminders) run entirely on your device, need no account, and send no ledger content to us. Below is what each optional feature handles.
+The App has core features and optional features. Core features (manual entries, accounts, categories, charts, subscriptions, reminders) run entirely on your device, need no account, and send no ledger content to us (except the icon lookup on the Subscriptions page when signed in, described below). Below is what each optional feature handles.
 
 ### Account
 
@@ -89,6 +89,12 @@ If you also use our other app, yado Items, you can authorize this in Profile →
 - Our servers don't keep these totals; they only fetch them and pass them to the App when it asks. Our servers keep only the authorization record (when you granted it and, if you revoked it, when you revoked it; granting again clears the revocation time), until you delete your account;
 - You can revoke at any time in Profile → Data Linking. After that we stop reading. The totals cached on the device where you revoke are cleared right away; on your other devices they are cleared the next time those devices connect to our services. Signing out also clears the cached totals.
 
+### Subscription icons (requires an account)
+
+When you're signed in and open the Subscriptions page, the App asks our server for icons of subscriptions it hasn't looked up yet. **It sends only the subscription name and the App Store region code, with no amount, dates or other fields.** Our server checks its own icon library first. If there's no match, it searches the Apple App Store and, if needed, asks the AI provider (the same one used for AI bookkeeping) to identify the service name. Icon images are downloaded from Apple's image CDN (mzstatic.com). Names that were found are rechecked after 30 days, and names that weren't found after 7 days. When you tap "Wrong icon", that subscription's name is reported to us. The icon library list is refreshed periodically and downloading it carries none of your information.
+
+The shared icon library only remembers service names, **never which user had them**, and names learned from users are not included in the downloadable list. Nothing is sent in offline mode.
+
 ### Server logs
 
 To keep our services secure and reliable, troubleshoot problems and meet legal log-retention requirements, our servers record access logs: **IP address, time, the endpoint requested, the result and duration**, and for some services your account ID and device identifier. **Logs do not contain your ledger, chat text or images.**
@@ -134,6 +140,7 @@ If we add ads in the future (for example, a launch-screen ad), we will first upd
 We provide your information to third parties only in the cases below. See the [Third-Party Sharing List](/legal/yadoa/sharing/) for each recipient's name, what they receive and why.
 
 - **AI bookkeeping**: when you use AI bookkeeping, our server sends the related content to large language model providers so they can understand your request and produce entries: accounts in mainland China use Alibaba Cloud Model Studio (Bailian, in China); **accounts in all other regions use OpenRouter (United States), which forwards the request to a host that runs the model; these hosts may be in the United States or in other countries or regions.** **Your account ID is never included. We will ask for your explicit permission before you first use AI bookkeeping.** Providers process the data under their own privacy policies and terms.
+- **Subscription icons**: when you're signed in and open the Subscriptions page, our server uses the subscription **name** and the App Store region code to look up an icon; if there's no match, it searches the Apple App Store and, if needed, asks the same AI provider used for AI bookkeeping to identify the service name. No amounts, dates or other fields, and no account ID, are sent.
 - **Apple**: Apple verifies your identity when you use Sign in with Apple, and on devices without on-device recognition, iOS sends speech to Apple for recognition. iOS handles this directly; we are not involved.
 - **In-app purchases**: when you buy points or become a member in the App, Apple handles payment through the App Store, and we never receive your payment details. We give Apple a randomly generated purchase identifier so it can tell which account a purchase belongs to; it contains none of your account information.
 

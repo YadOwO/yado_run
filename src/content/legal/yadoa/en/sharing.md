@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Third-Party Sharing List
-updated: 2026-12-10
+updated: 2026-12-11
 effective: 2026-11-09
 ---
 
@@ -28,6 +28,16 @@ Which providers we use depends on the region of your App Store account when you 
 | --- | --- | --- | --- | --- |
 | Alibaba Cloud Model Studio (Bailian) | Alibaba Cloud Computing Co., Ltd. | China | Mainland China | [aliyun.com](https://www.aliyun.com) |
 | OpenRouter | OpenRouter, Inc. | United States | Outside mainland China | [openrouter.ai](https://openrouter.ai) |
+
+### Subscription icon lookup
+
+When you're signed in and open the Subscriptions page, our server looks up icons for subscriptions not looked up yet. **Only the subscription name and the App Store region code are sent** (and when you tap "Wrong icon", only that subscription's name), with no amount, dates or account ID; nothing is sent in offline mode. The icon library only remembers names, not which user had them.
+
+| Recipient | Operated by | Purpose | Notes |
+| --- | --- | --- | --- |
+| Our server (yado_ai) | Us | Checks our own icon library first | The same regional server as AI bookkeeping above |
+| Apple App Store search and image CDN (mzstatic.com) | Apple Inc. | Search when the library has no match; download icon images | Covered by Apple's Privacy Policy |
+| Alibaba Cloud Model Studio (Bailian) / OpenRouter | As above | Identifies the service name when search finds nothing | Used by region, same as AI bookkeeping |
 
 ## 2. Sign-in and system services
 
