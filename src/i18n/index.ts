@@ -28,8 +28,11 @@ export function otherLang(lang: Lang): Lang {
 const en = {
   site: {
     title: 'Yado — A Yado Production',
+    homeTitle: 'Yado Apps (The yado series) — Indie iOS Apps by Yado',
     description:
       'Yado, indie developer. A personal site told in chapters: the person, the yado series of apps, and more to come.',
+    homeDescription:
+      'Official site for indie iOS developer Yado and the yado series of independent iOS apps: Yado Asset (AI voice ledger), Yado Vault (encrypted photo vault), and yado Items (personal inventory tracker).',
   },
   hud: {
     home: 'Yado — home',
@@ -164,7 +167,10 @@ const en = {
 const zh: typeof en = {
   site: {
     title: 'Yado — 芽豆出品',
+    homeTitle: '芽豆系列（Yado）— 独立 iOS 应用官网',
     description: 'Yado，独立开发。一个分章节的个人站：人物、芽豆系列作品，以及之后的更多。',
+    homeDescription:
+      '独立开发者 Yado 的芽豆系列 iOS 应用官网：包含三款独立应用——芽豆账本（原芽豆资产，AI 语音记账）、芽豆空间（本地加密私密相册）与芽豆有物（个人物品与日均成本记录）。',
   },
   hud: {
     home: 'Yado — 首页',

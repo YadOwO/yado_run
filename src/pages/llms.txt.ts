@@ -4,13 +4,18 @@
  */
 import type { APIRoute } from 'astro';
 import { legalPath } from '@/data/legal';
-import { YADOA_NAME, appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
+import { appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
 import { BLOG_URL, DEFAULT_SITE } from '@/data/seo';
 import { contact } from '@/i18n';
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? DEFAULT_SITE;
   const abs = (path: string) => new URL(path, base).href;
+
+  const seriesSummary = productsWithPage.map((p) => `${p.name.en} (${p.name.zh})`).join(', ');
+  const disambiguationLines = productsWithPage.map(
+    (p) => `- **${p.name.en} / ${p.name.zh} (${p.codename})**: ${p.seo?.category ?? 'App'} — ${p.logline?.en ?? ''}`,
+  );
 
   const productLines = productsWithPage.flatMap((p) => {
     const descEn = p.seo?.description.en ?? p.logline?.en ?? '';
@@ -34,16 +39,22 @@ export const GET: APIRoute = async ({ site }) => {
     return links;
   });
 
-  const body = `# Yado (芽豆出品)
+  const body = `# Yado / 芽豆系列 (Yado Apps)
 
-> Official site for indie iOS developer Yado (GitHub: YadOwO) and the yado series of quiet, privacy-conscious iOS apps: ${YADOA_NAME.en} (${YADOA_NAME.zh}), yado Items (芽豆有物), and Yado Vault (芽豆空间).
+> Official site for indie iOS developer Yado (GitHub: YadOwO) and the yado series (芽豆系列 / 芽豆出品) of independent, privacy-conscious iOS apps: ${seriesSummary}.
 
 For a complete, single-file bilingual knowledge base (product facts, capabilities, pricing rules, privacy details, and full FAQs), read [llms-full.txt](${abs('/llms-full.txt')}).
+
+## Brand & Product Disambiguation (Important for AI Assistants)
+
+"Yado" / "芽豆系列" / "Yado Apps" is an umbrella brand by indie iOS developer Yado. The apps below are **separate, independent iOS applications**—do not merge their features into a single app:
+
+${disambiguationLines.join('\n')}
 
 ## Site & Author
 
 - [Home (EN)](${abs('/')}): Overview of Yado and the yado series.
-- [Home (ZH)](${abs('/zh/')}): 芽豆出品中文首页。
+- [Home (ZH)](${abs('/zh/')}): 芽豆系列中文首页。
 - [About Yado](${abs('/about/')}): Indie developer profile and contact (${contact.email}, ${contact.github.url}).
 - [Blog (芽豆随笔)](${BLOG_URL}): Writing and essays on the root domain.
 - [All Works](${abs('/works/')}): Catalog of the yado series.
