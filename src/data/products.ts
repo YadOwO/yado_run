@@ -27,7 +27,7 @@ export interface Highlight {
  */
 export type Still = VoiceStillData | ItemsStillData | VaultStillData;
 
-/** 语音记账（芽豆资产）：一句话写出来，记成几笔账 */
+/** 语音记账（芽豆账本）：一句话写出来，记成几笔账 */
 export interface VoiceStillData {
   kind: 'voice';
   caption: L10n;
@@ -87,12 +87,12 @@ export interface ProductTheme {
   /** 墨色：文字、线条、HUD（App 深色外观的正文色） */
   ink: string;
   /**
-   * 线条：hand 是账簿上随手画的墨线（components/ink/，芽豆资产），
+   * 线条：hand 是账簿上随手画的墨线（components/ink/，芽豆账本），
    * fine 是平整的直细线（芽豆有物的卡片和分隔线就是这样）。照着 App 自己的样子选。
    */
   lines: 'hand' | 'fine';
   /**
-   * App 深色图标的底色（渐变左上那一档）。不填就用卡片色往墨色提一点，是石墨色（芽豆资产、芽豆有物的图标就是这样）；
+   * App 深色图标的底色（渐变左上那一档）。不填就用卡片色往墨色提一点，是石墨色（芽豆账本、芽豆有物的图标就是这样）；
    * 图标的底带颜色时填上（芽豆空间是暖褐色），首屏和首页正片里的图标才是那个图标。
    */
   icon?: string;
@@ -184,11 +184,17 @@ export interface SeriesListing {
  */
 export const SLATE_PUBLIC = false;
 
+/**
+ * 芽豆账本（yadoA）各语言的名字：产品页、FAQ、SEO 文案里提到它都引用这里，改名时只改这一处。
+ * 要和 App 里的 `app.name`（yadoA 仓库 Localizable.xcstrings）一致；旧名字芽豆资产留在 alternateNames 里方便搜到。
+ */
+export const YADOA_NAME = { en: 'Yado Asset', zh: '芽豆账本', zhHant: '芽豆帳本' } as const;
+
 export const PRODUCTS: Product[] = [
   {
     slug: 'yadoa',
     codename: 'yadoA',
-    name: { en: 'Yado Asset', zh: '芽豆资产' },
+    name: { en: YADOA_NAME.en, zh: YADOA_NAME.zh },
     status: 'now-showing',
     accent: '#F0674C',
     platform: 'iOS 18+',
@@ -250,10 +256,10 @@ export const PRODUCTS: Product[] = [
     seo: {
       description: {
         en: 'Yado Asset is an iPhone ledger and net-worth tracker (iOS 18+). Record multiple entries in one sentence by voice, text, or receipt photos, manage accounts, subscriptions, recurring entries, and foreign currencies, with on-device storage first and optional cloud sync.',
-        zh: '芽豆资产（Yado Asset）是一款面向 iPhone（iOS 18+）的账户资产管理与 AI 语音记账 App。说一句话就能记成多笔账，支持拍照识小票、多账户净资产汇总、订阅管理、周期记账与外币记账；基础记账不登录也能用，数据默认存在本机，云同步默认关闭。',
+        zh: `${YADOA_NAME.zh}（${YADOA_NAME.en}）是一款面向 iPhone（iOS 18+）的账户资产管理与 AI 语音记账 App。说一句话就能记成多笔账，支持拍照识小票、多账户净资产汇总、订阅管理、周期记账与外币记账；基础记账不登录也能用，数据默认存在本机，云同步默认关闭。`,
       },
       category: 'FinanceApplication',
-      alternateNames: ['Yado Asset', '芽豆资产', '芽豆資產', 'yadoA'],
+      alternateNames: [YADOA_NAME.en, YADOA_NAME.zh, YADOA_NAME.zhHant, '芽豆资产', '芽豆資產', 'yadoA'],
       features: {
         en: [
           'Voice, text, and receipt-photo bookkeeping via Yado Assistant (split one sentence into multiple entries)',
@@ -276,11 +282,11 @@ export const PRODUCTS: Product[] = [
         {
           question: {
             en: 'What is Yado Asset and how is it different from a typical expense tracker?',
-            zh: '芽豆资产（Yado Asset）是什么？和普通记账 App 有什么不同？',
+            zh: `${YADOA_NAME.zh}（${YADOA_NAME.en}）是什么？和普通记账 App 有什么不同？`,
           },
           answer: {
             en: 'Yado Asset is an account-centered personal ledger and net-worth tracker for iPhone (iOS 18+). Instead of burying balances under forms, the home screen is the ledger itself: you can hold to speak a sentence like "Lunch 32, taxi 28" to log multiple categorized entries at once, and always see what is left in every account and your overall net worth.',
-            zh: '芽豆资产是一款面向 iPhone（iOS 18+）的账户资产管理与 AI 语音记账 App。它以账户和净资产为核心，首页就是账本，打开就能记；按住说一句「午饭 32，打车 28」就能自动拆成两笔、分好类并关联账户，让钱去了哪、每个账户还剩多少都心里有数。',
+            zh: `${YADOA_NAME.zh}是一款面向 iPhone（iOS 18+）的账户资产管理与 AI 语音记账 App。它以账户和净资产为核心，首页就是账本，打开就能记；按住说一句「午饭 32，打车 28」就能自动拆成两笔、分好类并关联账户，让钱去了哪、每个账户还剩多少都心里有数。`,
           },
         },
         {
@@ -306,11 +312,11 @@ export const PRODUCTS: Product[] = [
         {
           question: {
             en: 'How do AI Points and Yado Asset Plus (membership) work?',
-            zh: 'AI 点数和「芽豆资产会员」是怎么算的？哪些功能不需要会员？',
+            zh: `AI 点数和「${YADOA_NAME.zh}会员」是怎么算的？哪些功能不需要会员？`,
           },
           answer: {
             en: 'Without signing in, each device can try AI bookkeeping 5 times (voice, text, or receipt photo). Continuing requires signing in and uses AI Points—earned via welcome grants, daily check-ins, in-app point packs (purchased points never expire), or monthly grants with Yado Asset Plus (300 points/month, valid for that month). Yado Asset Plus (monthly or yearly auto-renewing subscription) unlocks category statistics, asset analytics, foreign-currency entries, and unlimited subscriptions and recurring rules. Basic bookkeeping, accounts, net worth, weekly/monthly/yearly charts, daily check-ins, and data export/backup do not require membership.',
-            zh: '不登录时，每台设备可试用 5 次 AI 记账（语音、打字、拍小票）；用完后登录即可继续，AI 记账会消耗 AI 点数。点数可通过新账号赠送、每日签到免费领取、App 内购买（购买的点数永不过期）或开通会员获得。芽豆资产会员（月付/年付自动续期订阅）包含每月 300 点当月有效 AI 点数，并解锁分类统计、资产分析、外币记账，以及不限个数的订阅管理和周期记账（未开通会员时各至多 3 个）。其余基础记账、账户与净资产、周/月/年图表、每日签到和数据导出备份都不需要会员。',
+            zh: `不登录时，每台设备可试用 5 次 AI 记账（语音、打字、拍小票）；用完后登录即可继续，AI 记账会消耗 AI 点数。点数可通过新账号赠送、每日签到免费领取、App 内购买（购买的点数永不过期）或开通会员获得。${YADOA_NAME.zh}会员（月付/年付自动续期订阅）包含每月 300 点当月有效 AI 点数，并解锁分类统计、资产分析、外币记账，以及不限个数的订阅管理和周期记账（未开通会员时各至多 3 个）。其余基础记账、账户与净资产、周/月/年图表、每日签到和数据导出备份都不需要会员。`,
           },
         },
         {
@@ -340,7 +346,7 @@ export const PRODUCTS: Product[] = [
           },
           answer: {
             en: 'Yado Asset 1.0 is designed for iPhone in portrait mode and requires iOS 18 or later.',
-            zh: '芽豆资产 1.0 面向 iPhone 竖屏体验设计，需要 iOS 18 或更高版本。',
+            zh: `${YADOA_NAME.zh} 1.0 面向 iPhone 竖屏体验设计，需要 iOS 18 或更高版本。`,
           },
         },
       ],
@@ -495,11 +501,11 @@ export const PRODUCTS: Product[] = [
         {
           question: {
             en: 'How does yado Items connect with Yado Asset?',
-            zh: '芽豆有物和芽豆资产有什么联动？',
+            zh: `芽豆有物和${YADOA_NAME.zh}有什么联动？`,
           },
           answer: {
             en: 'If you use both apps with the same yado account (US server), you can optionally authorize data linkage inside Yado Asset so your held item valuation appears on the Yado Asset accounts screen and counts toward net worth. Linkage is off by default and only shares aggregate totals and item counts—never item names, photos, categories, or notes.',
-            zh: '如果你用同一个芽豆账号同时使用芽豆有物和芽豆资产，可以在芽豆资产的「数据联动」中主动授权，把你的持有物品估值显示在账户页并计入净资产。该功能默认关闭，授权后只读取购入价合计与件数，绝不读取物品名称、照片、分类或备注明细，且随时可取消授权。',
+            zh: `如果你用同一个芽豆账号同时使用芽豆有物和${YADOA_NAME.zh}，可以在${YADOA_NAME.zh}的「数据联动」中主动授权，把你的持有物品估值显示在账户页并计入净资产。该功能默认关闭，授权后只读取购入价合计与件数，绝不读取物品名称、照片、分类或备注明细，且随时可取消授权。`,
           },
         },
       ],

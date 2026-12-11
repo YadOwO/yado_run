@@ -13,7 +13,7 @@ const legal = defineCollection({
     generateId: ({ entry }) => entry.replace(/\.md$/, ''),
   }),
   schema: z.object({
-    /** 产品在该语言下的名字，例如「芽豆资产」 */
+    /** 产品在该语言下的名字，例如「芽豆账本」 */
     app: z.string(),
     /** 文档标题，例如「隐私政策」，页面标题为「产品名 + 标题」 */
     title: z.string(),

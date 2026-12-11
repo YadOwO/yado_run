@@ -1,5 +1,6 @@
 /**
  * 结构化数据（JSON-LD）构造器：集中生成全站的 Schema.org 数据，供搜索引擎与 AI（GEO）识别实体与关系。
+ * 全站通过统一 @id（#website / #brand / #person / #app）建立「芽豆系列（Yado）→ 旗下独立 iOS 应用」知识图谱，
  * 所有链接均由 `site` 与 `href(lang, path)` 推导，不硬编码域名。
  */
 import { contact, href, htmlLang, strings, type Lang } from '@/i18n';
@@ -21,6 +22,28 @@ function abs(site: URL, path: string): string {
   return new URL(path, site).href;
 }
 
+function brandDescription(lang: Lang): string {
+  const names = productsWithPage.map((p) => `${p.name.en} (${p.name.zh})`).join(', ');
+  if (lang === 'zh') {
+    return `芽豆系列（Yado / Yado Apps）是由独立开发者 Yado 打造的 iOS 应用系列，包含多款功能相互独立的应用：${names}。`;
+  }
+  return `Yado (the yado series / 芽豆系列) is an indie iOS app series by developer Yado, consisting of separate, single-purpose apps: ${names}.`;
+}
+
+/** 品牌实体：将芽豆系列（Yado Apps）与旗下各独立 App 明确绑定，避免 AI 跨产品混淆 */
+export function brandJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Brand',
+    '@id': `${site.origin}/#brand`,
+    name: lang === 'zh' ? '芽豆系列 (Yado)' : 'Yado',
+    alternateName: ['Yado', 'Yado Apps', 'Yado Series', 'The yado series', '芽豆', '芽豆系列', '芽豆出品'],
+    url: site.origin,
+    logo: abs(site, '/favicon.svg'),
+    description: brandDescription(lang),
+  };
+}
+
 /** 开发者本人实体（全站通过 @id 引用，避免被拆成多个实体） */
 export function personJsonLd(site: URL = DEFAULT_SITE) {
   return {
@@ -28,15 +51,95 @@ export function personJsonLd(site: URL = DEFAULT_SITE) {
     '@type': 'Person',
     '@id': `${site.origin}/#person`,
     name: 'Yado',
-    alternateName: ['芽豆', 'YadOwO'],
+    alternateName: ['芽豆', '芽豆出品', 'YadOwO'],
     url: site.origin,
     email: `mailto:${contact.email}`,
     jobTitle: 'Indie iOS Developer',
+    brand: { '@id': `${site.origin}/#brand` },
+    knowsAbout: [
+      'iOS app development',
+      'SwiftUI',
+      'Personal finance & ledger apps',
+      'On-device encryption & privacy software',
+      'Personal inventory tracking',
+    ],
     sameAs: [contact.github.url, BLOG_URL],
   };
 }
 
-/** 首页：WebSite + Person */
+/** 单款产品实体（可供产品页完整输出，也可供首页与作品页清单引用以防串台） */
+function softwareApplicationEntity(
+  product: Product & { page: ProductPage },
+  lang: Lang,
+  site: URL,
+  detailed: boolean,
+) {
+  const url = abs(site, href(lang, productPath(product)));
+  const storeUrl = product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
+  const seo = product.seo;
+
+  const app: Record<string, unknown> = {
+    '@type': 'SoftwareApplication',
+    '@id': `${abs(site, productPath(product))}#app`,
+    name: product.name[lang],
+    alternateName: seo?.alternateNames ?? [product.name.en, product.name.zh, product.codename],
+    description: seo?.description[lang] ?? product.logline?.[lang],
+    url,
+    inLanguage: ['en', 'zh-CN'],
+    operatingSystem: product.platform,
+    applicationCategory: seo?.category ?? 'UtilitiesApplication',
+    image: abs(site, productOgImage(product)),
+    author: { '@id': `${site.origin}/#person` },
+    brand: { '@id': `${site.origin}/#brand` },
+    publisher: { '@id': `${site.origin}/#brand` },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      availability:
+        product.status === 'now-showing' ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+    },
+  };
+
+  if (storeUrl) {
+    app.downloadUrl = storeUrl;
+    app.installUrl = storeUrl;
+    app.sameAs = [storeUrl];
+  }
+
+  if (detailed) {
+    app['@context'] = 'https://schema.org';
+    if (seo?.features[lang]?.length) {
+      app.featureList = seo.features[lang];
+    }
+    if (seo?.faqs.length) {
+      app.softwareHelp = {
+        '@type': 'WebPage',
+        url: abs(site, href(lang, productFaqPath(product))),
+      };
+    }
+  }
+
+  return app;
+}
+
+/** 系列产品清单实体：在首页与作品页明确列出每款独立 App 及其独立类别 */
+function seriesItemListJsonLd(lang: Lang, site: URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${site.origin}/#series`,
+    name: lang === 'zh' ? '芽豆系列独立 iOS 应用' : 'The yado series of independent iOS apps',
+    numberOfItems: productsWithPage.length,
+    itemListElement: productsWithPage.map((product, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: softwareApplicationEntity(product, lang, site, false),
+    })),
+  };
+}
+
+/** 首页：WebSite + Brand + Person + 系列产品清单 */
 export function websiteJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
   const t = strings[lang];
   return [
@@ -44,17 +147,22 @@ export function websiteJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': `${site.origin}/#website`,
-      name: t.site.title,
-      description: t.site.description,
+      name: t.site.homeTitle,
+      alternateName: ['Yado', 'Yado Apps', '芽豆系列', '芽豆出品'],
+      description: t.site.homeDescription,
       url: abs(site, href(lang, '/')),
       inLanguage: htmlLang[lang],
       author: { '@id': `${site.origin}/#person` },
+      publisher: { '@id': `${site.origin}/#brand` },
+      about: { '@id': `${site.origin}/#brand` },
     },
+    brandJsonLd(lang, site),
     personJsonLd(site),
+    seriesItemListJsonLd(lang, site),
   ];
 }
 
-/** 人物章：ProfilePage + Person */
+/** 人物章：ProfilePage + Brand + Person */
 export function aboutJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
   const pageUrl = abs(site, href(lang, '/about/'));
   return [
@@ -64,31 +172,32 @@ export function aboutJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
       url: pageUrl,
       inLanguage: htmlLang[lang],
       mainEntity: { '@id': `${site.origin}/#person` },
+      about: { '@id': `${site.origin}/#brand` },
     },
+    brandJsonLd(lang, site),
     personJsonLd(site),
   ];
 }
 
-/** 作品章：CollectionPage + ItemList（仅列有公开产品页的作品，不泄露未公开片单） */
+/** 作品章：CollectionPage + ItemList（含各产品独立实体，仅列有公开产品页的作品，不泄露未公开片单） */
 export function worksJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
   const t = strings[lang];
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: t.works.title,
-    description: t.works.lede,
-    url: abs(site, href(lang, '/works/')),
-    inLanguage: htmlLang[lang],
-    mainEntity: {
-      '@type': 'ItemList',
-      itemListElement: productsWithPage.map((product, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: product.name[lang],
-        url: abs(site, href(lang, productPath(product))),
-      })),
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: t.works.title,
+      description: t.works.lede,
+      url: abs(site, href(lang, '/works/')),
+      inLanguage: htmlLang[lang],
+      author: { '@id': `${site.origin}/#person` },
+      about: { '@id': `${site.origin}/#brand` },
+      mainEntity: { '@id': `${site.origin}/#series` },
     },
-  };
+    brandJsonLd(lang, site),
+    personJsonLd(site),
+    seriesItemListJsonLd(lang, site),
+  ];
 }
 
 /** 面包屑导航 */
@@ -105,48 +214,11 @@ function breadcrumbJsonLd(items: { name: string; url: string }[]) {
   };
 }
 
-/** 产品页：SoftwareApplication + BreadcrumbList */
+/** 产品页：SoftwareApplication + Brand + Person + BreadcrumbList */
 export function productJsonLd(product: Product & { page: ProductPage }, lang: Lang, site: URL = DEFAULT_SITE) {
   const t = strings[lang];
   const url = abs(site, href(lang, productPath(product)));
-  const storeUrl = product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
-  const seo = product.seo;
-
-  const app: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    '@id': `${abs(site, productPath(product))}#app`,
-    name: product.name[lang],
-    alternateName: seo?.alternateNames ?? [product.name.en, product.name.zh, product.codename],
-    description: seo?.description[lang] ?? product.logline?.[lang],
-    url,
-    inLanguage: ['en', 'zh-CN'],
-    operatingSystem: product.platform,
-    applicationCategory: seo?.category ?? 'UtilitiesApplication',
-    image: abs(site, productOgImage(product)),
-    author: personJsonLd(site),
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-      availability:
-        product.status === 'now-showing' ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
-    },
-  };
-
-  if (seo?.features[lang]?.length) {
-    app.featureList = seo.features[lang];
-  }
-  if (seo?.faqs.length) {
-    app.softwareHelp = {
-      '@type': 'WebPage',
-      url: abs(site, href(lang, productFaqPath(product))),
-    };
-  }
-  if (storeUrl) {
-    app.downloadUrl = storeUrl;
-    app.installUrl = storeUrl;
-  }
+  const app = softwareApplicationEntity(product, lang, site, true);
 
   const breadcrumb = breadcrumbJsonLd([
     { name: 'Yado', url: abs(site, href(lang, '/')) },
@@ -154,10 +226,10 @@ export function productJsonLd(product: Product & { page: ProductPage }, lang: La
     { name: product.name[lang], url },
   ]);
 
-  return [app, breadcrumb];
+  return [app, brandJsonLd(lang, site), personJsonLd(site), breadcrumb];
 }
 
-/** 产品 FAQ 页：FAQPage + BreadcrumbList */
+/** 产品 FAQ 页：FAQPage + Brand + BreadcrumbList */
 export function faqJsonLd(
   product: Product & { page: ProductPage; seo: ProductSeo },
   lang: Lang,
@@ -173,6 +245,7 @@ export function faqJsonLd(
     url: faqUrl,
     inLanguage: htmlLang[lang],
     about: { '@id': `${abs(site, productPath(product))}#app` },
+    publisher: { '@id': `${site.origin}/#brand` },
     mainEntity: product.seo.faqs.map((item) => ({
       '@type': 'Question',
       name: item.question[lang],
@@ -190,5 +263,5 @@ export function faqJsonLd(
     { name: t.scenes.faq, url: faqUrl },
   ]);
 
-  return [faqPage, breadcrumb];
+  return [faqPage, brandJsonLd(lang, site), breadcrumb];
 }
