@@ -7,7 +7,7 @@
 import Cta from '@/components/Cta.astro';
 import KeyArt from '@/components/KeyArt.astro';
 import StatusChip from '@/components/StatusChip.astro';
-import { productPath, slateProducts, themeVars } from '@/data/products';
+import { isPublicStatus, productPath, slateProducts, themeVars } from '@/data/products';
 import { href, strings, type Lang } from '@/i18n';
 
 interface Props {
@@ -18,8 +18,11 @@ const { lang } = Astro.props;
 const t = strings[lang];
 const count = slateProducts.length;
 const pad = (n: number) => String(n).padStart(2, '0');
+// 标题只数片单里还没对外的作品（拍摄中、开发中），和作品章概况、Opening.astro 的 reservedCount 一致；
+// 已上映、即将上映的照样有海报，但不算进“正在拍摄”。
 // 标题分几行写在 i18n 里（同 hero.lines）：中文在逗号后断行，避免“正 / 在拍摄”这种断法
-const headingLines = t.slate.count(count);
+const inProduction = slateProducts.filter((p) => !isPublicStatus(p.status)).length;
+const headingLines = t.slate.count(inProduction);
 ---
 
 {
@@ -27,13 +30,15 @@ const headingLines = t.slate.count(count);
     <section class="slate" id="slate" data-scene="03" data-scene-label={t.scenes.slate}>
       <div class="intro">
         <p class="meta section-no" data-reveal>03 // {t.scenes.slate}</p>
-        <h2 class="display heading" data-reveal-lines>
-          {headingLines.map((line, i) => (
-            <span class="mask-line">
-              <span style={`--i:${i}`}>{line}</span>
-            </span>
-          ))}
-        </h2>
+        {inProduction > 0 && (
+          <h2 class="display heading" data-reveal-lines>
+            {headingLines.map((line, i) => (
+              <span class="mask-line">
+                <span style={`--i:${i}`}>{line}</span>
+              </span>
+            ))}
+          </h2>
+        )}
         <p class="meta note-badge" data-reveal style="--i:2">
           {t.slate.note}
         </p>
