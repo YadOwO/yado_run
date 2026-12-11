@@ -24,12 +24,27 @@ const jsonLd = websiteJsonLd(lang, site);
 
 {
   filmProducts.length > 0 ? (
-    <Base lang={lang} path="/" opening jsonLd={jsonLd} firstScene={`01 — ${t.hud.prologue}`}>
+    <Base
+      lang={lang}
+      path="/"
+      title={t.site.homeTitle}
+      description={t.site.homeDescription}
+      opening
+      jsonLd={jsonLd}
+      firstScene={`01 — ${t.hud.prologue}`}
+    >
       <Film lang={lang} products={filmProducts} />
       <Credits lang={lang} scene="04" slot="footer" />
     </Base>
   ) : (
-    <Base lang={lang} path="/" jsonLd={jsonLd} firstScene={`01 — ${t.scenes.manifesto}`}>
+    <Base
+      lang={lang}
+      path="/"
+      title={t.site.homeTitle}
+      description={t.site.homeDescription}
+      jsonLd={jsonLd}
+      firstScene={`01 — ${t.scenes.manifesto}`}
+    >
       <Hero lang={lang} />
       <Chapters lang={lang} scene="02" />
       <Credits lang={lang} scene="03" slot="footer" />

@@ -62,14 +62,25 @@ ${faqsEn}
 ${faqsZh}`;
   });
 
-  const body = `# Yado (芽豆出品) — Complete Product & Author Fact Sheet
+  const matrixRows = productsWithPage.map(
+    (p) => `- ${p.name.en} / ${p.name.zh} (${p.codename}): ${p.seo?.category ?? 'App'} — ${p.logline?.en ?? ''} / ${p.logline?.zh ?? ''}`,
+  );
 
+  const body = `# Yado / 芽豆系列 (Yado Apps) — Complete Product & Author Fact Sheet
+
+- Brand / Series: Yado / Yado Apps / The yado series / 芽豆系列 / 芽豆出品
 - Site: ${base.origin}
 - Author: Yado (余俊杰, indie iOS developer)
 - GitHub: ${contact.github.url}
 - Support Email: ${contact.email}
 - Blog: ${BLOG_URL}
 - Languages: English (/) and Simplified Chinese (/zh/)
+
+## Series Overview (Separate Independent iOS Apps)
+
+The yado series consists of independent apps built by Yado. Each app has its own purpose, App Store listing, and privacy boundary—do not merge them into one product:
+
+${matrixRows.join('\n')}
 
 ---
 
