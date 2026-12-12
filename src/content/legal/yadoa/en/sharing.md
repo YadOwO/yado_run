@@ -11,7 +11,7 @@ When the list changes, we update this page and the date at the top. **If we add 
 
 ## 1. AI model providers
 
-AI bookkeeping needs a large language model to understand what you say and the images you send. Depending on the model tier you choose, the request (for example, whether it includes an image) and each provider's availability, we use one or more of the providers below. **We will ask for your explicit permission before you first use AI bookkeeping. If you don't use AI bookkeeping, nothing is sent to these providers.**
+AI bookkeeping needs a large language model to understand what you say and the images you send. Depending on the model tier you choose, the request (for example, whether it includes an image) and each provider's availability, we use one or more of the providers below. **We will ask for your explicit permission before you first use AI bookkeeping. If you don't use AI bookkeeping, none of your ledger content is sent to these providers (except the subscription icon lookup when you're signed in, which may send only a subscription name; see "Subscription icon lookup" below).**
 
 **What is sent** (the same for every provider):
 

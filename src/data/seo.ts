@@ -91,7 +91,7 @@ function softwareApplicationEntity(
     image: abs(site, productOgImage(product)),
     author: { '@id': `${site.origin}/#person` },
     brand: { '@id': `${site.origin}/#brand` },
-    publisher: { '@id': `${site.origin}/#brand` },
+    publisher: { '@id': `${site.origin}/#person` },
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -153,7 +153,7 @@ export function websiteJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
       url: abs(site, href(lang, '/')),
       inLanguage: htmlLang[lang],
       author: { '@id': `${site.origin}/#person` },
-      publisher: { '@id': `${site.origin}/#brand` },
+      publisher: { '@id': `${site.origin}/#person` },
       about: { '@id': `${site.origin}/#brand` },
     },
     brandJsonLd(lang, site),
@@ -245,7 +245,7 @@ export function faqJsonLd(
     url: faqUrl,
     inLanguage: htmlLang[lang],
     about: { '@id': `${abs(site, productPath(product))}#app` },
-    publisher: { '@id': `${site.origin}/#brand` },
+    publisher: { '@id': `${site.origin}/#person` },
     mainEntity: product.seo.faqs.map((item) => ({
       '@type': 'Question',
       name: item.question[lang],

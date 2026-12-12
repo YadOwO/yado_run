@@ -12,7 +12,7 @@ Yado Asset ("the App") is a bookkeeping app developed and operated by the indepe
 ## The short version
 
 - **You can keep books without signing in, and your ledger stays on your phone by default.**
-- Your ledger is uploaded to our servers only if you turn on **Sync**. Content is sent to an AI model only when you use **AI bookkeeping**.
+- Your ledger is uploaded to our servers only if you turn on **Sync**. Content is sent to an AI model only when you use **AI bookkeeping** (Exception: when you're signed in and open the Subscriptions page, subscription names are sent to us to look up icons and, if needed, to the same AI provider; see "Subscription icons" in section 1.)
 - Speech is converted to text on your device. **We never receive or store your voice recordings.**
 - The App currently has no third-party analytics or advertising SDKs. We don't track you. **We do not sell or share your personal information.**
 - You can export or delete your data at any time, and delete your account from within the App.
