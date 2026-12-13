@@ -11,7 +11,7 @@ import { productMarks } from '@/components/productMarks';
 import { hobbies } from '@/data/about';
 import { PRODUCTS, SLATE_PUBLIC, dailyCost, filmProducts, type Product, type ProductPage } from '@/data/products';
 import { strings, type Lang } from '@/i18n';
-import type { OpeningDurations, OpeningPayload, OpeningProductItem } from '@/scripts/openingMotion';
+import { buildTimeline, type OpeningDurations, type OpeningPayload, type OpeningProductItem } from '@/scripts/openingMotion';
 
 interface Props {
   lang: Lang;
@@ -100,14 +100,8 @@ const activeProducts: OpeningProductItem[] = filmProducts.map((p, idx) => {
   };
 });
 
-/** 片长：和 openingMotion.ts 的 buildTimeline 同一个算法；脚本接手前，控制条上先写这个 */
-const openingTotal =
-  OPENING_DURATIONS.act1 +
-  Math.max(1, activeProducts.length) * OPENING_DURATIONS.perProduct +
-  OPENING_DURATIONS.slatePortal +
-  OPENING_DURATIONS.act3 +
-  OPENING_DURATIONS.act4 +
-  OPENING_DURATIONS.act5;
+/** 片长：直接用 openingMotion.ts 的 buildTimeline 算；脚本接手前，控制条上先写这个 */
+const openingTotal = buildTimeline(OPENING_DURATIONS, activeProducts.length).total;
 
 const reservedCount = SLATE_PUBLIC ? 0 : PRODUCTS.filter((p) => !p.page && p.status !== 'now-showing').length;
 

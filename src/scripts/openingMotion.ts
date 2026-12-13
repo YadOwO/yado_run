@@ -55,7 +55,7 @@ export interface OpeningPayload {
 }
 
 /** 计算后的五幕时间线节点 */
-interface Timeline {
+export interface Timeline {
   nProd: number;
   perProdDur: number;
   slatePortalDur: number;
@@ -183,6 +183,12 @@ const lerpRGB = (
 function hexToNormRGB(hex: string): [number, number, number] {
   const num = Number.parseInt(hex.replace('#', ''), 16);
   return [((num >> 16) & 255) / 255, ((num >> 8) & 255) / 255, (num & 255) / 255];
+}
+
+/** 按 ctx 当前字体逐字测量、字间加 tracking 后的总宽度（与 drawTrackedText 同一公式） */
+function measureTrackedText(ctx: CanvasRenderingContext2D, text: string, tracking: number): number {
+  const chars = Array.from(text);
+  return chars.reduce((acc, c) => acc + ctx.measureText(c).width, 0) + Math.max(0, chars.length - 1) * tracking;
 }
 
 const Ease = {
@@ -419,7 +425,7 @@ const FRAG_SRC = `#version 300 es
 `;
 
 /** 根据时长配置生成五幕时间线 */
-function buildTimeline(durations: OpeningDurations, productCount: number): Timeline {
+export function buildTimeline(durations: OpeningDurations, productCount: number): Timeline {
   const nProd = Math.max(1, productCount);
   const perProdDur = durations.perProduct;
   const slatePortalDur = durations.slatePortal;
@@ -1024,7 +1030,7 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
     y: number,
     w: number,
     h: number,
-    opts: { stem?: number; inkTrap?: boolean } = {},
+    opts: { stem?: number } = {},
   ): void {
     const x0 = x - w * 0.5;
     const x1 = x + w * 0.5;
@@ -1034,7 +1040,7 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
     const baseStem = opts.stem ?? Math.min(h * 0.22, Math.max(22, Math.min(w * 0.27, h * 0.235)));
     const sw = clamp(baseStem, 14, Math.min(w * 0.42, h * 0.3));
     const sh = clamp(baseStem * 0.88, 13, h * 0.24);
-    const trap = opts.inkTrap !== false ? Math.min(sw * 0.22, 11) : 0;
+    const trap = Math.min(sw * 0.22, 11);
 
     ctx.beginPath();
     if (char === 'Y') {
@@ -1158,7 +1164,7 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
     y: number,
     w: number,
     h: number,
-    style: { fill?: string | null; stroke?: string | null; lineWidth?: number; dash?: number[]; stem?: number } = {},
+    style: { fill?: string | null; stroke?: string | null; lineWidth?: number; stem?: number } = {},
   ): void {
     ctx.save();
     buildGlyphPath(ctx, char, x, y, w, h, style);
@@ -1169,7 +1175,6 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
     if (style.stroke) {
       ctx.strokeStyle = style.stroke;
       ctx.lineWidth = style.lineWidth ?? 2;
-      if (style.dash) ctx.setLineDash(style.dash);
       ctx.stroke();
     }
     ctx.restore();
@@ -1574,9 +1579,7 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
       const hTrack = 3.0;
       ctx.save();
       ctx.font = hFont;
-      const chars = Array.from(hLabel);
-      const labelW =
-        chars.reduce((acc, c) => acc + ctx.measureText(c).width, 0) + Math.max(0, chars.length - 1) * hTrack;
+      const labelW = measureTrackedText(ctx, hLabel, hTrack);
       ctx.restore();
 
       const iconW = hPath ? 52 : 0;
@@ -1830,9 +1833,7 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
         const statusTrack = 3.0;
         ctx.save();
         ctx.font = statusFont;
-        const sChars = Array.from(prod.status);
-        const statusTextW =
-          sChars.reduce((acc, c) => acc + ctx.measureText(c).width, 0) + Math.max(0, sChars.length - 1) * statusTrack;
+        const statusTextW = measureTrackedText(ctx, prod.status, statusTrack);
         ctx.restore();
 
         const chipW = statusTextW + 84;
@@ -2833,14 +2834,9 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
         const itemTracking = 2.2;
         ctx.font = itemFont;
 
-        const measureTracked = (str: string, trk: number): number => {
-          const chs = Array.from(str);
-          return chs.reduce((acc, c) => acc + ctx.measureText(c).width, 0) + Math.max(0, chs.length - 1) * trk;
-        };
-
         const prodEntries = payload.products.map((pr) => {
           const label = `${pr.codename} ${pr.name}`;
-          return { prod: pr, label, width: 52 + measureTracked(label, itemTracking) };
+          return { prod: pr, label, width: 52 + measureTrackedText(ctx, label, itemTracking) };
         });
 
         /* 每行最多排 2 款公开产品，后续新增产品时自动纵向换行 */
@@ -2877,7 +2873,7 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
           const rFont = '600 23px "Menlo", "SF Mono", "PingFang SC", monospace';
           const rTrack = 3.2;
           ctx.font = rFont;
-          const rW = measureTracked(rLabel, rTrack) + 56;
+          const rW = measureTrackedText(ctx, rLabel, rTrack) + 56;
           const rH = 48;
           ctx.save();
           ctx.strokeStyle = 'rgba(236, 232, 225, 0.34)';
@@ -2907,22 +2903,17 @@ export function mountOpeningMotion(overlayEl: HTMLElement): void {
         const itemTracking = 1.8;
         ctx.font = itemFont;
 
-        const measureTracked = (str: string, trk: number): number => {
-          const chs = Array.from(str);
-          return chs.reduce((acc, c) => acc + ctx.measureText(c).width, 0) + Math.max(0, chs.length - 1) * trk;
-        };
-
         type StripItem =
           | { kind: 'prod'; prod: OpeningProductItem; label: string; width: number }
           | { kind: 'reserved'; label: string; width: number };
 
         const stripItems: StripItem[] = payload.products.map((pr) => {
           const label = `${pr.codename} ${pr.name}`;
-          return { kind: 'prod', prod: pr, label, width: 26 + measureTracked(label, itemTracking) };
+          return { kind: 'prod', prod: pr, label, width: 26 + measureTrackedText(ctx, label, itemTracking) };
         });
         if (payload.reservedCount > 0) {
           const rLabel = L.finalReservedChip(payload.reservedCount);
-          stripItems.push({ kind: 'reserved', label: rLabel, width: measureTracked(rLabel, itemTracking) + 20 });
+          stripItems.push({ kind: 'reserved', label: rLabel, width: measureTrackedText(ctx, rLabel, itemTracking) + 20 });
         }
 
         const sepGap = 36;
