@@ -155,7 +155,7 @@ Depending on the region of your App Store account when you sign in or sign up, w
 
 In addition, verification-code emails for signing in, signing up and resetting your password are sent for us by **Alibaba Cloud DirectMail** in China, for all regions, so your email address is transferred to China.
 
-Profile photos are stored in object storage: on **Alibaba Cloud** in Guangzhou, Guangdong, China for accounts in mainland China, and on **Tencent Cloud** in California (Silicon Valley), United States for accounts in other regions. When an account in mainland China changes its nickname or profile photo, we use **Alibaba Cloud Content Moderation** (in China) to check it for illegal content. We send the nickname text, or a temporary download link to the photo that expires within minutes; your account ID is not included.
+Profile photos are stored in object storage: on **Alibaba Cloud** in Guangzhou, Guangdong, China for accounts in mainland China, and on **Tencent Cloud** in California (Silicon Valley), United States for accounts in other regions. When an account in mainland China changes its nickname or profile photo, we use **Alibaba Cloud Content Moderation** (in China) to check it for illegal content. We send the nickname text (without your account ID), or a temporary download link to the photo that expires within minutes (the link contains your account ID, the random string described in section 1).
 
 These cloud providers supply infrastructure on our instructions and do not use your information for their own purposes.
 
@@ -233,7 +233,7 @@ For anything you can't do in the App, contact us using the details below. We wil
 
 ## 8. Additional information for users in the United States
 
-- **Categories of personal information** we collect are described in section 1: identifiers (account ID, device identifier, IP address), personal information you provide (name, email, username), financial information (your ledger, if you use Sync or AI, and the item purchase-price totals and item counts from yado Items, if you turn on Data Linking), photos you send to the AI, feedback content, device information and diagnostic reports you choose to attach.
+- **Categories of personal information** we collect are described in section 1: identifiers (account ID, device identifier, IP address), personal information you provide (name, email, username), financial information (your ledger, if you use Sync or AI, and the item purchase-price totals and item counts from yado Items, if you turn on Data Linking), photos you send to the AI and your profile photo, feedback content, device information and diagnostic reports you choose to attach.
 - **We do not sell or "share" personal information** for cross-context behavioral advertising, and we have not done so in the past 12 months. We do not use sensitive personal information to infer characteristics about you.
 - **Your rights**: depending on your state, you may have the right to know, access, correct and delete your personal information, and to obtain a portable copy. You can exercise most of these in the App, or by emailing us. You may use an authorized agent; we may ask you to verify your identity. **We will not discriminate against you for exercising your rights.**
 - **Do Not Track**: the App does not track you across third-party websites or apps, so Do Not Track signals don't change how it works.
