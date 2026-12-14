@@ -29,7 +29,7 @@ Sync, AI points and feedback require an account, and so does AI bookkeeping once
 - **Username and password**: we collect the username and password you set. Passwords are stored only as a one-way hash.
 - **Email**: you can sign up with your email, sign in with a code sent to your email, or reset your password by email. We collect your email address and send verification-code emails to it.
 
-After you sign in, a random account ID is created so our services can tell users apart. You may also set a **nickname** (optional). Uploading a profile photo is not available yet; we will update this policy before it is.
+After you sign in, a random account ID is created so our services can tell users apart. You may also set a **nickname** and a **profile photo** (both optional). The photo is an image you pick from your library; the App shrinks it on your phone and uploads it to our object storage. It is stored at a public address, so anyone who has that address can see the image (currently it is only shown in your own App). When you change your photo, the old image is deleted right away. **For accounts in mainland China, your nickname and profile photo are checked by Alibaba Cloud Content Moderation for illegal content before they are saved (see section 3)**; anything that doesn't pass is not saved. We keep a record of each check (when, whether it was a nickname or a photo, whether it passed, and the risk categories found), but not the image or the nickname text. Accounts in other regions are not checked.
 
 **When you sign in or sign up, the App reads the country or region of your App Store account** (only the region, nothing else about your Apple Account) to decide which of our two sets of servers holds your account and data; see section 4.
 
@@ -155,6 +155,8 @@ Depending on the region of your App Store account when you sign in or sign up, w
 
 In addition, verification-code emails for signing in, signing up and resetting your password are sent for us by **Alibaba Cloud DirectMail** in China, for all regions, so your email address is transferred to China.
 
+Profile photos are stored in **Alibaba Cloud Object Storage**: in Guangzhou, Guangdong, China for accounts in mainland China, and in California (Silicon Valley), United States for accounts in other regions. When an account in mainland China changes its nickname or profile photo, we use **Alibaba Cloud Content Moderation** (in China) to check it for illegal content. We send the nickname text, or a temporary download link to the photo that expires within minutes; your account ID is not included.
+
 These cloud providers supply infrastructure on our instructions and do not use your information for their own purposes.
 
 ### Third-party SDKs
@@ -194,7 +196,8 @@ If you are outside China, data protection laws in China may differ from those wh
 | --- | --- |
 | Ledger and AI chat history on your device | On your device, under your control; AI chat history is deleted after 90 days |
 | Sync data | Until you delete cloud data or your account; deleted records are purged from the server within 90 days |
-| Account info, nickname | Until you delete your account |
+| Account info, nickname, profile photo | Until you delete your account; the old photo is deleted as soon as you change it |
+| Content checks on nicknames and photos (mainland China accounts only) | 180 days; deleted with your account |
 | AI points, check-ins, purchases and membership | Until you delete your account |
 | Free trial records without an account (random device identifier, tries used) | Not linked to any account; kept until the free trial is discontinued, to prevent repeat trials |
 | Feedback | Until you delete your account |
@@ -216,7 +219,7 @@ No system is perfectly secure, and **Sync data is not currently end-to-end encry
 ## 6. Your choices and rights
 
 - **Access and copy**: your ledger is always visible in the App, and you can **export a backup file** from Settings for a complete copy.
-- **Correct**: edit entries, accounts and nickname directly in the App.
+- **Correct**: edit entries, accounts, nickname and profile photo directly in the App.
 - **Delete**: delete any entry, or erase device data or cloud data in Settings. After erasing device data, the App keeps an undo copy on the device for 7 days, then deletes it automatically.
 - **Withdraw consent**: turn off Sync, stop using AI bookkeeping, or revoke permissions in iOS Settings, at any time. This doesn't affect processing done before.
 - **Delete your account**: in the App's Settings. We then delete, or anonymize, your account information, sync data, AI points and check-ins, feedback, and Data Linking authorization record. **This cannot be undone, so export anything you want to keep first.** The ledger on your device is not affected unless you choose to erase it too.
