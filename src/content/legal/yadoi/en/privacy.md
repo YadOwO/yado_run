@@ -109,7 +109,7 @@ We provide your information to third parties only in the cases below. See the [T
 
 ### Service providers
 
-Our servers, database and sign-in service run on **Tencent Cloud** in Santa Clara (Silicon Valley), California, and your data is stored in the United States. **Tencent Cloud, which provides these servers, is a Chinese company** (our contract is with Tencent Cloud Computing (Beijing) Co., Ltd., and the service in the US region is provided by its overseas affiliates).
+Our servers, database and sign-in service run on **Tencent Cloud** in Santa Clara (Silicon Valley), California, and your data is stored in the United States. **Tencent Cloud, which provides these servers, is a Chinese company** (our contract is with Tencent Cloud Computing (Beijing) Co., Ltd., and the service in the US region is provided by its overseas affiliates). The profile photo you set in Yado Asset is stored in Tencent Cloud object storage (Silicon Valley, California, United States).
 
 In addition, verification-code emails for signing in, signing up and resetting your password are sent for us by **Alibaba Cloud DirectMail** in China, so your email address is transferred to China.
 
