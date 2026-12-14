@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Terms of Use
-updated: 2026-12-08
+updated: 2026-12-14
 effective: 2026-12-08
 ---
 
@@ -39,7 +39,7 @@ You must not:
 
 ## 4. AI features
 
-1. AI bookkeeping relies on a third-party large language model. **AI results may be inaccurate or incomplete, for example with the wrong amount, date, category or account. Please check entries made with AI. You are responsible for the entries you save.**
+1. AI bookkeeping relies on a third-party large language model (in mainland China, AI services are powered by Qwen, Algorithm Filing No.: **网信算备330110507206401230035号**). **AI results may be inaccurate or incomplete, for example with the wrong amount, date, category or account. Please check entries made with AI. You are responsible for the entries you save.**
 2. **AI replies and the App's statistics and charts only summarize the data you record. They are not financial, investment, tax or legal advice.**
 3. Only send content (including images) you have the right to use, and don't send other people's private information.
 4. The AI handles bookkeeping requests only. To keep the service stable, we limit how often it can be used.

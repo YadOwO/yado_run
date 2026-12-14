@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Third-Party Sharing List
-updated: 2026-12-11
+updated: 2026-12-14
 effective: 2026-11-09
 ---
 
@@ -28,6 +28,8 @@ Which providers we use depends on the region of your App Store account when you 
 | --- | --- | --- | --- | --- |
 | Alibaba Cloud Model Studio (Bailian) | Alibaba Cloud Computing Co., Ltd. | China | Mainland China | [aliyun.com](https://www.aliyun.com) |
 | OpenRouter | OpenRouter, Inc. | United States | Outside mainland China | [openrouter.ai](https://openrouter.ai) |
+
+In mainland China, AI services are powered by Qwen (Algorithm Filing No.: **网信算备330110507206401230035号**).
 
 ### Subscription icon lookup
 
