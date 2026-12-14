@@ -155,7 +155,7 @@ Depending on the region of your App Store account when you sign in or sign up, w
 
 In addition, verification-code emails for signing in, signing up and resetting your password are sent for us by **Alibaba Cloud DirectMail** in China, for all regions, so your email address is transferred to China.
 
-Profile photos are stored in **Alibaba Cloud Object Storage**: in Guangzhou, Guangdong, China for accounts in mainland China, and in California (Silicon Valley), United States for accounts in other regions. When an account in mainland China changes its nickname or profile photo, we use **Alibaba Cloud Content Moderation** (in China) to check it for illegal content. We send the nickname text, or a temporary download link to the photo that expires within minutes; your account ID is not included.
+Profile photos are stored in object storage: on **Alibaba Cloud** in Guangzhou, Guangdong, China for accounts in mainland China, and on **Tencent Cloud** in California (Silicon Valley), United States for accounts in other regions. When an account in mainland China changes its nickname or profile photo, we use **Alibaba Cloud Content Moderation** (in China) to check it for illegal content. We send the nickname text, or a temporary download link to the photo that expires within minutes; your account ID is not included.
 
 These cloud providers supply infrastructure on our instructions and do not use your information for their own purposes.
 
