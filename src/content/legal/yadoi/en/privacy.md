@@ -1,7 +1,7 @@
 ---
 app: yado Items
 title: Privacy Policy
-updated: 2026-12-02
+updated: 2026-12-14
 effective: 2026-11-26
 ---
 
@@ -29,9 +29,9 @@ Signing in lets you sync your items across devices and restore them on a new one
 - **Username and password**: you set them on our sign-in page. The password is stored only as a one-way hash in the sign-in service; the App itself never sees it.
 - **Email**: you can sign up with your email, sign in with a code sent to your email, or reset your password by email. We collect your email address and send verification-code emails to it.
 
-When you sign in, a random account ID is created, which our services use to tell users apart. You can also set a **nickname**. We run our own sign-in service and don't use another company's account system (when you use Sign in with Apple, Apple verifies your identity; verification-code emails are sent for us by Alibaba Cloud DirectMail, see section 3).
+When you sign in, a random account ID is created, which our services use to tell users apart. You can also set a **nickname**. Your profile page also shows the **profile photo** set in Yado Asset for the same account: it is kept in our object storage (Tencent Cloud, United States), and the App reads its address through the sign-in service to display it; the App does not upload profile photos. We run our own sign-in service and don't use another company's account system (when you use Sign in with Apple, Apple verifies your identity; verification-code emails are sent for us by Alibaba Cloud DirectMail, see section 3).
 
-**The App's server stores only your account ID** and doesn't store your nickname or email address. Your nickname and email address are kept in the yado account sign-in service.
+**The App's server stores only your account ID** and doesn't store your nickname, profile photo or email address. Your nickname, profile photo address and email address are kept in the yado account sign-in service.
 
 ### Sync (on automatically when signed in)
 
@@ -109,7 +109,7 @@ We provide your information to third parties only in the cases below. See the [T
 
 ### Service providers
 
-Our servers, database and sign-in service run on **Tencent Cloud** in Santa Clara (Silicon Valley), California, and your data is stored in the United States. **Tencent Cloud, which provides these servers, is a Chinese company** (our contract is with Tencent Cloud Computing (Beijing) Co., Ltd., and the service in the US region is provided by its overseas affiliates).
+Our servers, database and sign-in service run on **Tencent Cloud** in Santa Clara (Silicon Valley), California, and your data is stored in the United States. **Tencent Cloud, which provides these servers, is a Chinese company** (our contract is with Tencent Cloud Computing (Beijing) Co., Ltd., and the service in the US region is provided by its overseas affiliates). The profile photo you set in Yado Asset is stored in Tencent Cloud object storage (Silicon Valley, California, United States).
 
 In addition, verification-code emails for signing in, signing up and resetting your password are sent for us by **Alibaba Cloud DirectMail** in China, so your email address is transferred to China.
 
@@ -137,7 +137,7 @@ We will not disclose your personal information publicly unless you give separate
 | --- | --- |
 | Items, categories, photos, achievements and settings on your device | On your device, under your control; items and categories on the device are cleared when you sign out |
 | Items and categories synced to our servers (including deleted records) | Until you delete your account |
-| Account information and nickname | Until you delete your account |
+| Account information, nickname and profile photo | Until you delete your account |
 | Data Linking authorization record | Until you delete your account |
 | Server logs | 6 months |
 

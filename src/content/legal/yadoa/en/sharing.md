@@ -58,9 +58,12 @@ Which set of servers you use depends on the region of your App Store account whe
 
 | Service provider | Operated by | Purpose | Information | Location |
 | --- | --- | --- | --- | --- |
-| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: runs our servers, database and sign-in service, and holds daily backups | Account information, Sync data, AI point and membership records, feedback, Data Linking authorization records, server logs | Guangzhou, Guangdong, China |
+| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: runs our servers, database and sign-in service, and holds daily backups | Account information, Sync data, AI point and membership records, feedback, Data Linking authorization records, content check records for nicknames and profile photos, server logs | Guangzhou, Guangdong, China |
 | Tencent Cloud (servers) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: runs our servers, database and sign-in service | Account information, Sync data, AI point and membership records, feedback, Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
 | Alibaba Cloud DirectMail | Alibaba Cloud Computing Co., Ltd. | All regions: sends verification-code emails for signing in, signing up and resetting your password | Your email address, the verification code | China |
+| Alibaba Cloud Object Storage (profile photos) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: stores the profile photo you set | Profile photo | Guangzhou, Guangdong, China |
+| Tencent Cloud Object Storage (profile photos) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: stores the profile photo you set | Profile photo | California (Silicon Valley), United States |
+| Alibaba Cloud Content Moderation | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: checks nicknames and profile photos for illegal content when you change them | Nickname text (without your account ID); profile photo (sent as a temporary download link that expires within minutes; the link contains your account ID) | China |
 
 Daily backups for accounts in all other regions are kept on the server itself in the United States and on our own devices in the United States, and are not given to any other third party. These cloud providers supply infrastructure on our instructions and do not use your information for their own purposes.
 
@@ -87,4 +90,5 @@ Yado Asset and yado Items are developed and operated by the same developer, and 
 - Only after you **authorize it yourself** in Yado Asset under Profile → Data Linking does Yado Asset read these totals, through the shared yado services; if you don't authorize, nothing is read;
 - Item names, photos, categories and other details are **never read**;
 - You can revoke at any time in the same place, and nothing is read after that;
-- Accounts on our Guangzhou servers (App Store region mainland China when you signed in or signed up) can't use Data Linking for now.
+- Accounts on our Guangzhou servers (App Store region mainland China when you signed in or signed up) can't use Data Linking for now;
+- On our US servers the two apps share one yado account, so the nickname and profile photo you set in Yado Asset appear on the profile pages of both apps; this is not Data Linking and needs no authorization.

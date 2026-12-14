@@ -29,7 +29,7 @@ Sync, AI points and feedback require an account, and so does AI bookkeeping once
 - **Username and password**: we collect the username and password you set. Passwords are stored only as a one-way hash.
 - **Email**: you can sign up with your email, sign in with a code sent to your email, or reset your password by email. We collect your email address and send verification-code emails to it.
 
-After you sign in, a random account ID is created so our services can tell users apart. You may also set a **nickname** (optional). Uploading a profile photo is not available yet; we will update this policy before it is.
+After you sign in, a random account ID is created so our services can tell users apart. You may also set a **nickname** and a **profile photo** (both optional). The photo is an image you pick from your library; the App shrinks it on your phone and uploads it to our object storage. It is stored at a public address, so anyone who has that address can see the image (currently it is only shown in yado apps signed in to your own account: Yado Asset and, for accounts on our US servers, yado Items, which uses the same yado account and shows the same nickname and profile photo on its profile page). When you change your photo or delete your account, the old image is deleted right away; copies cached on content delivery nodes to speed up loading expire within one day. **For accounts in mainland China, your nickname and profile photo are checked by Alibaba Cloud Content Moderation for illegal content before they are saved (see section 3)**; anything that doesn't pass is not saved. We keep a record of each check (when, whether it was a nickname or a photo, whether it passed, and the risk categories found), but not the image or the nickname text. Accounts in other regions are not checked.
 
 **When you sign in or sign up, the App reads the country or region of your App Store account** (only the region, nothing else about your Apple Account) to decide which of our two sets of servers holds your account and data; see section 4.
 
@@ -155,6 +155,8 @@ Depending on the region of your App Store account when you sign in or sign up, w
 
 In addition, verification-code emails for signing in, signing up and resetting your password are sent for us by **Alibaba Cloud DirectMail** in China, for all regions, so your email address is transferred to China.
 
+Profile photos are stored in object storage: on **Alibaba Cloud** in Guangzhou, Guangdong, China for accounts in mainland China, and on **Tencent Cloud** in California (Silicon Valley), United States for accounts in other regions. When an account in mainland China changes its nickname or profile photo, we use **Alibaba Cloud Content Moderation** (in China) to check it for illegal content. We send the nickname text (without your account ID), or a temporary download link to the photo that expires within minutes (the link contains your account ID, the random string described in section 1).
+
 These cloud providers supply infrastructure on our instructions and do not use your information for their own purposes.
 
 ### Third-party SDKs
@@ -194,7 +196,8 @@ If you are outside China, data protection laws in China may differ from those wh
 | --- | --- |
 | Ledger and AI chat history on your device | On your device, under your control; AI chat history is deleted after 90 days |
 | Sync data | Until you delete cloud data or your account; deleted records are purged from the server within 90 days |
-| Account info, nickname | Until you delete your account |
+| Account info, nickname, profile photo | Until you delete your account; the old photo is deleted as soon as you change it |
+| Content checks on nicknames and photos (mainland China accounts only) | 180 days; deleted with your account |
 | AI points, check-ins, purchases and membership | Until you delete your account |
 | Free trial records without an account (random device identifier, tries used) | Not linked to any account; kept until the free trial is discontinued, to prevent repeat trials |
 | Feedback | Until you delete your account |
@@ -216,10 +219,10 @@ No system is perfectly secure, and **Sync data is not currently end-to-end encry
 ## 6. Your choices and rights
 
 - **Access and copy**: your ledger is always visible in the App, and you can **export a backup file** from Settings for a complete copy.
-- **Correct**: edit entries, accounts and nickname directly in the App.
+- **Correct**: edit entries, accounts, nickname and profile photo directly in the App.
 - **Delete**: delete any entry, or erase device data or cloud data in Settings. After erasing device data, the App keeps an undo copy on the device for 7 days, then deletes it automatically.
 - **Withdraw consent**: turn off Sync, stop using AI bookkeeping, or revoke permissions in iOS Settings, at any time. This doesn't affect processing done before.
-- **Delete your account**: in the App's Settings. We then delete, or anonymize, your account information, sync data, AI points and check-ins, feedback, and Data Linking authorization record. **This cannot be undone, so export anything you want to keep first.** The ledger on your device is not affected unless you choose to erase it too.
+- **Delete your account**: in the App's Settings. We then delete, or anonymize, your account information (including nickname and profile photo), sync data, AI points and check-ins, feedback, Data Linking authorization record and content check records. **This cannot be undone, so export anything you want to keep first.** The ledger on your device is not affected unless you choose to erase it too.
 - **Ask and complain**: contact us for an explanation of this policy or how we handle your data.
 
 For anything you can't do in the App, contact us using the details below. We will respond within **15 business days** after verifying your identity.
@@ -230,7 +233,7 @@ For anything you can't do in the App, contact us using the details below. We wil
 
 ## 8. Additional information for users in the United States
 
-- **Categories of personal information** we collect are described in section 1: identifiers (account ID, device identifier, IP address), personal information you provide (name, email, username), financial information (your ledger, if you use Sync or AI, and the item purchase-price totals and item counts from yado Items, if you turn on Data Linking), photos you send to the AI, feedback content, device information and diagnostic reports you choose to attach.
+- **Categories of personal information** we collect are described in section 1: identifiers (account ID, device identifier, IP address), personal information you provide (name, email, username), financial information (your ledger, if you use Sync or AI, and the item purchase-price totals and item counts from yado Items, if you turn on Data Linking), photos you send to the AI and your profile photo, feedback content, device information and diagnostic reports you choose to attach.
 - **We do not sell or "share" personal information** for cross-context behavioral advertising, and we have not done so in the past 12 months. We do not use sensitive personal information to infer characteristics about you.
 - **Your rights**: depending on your state, you may have the right to know, access, correct and delete your personal information, and to obtain a portable copy. You can exercise most of these in the App, or by emailing us. You may use an authorized agent; we may ask you to verify your identity. **We will not discriminate against you for exercising your rights.**
 - **Do Not Track**: the App does not track you across third-party websites or apps, so Do Not Track signals don't change how it works.
