@@ -1,0 +1,279 @@
+---
+/**
+ * 首页正片里作品前后那两屏的主体：几部作品排成一排 App 图标，下面写编号和片名。
+ * 有产品页的作品画成它的深色 App 图标（底色和产品页首屏、正片里它那个镜头一样），点进去是产品页；
+ * 还没有产品页的是一个虚线空位，只写「拍摄中」，不露片名（和片单的空白海报位一样）。
+ * 图标的大小、间距由所在镜头的 --tile、--gap 决定（home/Film 里算好），推进第一部时要靠它们找到第一格的位置。
+ */
+import { markInstance, productMarks } from '@/components/productMarks';
+import { productPath, themeVars, type Product, type ProductPage } from '@/data/products';
+import { href, strings, type Lang } from '@/i18n';
+
+export interface LineupItem {
+  /** 有产品页的作品；不填就是还在拍的空位 */
+  product?: Product & { page: ProductPage };
+  no: string;
+  /** 这一格在时间线上什么时候升上来（data-scrub 的 --from、--to） */
+  scrub: string;
+  /** 前面已经放过的：压暗，让还在拍的那几格站出来 */
+  seen?: boolean;
+}
+
+interface Props {
+  lang: Lang;
+  items: LineupItem[];
+  /** 标志里渐变 id 的后缀：同一页上有好几份同一个标志，id 不能撞 */
+  id: string;
+  /** 第一格套一个取景框，滚到这一段时出现：推进第一部之前先对准它 */
+  aim?: string;
+}
+
+const { lang, items, id, aim } = Astro.props;
+const t = strings[lang];
+
+const tiles = items.map((item) => {
+  const product = item.product;
+  const mark = product && productMarks[product.slug];
+  const theme = product?.page.theme;
+  return {
+    ...item,
+    mark,
+    art: mark && product && markInstance(mark, `${product.slug}-${id}`),
+    theme,
+    iconStyle: product ? [`--accent:${product.accent}`, theme && themeVars(theme)].filter(Boolean).join(';') : undefined,
+  };
+});
+---
+
+<ol class="lineup">
+  {
+    tiles.map((tile, i) => (
+      <li class:list={['tile', { 'tile--seen': tile.seen }]} data-scrub="rise" style={tile.scrub}>
+        {tile.product ? (
+          <a class="tile__body" href={href(lang, productPath(tile.product))}>
+            <span
+              class:list={['icon', { 'icon--app': !!tile.theme }]}
+              data-theme={tile.theme ? 'app' : undefined}
+              style={tile.iconStyle}
+            >
+              {i === 0 && aim && <i class="aim" aria-hidden="true" data-scrub="fade" style={aim} />}
+              {tile.mark && tile.art ? (
+                <svg viewBox={tile.mark.viewBox} fill="none" aria-hidden="true">
+                  <defs>
+                    <Fragment set:html={tile.art.defs} />
+                  </defs>
+                  {tile.art.paths.map((p) => (
+                    <path d={p.d} fill={p.fill} />
+                  ))}
+                </svg>
+              ) : (
+                <span class="icon__fallback display" aria-hidden="true">
+                  {tile.product.codename}
+                </span>
+              )}
+            </span>
+            <span class="cap">
+              <span class="meta no">{tile.no}</span>
+              <span class="cap__name">{tile.product.name[lang]}</span>
+            </span>
+          </a>
+        ) : (
+          <div class="tile__body">
+            <span class="icon icon--tba" aria-hidden="true">
+              <i>+</i>
+            </span>
+            <span class="cap">
+              <span class="meta no">{tile.no}</span>
+              <span class="cap__name cap__name--tba">
+                <i class="dot" aria-hidden="true" />
+                {t.slate.slot}
+              </span>
+            </span>
+          </div>
+        )}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .lineup {
+    display: flex;
+    justify-content: center;
+    gap: var(--gap);
+  }
+
+  .tile {
+    position: relative;
+    width: var(--tile);
+  }
+
+  .tile__body {
+    display: block;
+    color: inherit;
+  }
+
+  /* 一个 App 图标：标志占图标的 760/1024（标志的 viewBox 就是从 1024 的图标里裁出来的那一块） */
+  .icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    aspect-ratio: 1;
+    border-radius: 22.5%;
+    background:
+      radial-gradient(ellipse 58% 62% at 50% 108%, color-mix(in oklab, var(--accent) 40%, transparent) 0%, transparent 72%),
+      var(--bg-raise);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.07),
+      0 18px 40px rgb(0 0 0 / 0.5);
+    transition: transform 0.8s var(--ease-film);
+  }
+
+  /* 有自己世界的产品：深色 App 图标的底，和产品页首屏、正片里它那个镜头一样 */
+  .icon--app {
+    background:
+      radial-gradient(ellipse 60% 52% at 26% 0%, rgb(255 255 255 / 0.05), transparent 72%),
+      linear-gradient(
+        150deg,
+        var(--icon-top, color-mix(in srgb, var(--bg-raise) 92%, var(--ink))) 0%,
+        var(--icon-mid, var(--bg-raise)) 38%,
+        var(--bg) 78%
+      );
+  }
+
+  .icon svg {
+    width: 74.2%;
+    height: auto;
+  }
+
+  .icon__fallback {
+    font-size: calc(var(--tile) * 0.18);
+  }
+
+  /* 还在拍的空位：和片单里的空白海报位一样，虚线框 + 很淡的网格 + 一个十字 */
+  .icon--tba {
+    border: 1px dashed var(--line-strong);
+    background:
+      linear-gradient(to right, color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px) center / 25% 25%,
+      linear-gradient(to bottom, color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px) center / 25% 25%,
+      color-mix(in srgb, var(--bg-raise) 55%, transparent);
+    box-shadow: none;
+  }
+
+  .icon--tba i {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  /* 编号和片名挂在图标下面，不占这一排的高度：图标的中心才是这一排的中心 */
+  .cap {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 50%;
+    width: calc(var(--tile) + var(--gap));
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .no {
+    color: var(--ink-4);
+  }
+
+  .cap__name {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--ink-2);
+    text-wrap: balance;
+  }
+
+  .cap__name--tba {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+  }
+
+  .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--brand);
+    animation: rec 1.8s ease-in-out infinite;
+  }
+
+  @keyframes rec {
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  /* 放过的几部压暗 */
+  .tile--seen .icon,
+  .tile--seen .cap {
+    opacity: 0.42;
+    transition: opacity 0.6s var(--ease-film);
+  }
+
+  @media (hover: hover) {
+    a.tile__body:hover .icon {
+      transform: translateY(-6px);
+    }
+
+    .tile--seen a.tile__body:hover :is(.icon, .cap) {
+      opacity: 1;
+    }
+  }
+
+  /* 取景框：四个角，品牌色；只在钉住的正片里出现（推进之前对准第一格），静态排版里不画 */
+  .aim {
+    display: none;
+    position: absolute;
+    inset: -12px;
+    pointer-events: none;
+    --c: var(--brand);
+    --l: 14px;
+    background:
+      linear-gradient(var(--c), var(--c)) top left / var(--l) 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top left / 1px var(--l) no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / var(--l) 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 1px var(--l) no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l) no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l) no-repeat;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .aim {
+        display: block;
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cap {
+      top: calc(100% + 10px);
+      gap: 4px;
+    }
+
+    .cap__name {
+      font-size: 0.6875rem;
+    }
+
+    .cap__name--tba {
+      font-size: 9px;
+      letter-spacing: 0.04em;
+    }
+  }
+</style>

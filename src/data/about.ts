@@ -12,14 +12,14 @@ import vinyl from '@/assets/hobbies/vinyl.svg';
 export const profile = {
   identity: { en: 'Indie developer', zh: '独立开发' } as L10n,
   /** 「在做」一栏，链到作品章 */
-  making: { en: 'The yado series', zh: '芽豆系列' } as L10n,
+  making: { en: 'The Yado series', zh: '芽豆系列' } as L10n,
   /** 首页正片「人物」镜头：几行大字（一行一个元素）和底下一句补充，说的是上面这几栏同样的事实 */
   intro: {
     en: ["I'm Yado,", 'an indie developer.'],
     zh: ['我是 Yado，', '做独立开发。'],
   } as Record<keyof L10n, string[]>,
   summary: {
-    en: 'Working independently on the yado series, one quiet app at a time.',
+    en: 'Working independently on the Yado series, one quiet app at a time.',
     zh: '专注独立开发，正在持续打磨芽豆系列。',
   } as L10n,
 };

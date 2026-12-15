@@ -3,20 +3,23 @@
  * 首页正片：一块钉住的整屏画面，滚动就是播放头。这是个人站，所以讲的是人，作品只是其中一个部分：
  * 01 开场动态图形（首次进入完整演绎 15 秒五幕短片，收束后第五幕 YADO. 纪念碑与 3D 黑曜石双环不关闭，直接常驻作为首页第一屏）
  * → 02 镜头穿过首屏纪念碑推进到人物：我是谁、在做什么、爱好
- * → 03 镜头推过这段话，作品：第一部作品（主推）的世界亮起来，标志从深处过来；再往下滑，前一部推远淡出，
- * 下一部的世界亮起来，有产品页的作品一部一个镜头。产品本身不在这里讲，点进去是它自己的页面。
+ * → 03 镜头推过这段话，作品：先是一排 App 图标，这一章要放的几部（开场，home/Lineup）；镜头对准第一个推进去，
+ * 图标放大成第一部作品（主推）的世界，标志从深处过来；再往下滑，前一部推远淡出，下一部的世界亮起来，
+ * 有产品页的作品一部一个镜头。放完最后一部再退回那一排（收尾）：放过的压暗，后面接上还在拍的空位，然后是片尾。
+ * 产品本身不在这里讲，点进去是它自己的页面。
  * 全部是挂在 --film 这条滚动时间线上的 CSS 动画，时间点都写成离时间线起点（contain 0，画面刚钉住）多少 svh。
  * 浏览器不支持滚动时间线、或者用户要求减少动态效果时，每个镜头就是依次排下来的一屏静态画面。
  */
 import Cta from '@/components/Cta.astro';
 import Opening from '@/components/Opening.astro';
+import Lineup, { type LineupItem } from '@/components/home/Lineup.astro';
 import StatusChip from '@/components/StatusChip.astro';
 import InkRule from '@/components/ink/InkRule.astro';
 import { markInstance, productMarks } from '@/components/productMarks';
 import SantaHat from '@/components/season/SantaHat.astro';
 import { hobbies, profile } from '@/data/about';
 import { chapterNo, chapterPath, getChapter } from '@/data/chapters';
-import { productPath, themeVars, type Product, type ProductPage } from '@/data/products';
+import { PRODUCTS, isPublicStatus, productPath, themeVars, type Product, type ProductPage } from '@/data/products';
 import { hats, seasonShipped } from '@/data/season';
 import { href, otherLang, strings, type Lang } from '@/i18n';
 
@@ -34,12 +37,15 @@ const works = getChapter('works');
 
 /**
  * 滚动距离（svh）。开头一段（签名 → 人物 → 第一部作品）是 HEAD，和只有一部作品时一样长；
+ * 人物和第一部之间插进开场那一排图标，多 INTRO：第一部和后面的每一部整体往后挪这么多。
  * 之后每多一部作品多 STEP：前一部推远淡出，这一部亮起来，再停一会儿。作品再多，开头的节奏也不变。
- * HEAD 改了要同步改样式里 HUD 小签名的 --film-head。
+ * 最后一部也推远，换成收尾那一排图标，停 OUTRO 这么久，画面松开，接片尾。
  */
 const HEAD = 400;
 const STEP = 240;
-const length = HEAD + STEP * (products.length - 1);
+const INTRO = 180;
+const OUTRO = 160;
+const length = HEAD + INTRO + STEP * (products.length - 1) + OUTRO;
 
 /** 时间线上的一段，给 animation-range 用（写进变量里，CSS 压缩碰不到） */
 const span = (from: number, to: number) => `contain ${from.toFixed(1)}svh contain ${to.toFixed(1)}svh`;
@@ -52,20 +58,23 @@ const at = (from: number, to: number) => scrub((from * HEAD) / 100, (to * HEAD) 
 const LIGHTS_ON = 0.44;
 /** 下一部亮起来时，前一部推远淡出用多长 */
 const LEAVE = 60;
+/** 世界从开始亮到亮满（film-lights 的 44% → 56%），按开头一段算 */
+const LIGHTS_FULL = 0.56;
 
 /**
  * 每部作品的镜头。入场都用同一套关键帧（film-lights、film-mark、film-tick、文字的 data-scrub），只是挂在时间线的不同段上：
- * 第一部就是开头那一段；后面的每一部把这套关键帧拉长到 STEP / (1 - LIGHTS_ON)，
+ * 第一部是开头那一段往后挪 INTRO；后面的每一部把这套关键帧拉长到 STEP / (1 - LIGHTS_ON)，
  * 让「开始亮」正好落在它这一段的起点，之后的标志、文字、停留正好占满这一段。
+ * 每一部都在下一部（最后一部是收尾那一排）亮起来时推远淡出。
  */
 const pad = (n: number) => String(n).padStart(2, '0');
 const reel = products.map((product, i) => {
   const len = i === 0 ? HEAD : STEP / (1 - LIGHTS_ON);
-  const from = i === 0 ? 0 : HEAD + STEP * (i - 1) - LIGHTS_ON * len;
+  const from = INTRO + (i === 0 ? 0 : HEAD + STEP * (i - 1) - LIGHTS_ON * len);
   /** 入场关键帧里的百分比 → 时间线上的 svh */
   const pos = (pct: number) => from + (pct / 100) * len;
-  /** 下一部开始亮的位置，这一部从这里推远淡出；最后一部不走 */
-  const leave = i < products.length - 1 ? HEAD + STEP * i : undefined;
+  /** 下一部（或收尾那一排）开始亮的位置，这一部从这里推远淡出 */
+  const leave = INTRO + HEAD + STEP * i;
   const { theme } = product.page;
   const mark = productMarks[product.slug];
   return {
@@ -79,13 +88,12 @@ const reel = products.map((product, i) => {
     maskId: `wipe-${product.slug}-film`,
     link: href(lang, productPath(product)),
     at: (a: number, b: number) => scrub(pos(a), pos(b)),
-    leaves: leave !== undefined,
     /** 产品的世界只罩住自己这个镜头：底色、墨色写在这一块上，其余墨色由 tokens.css 的 data-theme='app' 推导 */
     style: [
       `--accent:${product.accent}`,
       theme && themeVars(theme),
       `--in:${span(from, from + len)}`,
-      leave !== undefined && `--out:${span(leave, leave + LEAVE)}`,
+      `--out:${span(leave, leave + LEAVE)}`,
     ]
       .filter(Boolean)
       .join(';'),
@@ -95,13 +103,67 @@ const reel = products.map((product, i) => {
 });
 
 /**
+ * 开场：人物推过去时（原来第一部亮起来的位置）这一排图标从深处过来，停一会儿；
+ * 取景框套住第一格，第一部开始亮之前一点，镜头对准第一格推进去，第一部的世界正好在它放大时亮满。
+ */
+const introAt = LIGHTS_ON * HEAD;
+const launchAt = INTRO + LIGHTS_ON * HEAD;
+const lineup = {
+  style: [
+    `--n:${products.length}`,
+    `--in:${span(introAt, introAt + 48)}`,
+    // 推进的这一段：41% 处正好是第一部的标志开始出现（film-launch 里的注释）
+    `--out:${span(launchAt - 20, INTRO + LIGHTS_FULL * HEAD)}`,
+  ].join(';'),
+  items: reel.map((w, i): LineupItem => ({
+    product: w.product,
+    no: w.no,
+    scrub: scrub(introAt + 20 + i * 8, introAt + 60 + i * 8),
+  })),
+  aim: scrub(launchAt - 64, launchAt - 36),
+  titles: scrub(introAt + 30, introAt + 70),
+  side: scrub(introAt + 44, introAt + 80),
+};
+
+/**
+ * 收尾：最后一部推远时这一排回来，放过的几部压暗，后面接上还在拍的空位（不露片名），
+ * 停一会儿画面松开，接片尾。还在拍的 = 没有产品页、也还没对外的作品（和片单的空白海报位一样）。
+ */
+const upcoming = PRODUCTS.filter((p) => !p.page && !isPublicStatus(p.status));
+const encoreAt = INTRO + HEAD + STEP * (products.length - 1);
+const encore = {
+  style: [`--n:${products.length + upcoming.length}`, `--in:${span(encoreAt + 12, encoreAt + 60)}`].join(';'),
+  items: [
+    ...reel.map((w, i): LineupItem => ({
+      product: w.product,
+      no: w.no,
+      seen: true,
+      scrub: scrub(encoreAt + 20 + i * 6, encoreAt + 56 + i * 6),
+    })),
+    ...upcoming.map(
+      (_, j): LineupItem => ({
+        no: pad(products.length + j + 1),
+        scrub: scrub(encoreAt + 44 + j * 10, encoreAt + 84 + j * 10),
+      }),
+    ),
+  ],
+  total: t.reel.total(products.length + upcoming.length),
+  heading: upcoming.length > 0 ? t.slate.count(upcoming.length) : t.reel.done,
+  kicker: scrub(encoreAt + 36, encoreAt + 64),
+  line: (i: number) => scrub(encoreAt + 40 + i * 6, encoreAt + 76 + i * 6),
+  side: scrub(encoreAt + 60, encoreAt + 96),
+};
+
+/**
  * HUD 左下角的场景名：每个镜头一段不占位的标记，视口中线碰到它的顶边就换。
  * 钉住时标记顶边 = 换场的时间点 + 半屏；静态排版时每个镜头一屏，平分整段。
  */
 const scenes = [
   { no: '01', label: t.hud.prologue, at: -50 },
   { no: '02', label: about.title[lang], at: 50 },
+  { no: '03', label: works.title[lang], at: introAt + 24 },
   ...reel.map((w) => ({ no: '03', label: works.title[lang], accent: w.product.accent, at: w.sceneAt })),
+  { no: '03', label: works.title[lang], at: encoreAt + 36 },
 ];
 const filmHeight = length + 100;
 const markers = scenes.map((scene, i) => {
@@ -173,10 +235,29 @@ const markers = scenes.map((scene, i) => {
       </div>
     </div>
 
+    <!-- 03 作品开场：这一章要放的几部排成一排，对准第一个推进去 -->
+    <div class="shot shot--card shot--lineup" style={lineup.style}>
+      <div class="card-subject">
+        <Lineup lang={lang} items={lineup.items} id="lineup" aim={lineup.aim} />
+      </div>
+      <div class="text">
+        <div class="titles" data-scrub="rise" style={lineup.titles}>
+          <p class="meta card-kicker">// {t.chapters.chapter}{chapterNo('works')} — {works.title[lang]}</p>
+          <h2 class="display name">{t.works.title}</h2>
+        </div>
+        <div class="side" data-scrub="rise" style={lineup.side}>
+          <p class="lede">{t.reel.lede}</p>
+          <Cta href={href(lang, chapterPath(works))}>
+            {t.chapters.chapter}{chapterNo('works')} — {works.title[lang]}
+          </Cta>
+        </div>
+      </div>
+    </div>
+
     <!-- 03 作品：一部一个镜头，后一部盖在前一部上面 -->
     {
       reel.map((w) => (
-        <div class:list={['world', { 'world--leaves': w.leaves }]} data-theme={w.theme ? 'app' : undefined} style={w.style}>
+        <div class="world" data-theme={w.theme ? 'app' : undefined} style={w.style}>
           {/* 画面本身（底 + 标志）和产品页首屏是同一帧，共用 view-transition-name，点进去时接得上 */}
           <div class="plate" style={`view-transition-name: keyart-${w.product.slug}; view-transition-class: keyart`}>
             <div class:list={['world__bg', { 'world__bg--app': !!w.theme }]} aria-hidden="true" />
@@ -241,6 +322,35 @@ const markers = scenes.map((scene, i) => {
         </div>
       ))
     }
+
+    <!-- 03 作品收尾：退回那一排，放过的压暗，接上还在拍的 -->
+    <div class="shot shot--card shot--encore" style={encore.style}>
+      <div class="card-subject">
+        <Lineup lang={lang} items={encore.items} id="encore" />
+      </div>
+      <div class="text">
+        <div class="titles">
+          <p class="meta card-kicker" data-scrub="fade" style={encore.kicker}>// {encore.total}</p>
+          <h2 class="display name name--lines">
+            {
+              encore.heading.map((line, i) => (
+                <span class="mask-line">
+                  <span data-scrub="line" style={encore.line(i)}>
+                    {line}
+                  </span>
+                </span>
+              ))
+            }
+          </h2>
+        </div>
+        <div class="side" data-scrub="rise" style={encore.side}>
+          {upcoming.length > 0 && <p class="lede">{t.slate.note}</p>}
+          <Cta href={href(lang, chapterPath(works))}>
+            {t.chapters.chapter}{chapterNo('works')} — {works.title[lang]}
+          </Cta>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- HUD 左下角的场景名靠这几段换：它们不占位，只标出每个镜头在滚动上的范围 -->
@@ -610,6 +720,58 @@ const markers = scenes.map((scene, i) => {
     gap: 16px clamp(24px, 3vw, 40px);
   }
 
+  /* ---------- 03 作品的开场和收尾：一排 App 图标在中间，文字压在底部 ---------- */
+  .shot--card {
+    /*
+     * 图标按标志的大小定（.mark 的高度 min(40svh, 58vw) 乘 --tile-k），一排放不下再缩。
+     * 这样推进第一部时，图标里的标志放大固定的倍数就正好和第一部的标志一样大（film-launch）。
+     */
+    --gap: clamp(14px, 3vw, 44px);
+    --tile-k: 0.36;
+    --tile: min(
+      calc(min(40svh, 58vw) * var(--tile-k)),
+      calc((100vw - 2 * var(--gutter) - (var(--n) - 1) * var(--gap)) / var(--n))
+    );
+    /* 第一格的中心离画面中线多远 */
+    --first-x: calc((var(--n) - 1) / 2 * (var(--tile) + var(--gap)));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: calc(var(--hud-inset) + 64px) var(--gutter) clamp(56px, 10svh, 104px);
+    pointer-events: none;
+  }
+
+  /* 一排图标的中心和产品页首屏、正片里标志的中心在同一个位置（画面中线往上 6svh），推进第一部时才对得上 */
+  .card-subject {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100svh;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .card-subject > :global(.lineup) {
+    translate: 0 -6svh;
+  }
+
+  .card-subject :global(.tile),
+  .shot--card .text > * {
+    pointer-events: auto;
+  }
+
+  .shot--card .text {
+    position: relative;
+  }
+
+  .card-kicker {
+    color: var(--brand);
+  }
+
+  .shot--card .side > :global(.cta) {
+    --cta-fill: var(--brand);
+  }
+
   /* ---------- 场景范围（静态排版时每个镜头一屏，平分整段；位置由模板算好写在 style 里） ---------- */
   .marker {
     position: absolute;
@@ -640,7 +802,8 @@ const markers = scenes.map((scene, i) => {
   /* 手机上 HUD 底部两个角不显示，底下不用给它们留位置；省出来的高度让给标志，文字不往上顶到它 */
   @media (max-width: 640px) {
     .shot--person,
-    .shot--works {
+    .shot--works,
+    .shot--card {
       padding-bottom: clamp(32px, 6svh, 56px);
     }
   }
@@ -648,7 +811,7 @@ const markers = scenes.map((scene, i) => {
   /* ---------- 正片：钉住画面，滚动推进 ---------- */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      /* 画面钉住的滚动距离是 --film-length（开头一段 4 屏，每多一部作品多 2.4 屏），再加松开前的一屏 */
+      /* 画面钉住的滚动距离是 --film-length（开头一段 4 屏，开场 1.8 屏，每多一部作品多 2.4 屏，收尾 1.6 屏），再加松开前的一屏 */
       .film {
         height: calc(var(--film-length) + 100svh);
         view-timeline: --film block;
@@ -723,21 +886,30 @@ const markers = scenes.map((scene, i) => {
         animation: film-hat linear both;
       }
 
-      .shot--works {
-        animation: film-works-on linear both;
-      }
-
-      /* 不是最后一部的作品：下一部亮起来时推远淡出，文字关掉；只往后填，之前不碍入场的事 */
-      .world--leaves {
+      /* 下一部（最后一部是收尾那一排）亮起来时推远淡出，文字关掉；只往后填，之前不碍入场的事 */
+      .world {
         animation:
           film-lights linear both,
           film-leave linear forwards;
       }
 
-      .world--leaves .shot--works {
+      .shot--works {
         animation:
           film-works-on linear both,
           film-works-off linear forwards;
+      }
+
+      /* 开场那一排：从深处过来，停一会儿，再对准第一格推进去（第一格移到画面中间、放大，像点开这个 App） */
+      .shot--lineup {
+        transform-origin: calc(50% - var(--first-x)) 44svh;
+        animation:
+          film-card-in linear both,
+          film-launch linear forwards;
+      }
+
+      /* 收尾那一排：从深处过来，停到画面松开 */
+      .shot--encore {
+        animation: film-card-in linear both;
       }
 
       /*
@@ -745,7 +917,6 @@ const markers = scenes.map((scene, i) => {
        * 每个元素在时间线上占哪一段由 --in 决定：开头一段写在 .film 上，每部作品的写在它自己的 .world 上；退场是 --out。
        */
       .pin .shot,
-      .pin .world,
       .pin .subject,
       .pin .wipe {
         animation-timeline: --film;
@@ -757,8 +928,9 @@ const markers = scenes.map((scene, i) => {
         animation-range: var(--in);
       }
 
-      .pin .world--leaves,
-      .pin .world--leaves .shot--works {
+      .pin .world,
+      .pin .world .shot--works,
+      .pin .shot--lineup {
         animation-timeline: --film, --film;
         animation-range: var(--in), var(--out);
       }
@@ -917,6 +1089,49 @@ const markers = scenes.map((scene, i) => {
     56%,
     100% {
       visibility: visible;
+    }
+  }
+
+  /* 开场、收尾那一排从深处过来；来之前关着，不挡前面镜头的链接 */
+  @keyframes film-card-in {
+    from {
+      transform: scale(0.9);
+      opacity: 0;
+      visibility: hidden;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  /*
+   * 推进第一部：第一格移到画面中间、放大，像点开这个 App；第一部的世界同时亮起来盖上来，推完关掉。
+   * 图标里的标志占图标的 0.742，图标是标志高度的 --tile-k，所以放大 x / (0.742 × --tile-k) 倍，
+   * 图标里的标志就和第一部缩到 x 的标志一样大：41%（第一部的标志开始出现，film-mark 的 46%）时对上它的 0.72，
+   * 之后一起放大，到 100%（第一部亮满）对上它的 0.92，两个标志一直叠在一起，只是一个淡出、一个淡入。
+   */
+  @keyframes film-launch {
+    0% {
+      transform: none;
+      opacity: 1;
+      visibility: visible;
+    }
+    41% {
+      transform: translate3d(var(--first-x), 0, 0) scale(calc(0.72 / (0.742 * var(--tile-k))));
+      opacity: 1;
+      animation-timing-function: linear;
+    }
+    99% {
+      transform: translate3d(var(--first-x), 0, 0) scale(calc(0.92 / (0.742 * var(--tile-k))));
+      opacity: 0;
+      visibility: visible;
+    }
+    100% {
+      transform: translate3d(var(--first-x), 0, 0) scale(calc(0.92 / (0.742 * var(--tile-k))));
+      opacity: 0;
+      visibility: hidden;
     }
   }
 

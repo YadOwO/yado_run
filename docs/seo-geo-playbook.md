@@ -46,7 +46,7 @@ ChatGPT、Perplexity、Google AI Overview、DeepSeek 推荐 App 时，**第三�
 ### 1. 统一实体命名（非常重要）
 全网发帖、目录提交、个人简介里保持一致写法，避免 AI 把同一产品拆成多个实体：
 - 芽豆账本：`Yado Asset` / `芽豆账本`（2026-12-10 由「芽豆资产」改名；App 桌面名、隐私政策已统一，App Store 名称随 1.1 提审一起改；旧名字留在结构化数据的 alternateNames 里）
-- 芽豆有物：`yado Items` / `芽豆有物`
+- 芽豆有物：`Yado Items` / `芽豆有物`（2026-12-14 起首字母大写，和 Yado Asset、Yado Vault 一致；旧写法 yado Items 留在 alternateNames 里）
 - 芽豆空间：`Yado Vault` / `芽豆空间`
 
 ### 2. 高权重第三方信源（按 GEO 权重排序）

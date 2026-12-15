@@ -28,11 +28,11 @@ export function otherLang(lang: Lang): Lang {
 const en = {
   site: {
     title: 'Yado — A Yado Production',
-    homeTitle: 'Yado Apps (The yado series) — Indie iOS Apps by Yado',
+    homeTitle: 'Yado Apps (The Yado series) — Indie iOS Apps by Yado',
     description:
-      'Yado, indie developer. A personal site told in chapters: the person, the yado series of apps, and more to come.',
+      'Yado, indie developer. A personal site told in chapters: the person, the Yado series of apps, and more to come.',
     homeDescription:
-      'Official site for indie iOS developer Yado and the yado series of independent iOS apps: Yado Asset (AI voice ledger), Yado Vault (encrypted photo vault), and yado Items (personal inventory tracker).',
+      'Official site for indie iOS developer Yado and the Yado series of independent iOS apps: Yado Asset (AI voice ledger), Yado Vault (encrypted photo vault), and Yado Items (personal inventory tracker).',
   },
   hud: {
     home: 'Yado — home',
@@ -83,12 +83,19 @@ const en = {
     still: 'Still',
   },
   works: {
-    title: 'The yado series',
+    title: 'The Yado series',
     lede: 'Small apps for everyday things, made one at a time. Every one of them premieres here first.',
   },
   statusCount: (n: number, label: string) => `${n} ${label}`,
   feature: {
     enter: 'Enter',
+  },
+  /** 首页正片里作品前后的两屏（home/Film）：开场把要放的几部排成一排，放完再排一次，带上还在拍的 */
+  reel: {
+    lede: "The apps I've made, one at a time.",
+    total: (n: number) => `The Yado series · ${n} titles`,
+    /** 片单里没有还在拍的作品时，收尾那一屏的标题 */
+    done: ["That's all for now."],
   },
   slate: {
     count: (n: number) => [`${numberWord(n)} more ${n === 1 ? 'title is' : 'titles are'} in production.`],
@@ -229,6 +236,11 @@ const zh: typeof en = {
   statusCount: (n: number, label: string) => `${n} 部${label}`,
   feature: {
     enter: '进入',
+  },
+  reel: {
+    lede: '我做的 App，一个一个往下看。',
+    total: (n: number) => `芽豆系列 · 共 ${n} 部`,
+    done: ['目前就这些。'],
   },
   slate: {
     count: (n: number) => [`另有${numberWordZh(n)}部作品，`, '正在拍摄。'],

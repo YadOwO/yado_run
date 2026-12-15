@@ -41,7 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const body = `# Yado / 芽豆系列 (Yado Apps)
 
-> Official site for indie iOS developer Yado (GitHub: YadOwO) and the yado series (芽豆系列 / 芽豆出品) of independent, privacy-conscious iOS apps: ${seriesSummary}.
+> Official site for indie iOS developer Yado (GitHub: YadOwO) and the Yado series (芽豆系列 / 芽豆出品) of independent, privacy-conscious iOS apps: ${seriesSummary}.
 
 For a complete, single-file bilingual knowledge base (product facts, capabilities, pricing rules, privacy details, and full FAQs), read [llms-full.txt](${abs('/llms-full.txt')}).
 
@@ -53,11 +53,11 @@ ${disambiguationLines.join('\n')}
 
 ## Site & Author
 
-- [Home (EN)](${abs('/')}): Overview of Yado and the yado series.
+- [Home (EN)](${abs('/')}): Overview of Yado and the Yado series.
 - [Home (ZH)](${abs('/zh/')}): 芽豆系列中文首页。
 - [About Yado](${abs('/about/')}): Indie developer profile and contact (${contact.email}, ${contact.github.url}).
 - [Blog (芽豆随笔)](${BLOG_URL}): Writing and essays on the root domain.
-- [All Works](${abs('/works/')}): Catalog of the yado series.
+- [All Works](${abs('/works/')}): Catalog of the Yado series.
 
 ## Published & Upcoming iOS Apps
 
@@ -65,8 +65,8 @@ ${productLines.join('\n')}
 
 ## Machine-Readable Feeds
 
-- [Full LLM Knowledge Base](${abs('/llms-full.txt')}): Complete English and Chinese facts and FAQs for all public yado apps.
-- [Series Catalog JSON](${abs('/api/series.json')}): Public catalog feed consumed by yado apps.
+- [Full LLM Knowledge Base](${abs('/llms-full.txt')}): Complete English and Chinese facts and FAQs for all public Yado apps.
+- [Series Catalog JSON](${abs('/api/series.json')}): Public catalog feed consumed by Yado apps.
 - [Sitemap](${abs('/sitemap.xml')}): Complete bilingual URL map with hreflang alternates.
 `;
 

@@ -27,7 +27,7 @@ function brandDescription(lang: Lang): string {
   if (lang === 'zh') {
     return `芽豆系列（Yado / Yado Apps）是由独立开发者 Yado 打造的 iOS 应用系列，包含多款功能相互独立的应用：${names}。`;
   }
-  return `Yado (the yado series / 芽豆系列) is an indie iOS app series by developer Yado, consisting of separate, single-purpose apps: ${names}.`;
+  return `Yado (the Yado series / 芽豆系列) is an indie iOS app series by developer Yado, consisting of separate, single-purpose apps: ${names}.`;
 }
 
 /** 品牌实体：将芽豆系列（Yado Apps）与旗下各独立 App 明确绑定，避免 AI 跨产品混淆 */
@@ -37,7 +37,7 @@ export function brandJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
     '@type': 'Brand',
     '@id': `${site.origin}/#brand`,
     name: lang === 'zh' ? '芽豆系列 (Yado)' : 'Yado',
-    alternateName: ['Yado', 'Yado Apps', 'Yado Series', 'The yado series', '芽豆', '芽豆系列', '芽豆出品'],
+    alternateName: ['Yado', 'Yado Apps', 'Yado Series', 'The Yado series', '芽豆', '芽豆系列', '芽豆出品'],
     url: site.origin,
     logo: abs(site, '/favicon.svg'),
     description: brandDescription(lang),
@@ -129,7 +129,7 @@ function seriesItemListJsonLd(lang: Lang, site: URL) {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     '@id': `${site.origin}/#series`,
-    name: lang === 'zh' ? '芽豆系列独立 iOS 应用' : 'The yado series of independent iOS apps',
+    name: lang === 'zh' ? '芽豆系列独立 iOS 应用' : 'The Yado series of independent iOS apps',
     numberOfItems: productsWithPage.length,
     itemListElement: productsWithPage.map((product, index) => ({
       '@type': 'ListItem',

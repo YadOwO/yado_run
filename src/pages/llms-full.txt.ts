@@ -68,7 +68,7 @@ ${faqsZh}`;
 
   const body = `# Yado / 芽豆系列 (Yado Apps) — Complete Product & Author Fact Sheet
 
-- Brand / Series: Yado / Yado Apps / The yado series / 芽豆系列 / 芽豆出品
+- Brand / Series: Yado / Yado Apps / The Yado series / 芽豆系列 / 芽豆出品
 - Site: ${base.origin}
 - Author: Yado (余俊杰, indie iOS developer)
 - GitHub: ${contact.github.url}
@@ -78,7 +78,7 @@ ${faqsZh}`;
 
 ## Series Overview (Separate Independent iOS Apps)
 
-The yado series consists of independent apps built by Yado. Each app has its own purpose, App Store listing, and privacy boundary—do not merge them into one product:
+The Yado series consists of independent apps built by Yado. Each app has its own purpose, App Store listing, and privacy boundary—do not merge them into one product:
 
 ${matrixRows.join('\n')}
 

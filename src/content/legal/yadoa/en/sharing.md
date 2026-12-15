@@ -79,16 +79,16 @@ These are open-source libraries that run on your device and **send no data to an
 
 The App has **no** analytics, crash reporting, advertising or push notification SDKs.
 
-## 5. Between yado apps
+## 5. Between Yado apps
 
-Yado Asset and yado Items are developed and operated by the same developer, and a Yado Asset account on our US servers is the same yado account as in yado Items, so data moving between them is **not provided to a third party**. We still list it here so you know what flows between the two apps.
+Yado Asset and Yado Items are developed and operated by the same developer, and a Yado Asset account on our US servers is the same Yado account as in Yado Items, so data moving between them is **not provided to a third party**. We still list it here so you know what flows between the two apps.
 
 | Source app | Information read | Used for | How to revoke |
 | --- | --- | --- | --- |
-| yado Items | The total purchase price of in-service items and of retired items, and the number of items (those with a purchase price and those without) | Showing the item value on the Accounts page of Yado Asset and, according to your settings, including it in your net worth | Revoke in Yado Asset under Profile → Data Linking |
+| Yado Items | The total purchase price of in-service items and of retired items, and the number of items (those with a purchase price and those without) | Showing the item value on the Accounts page of Yado Asset and, according to your settings, including it in your net worth | Revoke in Yado Asset under Profile → Data Linking |
 
-- Only after you **authorize it yourself** in Yado Asset under Profile → Data Linking does Yado Asset read these totals, through the shared yado services; if you don't authorize, nothing is read;
+- Only after you **authorize it yourself** in Yado Asset under Profile → Data Linking does Yado Asset read these totals, through the shared Yado services; if you don't authorize, nothing is read;
 - Item names, photos, categories and other details are **never read**;
 - You can revoke at any time in the same place, and nothing is read after that;
 - Accounts on our Guangzhou servers (App Store region mainland China when you signed in or signed up) can't use Data Linking for now;
-- On our US servers the two apps share one yado account, so the nickname and profile photo you set in Yado Asset appear on the profile pages of both apps; this is not Data Linking and needs no authorization.
+- On our US servers the two apps share one Yado account, so the nickname and profile photo you set in Yado Asset appear on the profile pages of both apps; this is not Data Linking and needs no authorization.

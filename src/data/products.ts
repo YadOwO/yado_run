@@ -209,7 +209,7 @@ export const PRODUCTS: Product[] = [
       theme: { paper: '#101112', surface: '#1B1C1E', ink: '#F2EFE7', lines: 'hand' },
       format: { en: 'iPhone', zh: 'iPhone' },
       account: {
-        en: 'On-device first · one yado account across the series',
+        en: 'On-device first · one Yado account across the series',
         zh: '先在本机用 · 芽豆系列共用一个账号',
       },
       still: {
@@ -355,7 +355,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'yadoi',
     codename: 'yadoI',
-    name: { en: 'yado Items', zh: '芽豆有物' },
+    name: { en: 'Yado Items', zh: '芽豆有物' },
     status: 'coming-soon',
     accent: '#B9D9F0',
     platform: 'iOS 18+',
@@ -371,7 +371,7 @@ export const PRODUCTS: Product[] = [
       theme: { paper: '#06090C', surface: '#11171C', ink: '#EAF2F7', lines: 'fine' },
       format: { en: 'iPhone', zh: 'iPhone' },
       account: {
-        en: 'On-device first · one yado account across the series',
+        en: 'On-device first · one Yado account across the series',
         zh: '先在本机用 · 芽豆系列共用一个账号',
       },
       // 和 App 首次引导里的三件示例物品一样（yadoI Features/Onboarding/OnboardingDemoSteps.swift）
@@ -424,11 +424,11 @@ export const PRODUCTS: Product[] = [
     },
     seo: {
       description: {
-        en: 'yado Items is an iPhone personal inventory and cost-per-day tracker (iOS 18+). Catalog what you own with on-device photo cutout stickers, track cost per day, lifecycle statuses (in use, retired, sold), purchase timelines, and warranty reminders without signing in.',
-        zh: '芽豆有物（yado Items）是一款面向 iPhone（iOS 18+）的个人物品管理与日均成本计算 App。拍张照在本机自动抠图成贴纸，自动计算每件物品每天花多少，记录使用中、已退役、已售出全生命周期，并提供时间轴与保修到期提醒；不登录也能完整使用。',
+        en: 'Yado Items is an iPhone personal inventory and cost-per-day tracker (iOS 18+). Catalog what you own with on-device photo cutout stickers, track cost per day, lifecycle statuses (in use, retired, sold), purchase timelines, and warranty reminders without signing in.',
+        zh: '芽豆有物（Yado Items）是一款面向 iPhone（iOS 18+）的个人物品管理与日均成本计算 App。拍张照在本机自动抠图成贴纸，自动计算每件物品每天花多少，记录使用中、已退役、已售出全生命周期，并提供时间轴与保修到期提醒；不登录也能完整使用。',
       },
       category: 'LifestyleApplication',
-      alternateNames: ['yado Items', 'Yado Items', '芽豆有物', 'yadoI'],
+      alternateNames: ['Yado Items', 'yado Items', '芽豆有物', 'yadoI'],
       features: {
         en: [
           'Quick capture: add an item with a photo, emoji, or built-in icon and fill in price or dates later',
@@ -436,7 +436,7 @@ export const PRODUCTS: Product[] = [
           'Automatic cost-per-day calculation (purchase price minus sale price if sold, divided by days owned) plus total held value',
           'Full item lifecycle: in use, retired, and sold, organized on a purchase timeline',
           'Local warranty expiration reminders scheduled directly on iOS',
-          'Achievement mystery boxes unlocking themes and Home displays; optional yado account sync for text fields and full local export backup',
+          'Achievement mystery boxes unlocking themes and Home displays; optional Yado account sync for text fields and full local export backup',
         ],
         zh: [
           '先记下再补全：拍照、选表情或内置图标即可记录物品，价格和日期以后随时补充',
@@ -450,21 +450,21 @@ export const PRODUCTS: Product[] = [
       faqs: [
         {
           question: {
-            en: 'What is yado Items made for?',
-            zh: '芽豆有物（yado Items）是用来做什么的？',
+            en: 'What is Yado Items made for?',
+            zh: '芽豆有物（Yado Items）是用来做什么的？',
           },
           answer: {
-            en: 'yado Items is a personal belongings tracker for iPhone (iOS 18+). It helps you catalog cameras, headphones, gadgets, furniture, or anything you own, see what each item costs per day, follow items from purchase to retirement or resale, and get reminded before warranties expire.',
+            en: 'Yado Items is a personal belongings tracker for iPhone (iOS 18+). It helps you catalog cameras, headphones, gadgets, furniture, or anything you own, see what each item costs per day, follow items from purchase to retirement or resale, and get reminded before warranties expire.',
             zh: '芽豆有物是一款面向 iPhone（iOS 18+）的个人物品记录 App。它帮你把相机、耳机、数码设备或日常物件整理在一处，算清每件东西每天花多少，记录从买来到退役或卖出的全过程，并在保修快到期前提醒你。',
           },
         },
         {
           question: {
-            en: 'How does yado Items calculate cost per day?',
+            en: 'How does Yado Items calculate cost per day?',
             zh: '「每天花多少」是怎么算出来的？',
           },
           answer: {
-            en: 'For items in use or retired, yado Items divides the purchase price by the number of days you have owned it. For sold items, it subtracts the sale price first so you see the true net daily cost. Held items (in use and retired) are summed into your total held purchase value; sold items are excluded from the held total.',
+            en: 'For items in use or retired, Yado Items divides the purchase price by the number of days you have owned it. For sold items, it subtracts the sale price first so you see the true net daily cost. Held items (in use and retired) are summed into your total held purchase value; sold items are excluded from the held total.',
             zh: '使用中或已退役的物品，用购入价除以持有天数，就是每天的使用成本；已售出的物品会先扣掉卖出价再除以持有天数，算出真实净日均成本。在用和退役的物品会计入「持有购入总值」，已售出的不计入持有合计。',
           },
         },
@@ -480,11 +480,11 @@ export const PRODUCTS: Product[] = [
         },
         {
           question: {
-            en: 'Do I need an account to use yado Items?',
+            en: 'Do I need an account to use Yado Items?',
             zh: '需要注册登录账号吗？有没有广告或追踪？',
           },
           answer: {
-            en: 'No. Every feature—recording items, categories, statistics, timeline, achievements, skins, warranty reminders, and full backup export—works without signing in. Signing in with a yado account is optional and only needed to sync item records across devices. yado Items includes no ads, no third-party analytics, no crash-reporting SDKs, and no in-app purchases.',
+            en: 'No. Every feature—recording items, categories, statistics, timeline, achievements, skins, warranty reminders, and full backup export—works without signing in. Signing in with a Yado account is optional and only needed to sync item records across devices. Yado Items includes no ads, no third-party analytics, no crash-reporting SDKs, and no in-app purchases.',
             zh: '不需要。记录物品、分类、统计、时间轴、成就皮肤、保修提醒和导出备份全部可以不登录直接使用。登录芽豆账号只是为了在多台设备间同步物品文字记录。芽豆有物没有广告、没有第三方统计或追踪 SDK，目前也没有 App 内购买。',
           },
         },
@@ -494,17 +494,17 @@ export const PRODUCTS: Product[] = [
             zh: '保修提醒和换机备份怎么用？',
           },
           answer: {
-            en: 'When you add a warranty end date to an item, yado Items schedules a local iOS notification before it expires—nothing passes through a server. You can export a full backup file (including items, categories, photos, achievements, and skin settings) from the Profile tab at any time.',
+            en: 'When you add a warranty end date to an item, Yado Items schedules a local iOS notification before it expires—nothing passes through a server. You can export a full backup file (including items, categories, photos, achievements, and skin settings) from the Profile tab at any time.',
             zh: '只要给物品填上保修截止日期，App 就会在设备本地安排 iOS 通知提醒，不经过服务器。换手机或想存档时，可以在「我的」里随时导出包含物品、分类、照片、成就和皮肤设置的完整备份文件。',
           },
         },
         {
           question: {
-            en: 'How does yado Items connect with Yado Asset?',
+            en: 'How does Yado Items connect with Yado Asset?',
             zh: `芽豆有物和${YADOA_NAME.zh}有什么联动？`,
           },
           answer: {
-            en: 'If you use both apps with the same yado account (US server), you can optionally authorize data linkage inside Yado Asset so your held item valuation appears on the Yado Asset accounts screen and counts toward net worth. Linkage is off by default and only shares aggregate totals and item counts—never item names, photos, categories, or notes.',
+            en: 'If you use both apps with the same Yado account (US server), you can optionally authorize data linkage inside Yado Asset so your held item valuation appears on the Yado Asset accounts screen and counts toward net worth. Linkage is off by default and only shares aggregate totals and item counts—never item names, photos, categories, or notes.',
             zh: `如果你用同一个芽豆账号同时使用芽豆有物和${YADOA_NAME.zh}，可以在${YADOA_NAME.zh}的「数据联动」中主动授权，把你的持有物品估值显示在账户页并计入净资产。该功能默认关闭，授权后只读取购入价合计与件数，绝不读取物品名称、照片、分类或备注明细，且随时可取消授权。`,
           },
         },

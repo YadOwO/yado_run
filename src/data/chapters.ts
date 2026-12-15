@@ -46,7 +46,7 @@ export const CHAPTERS: Chapter[] = [
     slug: 'works',
     title: { en: 'Filmography', zh: '作品' },
     logline: {
-      en: 'The yado series — small, quiet apps, made one at a time.',
+      en: 'The Yado series — small, quiet apps, made one at a time.',
       zh: '芽豆系列：一次只做一个的安静小 App。',
     },
     contents: worksSummary(),

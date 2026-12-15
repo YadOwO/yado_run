@@ -1,18 +1,18 @@
 ---
-app: yado Items
+app: Yado Items
 title: Privacy Policy
 updated: 2026-12-14
 effective: 2026-11-26
 ---
 
-yado Items ("the App") is an app for keeping a record of the things you own, developed and operated by the independent developer **YU JUNJIE** ("we", "us"). This policy explains in plain language what we collect, why, where it is stored, how long we keep it, who we share it with, and how you can control it.
+Yado Items ("the App") is an app for keeping a record of the things you own, developed and operated by the independent developer **YU JUNJIE** ("we", "us"). This policy explains in plain language what we collect, why, where it is stored, how long we keep it, who we share it with, and how you can control it.
 
 **Please pay particular attention to the parts in bold.** If you have any questions, contact us using the details at the end.
 
 ## The short version
 
 - **You can use every feature without signing in, and your items stay on your phone by default.**
-- Your items and categories are synced to our servers only if you sign in with a yado account.
+- Your items and categories are synced to our servers only if you sign in with a Yado account.
 - **Item photos stay on your device and are never uploaded to our servers.** Photo cutout and recognition happen on your device.
 - The App has no third-party analytics, crash-reporting or advertising SDKs. We don't track you. **We do not sell or share your personal information.**
 - You can export a backup or delete items at any time, and contact us to delete your account.
@@ -23,7 +23,7 @@ Every feature of the App (items, categories, statistics, timeline, achievements,
 
 ### Account (optional)
 
-Signing in lets you sync your items across devices and restore them on a new one. The App uses a **yado account** on our servers in the United States, which is the same account as a Yado Asset account that is also on our US servers. A Yado Asset account whose App Store region was mainland China when you signed in or signed up is kept on a separate set of servers in Guangzhou; it can't sign in to the App and can't use Data Linking. You can choose:
+Signing in lets you sync your items across devices and restore them on a new one. The App uses a **Yado account** on our servers in the United States, which is the same account as a Yado Asset account that is also on our US servers. A Yado Asset account whose App Store region was mainland China when you signed in or signed up is kept on a separate set of servers in Guangzhou; it can't sign in to the App and can't use Data Linking. You can choose:
 
 - **Sign in with Apple**: our sign-in service receives an account identifier from Apple and, if you agree on Apple's screen, your name and email address (if you choose "Hide My Email", we receive an Apple relay address instead).
 - **Username and password**: you set them on our sign-in page. The password is stored only as a one-way hash in the sign-in service; the App itself never sees it.
@@ -31,7 +31,7 @@ Signing in lets you sync your items across devices and restore them on a new one
 
 When you sign in, a random account ID is created, which our services use to tell users apart. You can also set a **nickname**. Your profile page also shows the **profile photo** set in Yado Asset for the same account: it is kept in our object storage (Tencent Cloud, United States), and the App reads its address through the sign-in service to display it; the App does not upload profile photos. We run our own sign-in service and don't use another company's account system (when you use Sign in with Apple, Apple verifies your identity; verification-code emails are sent for us by Alibaba Cloud DirectMail, see section 3).
 
-**The App's server stores only your account ID** and doesn't store your nickname, profile photo or email address. Your nickname, profile photo address and email address are kept in the yado account sign-in service.
+**The App's server stores only your account ID** and doesn't store your nickname, profile photo or email address. Your nickname, profile photo address and email address are kept in the Yado account sign-in service.
 
 ### Sync (on automatically when signed in)
 
@@ -62,7 +62,7 @@ You can export a backup file from the Profile tab. It contains your items, categ
 
 If you also use our app Yado Asset, you can authorize it under Profile → Data Linking in Yado Asset to show the value of your items on its Accounts screen. **Nothing is read unless you authorize it in Yado Asset.** Once you do:
 
-- Yado Asset reads, through your yado account, your **total purchase price of items** (in-use and retired separately) and your **item counts** (with and without a purchase price);
+- Yado Asset reads, through your Yado account, your **total purchase price of items** (in-use and retired separately) and your **item counts** (with and without a purchase price);
 - **It does not read item names, photos, categories, notes or other details**;
 - Our servers don't store these totals. They keep only the authorization record (when you authorized and revoked) until you delete your account;
 - You can revoke the authorization at any time under Profile → Data Linking in Yado Asset, after which nothing more is read.
@@ -148,7 +148,7 @@ After that, we delete or anonymize your information. Database backups are overwr
 - All network traffic uses HTTPS (TLS);
 - Sign-in tokens are kept in the iOS Keychain, and passwords are stored only as one-way hashes;
 - Servers expose only the ports they need, the database is not reachable from the internet, and only the developer has administrative access;
-- Each service can access only its own data; the data link between yado Items and Yado Asset only transfers totals, never item details;
+- Each service can access only its own data; the data link between Yado Items and Yado Asset only transfers totals, never item details;
 - We minimize data: for example, photos are never uploaded, and the App's server doesn't store your nickname or email address.
 
 No system is perfectly secure, and **sync data is not currently end-to-end encrypted**. If a security incident affects your personal information, we will tell you promptly, as required by law, through the App or by email, including what happened, its possible impact, what we have done and what you can do.
@@ -159,7 +159,7 @@ No system is perfectly secure, and **sync data is not currently end-to-end encry
 - **Correct**: edit items, categories and your nickname directly in the App.
 - **Delete**: delete any item or category in the App.
 - **Withdraw consent**: sign out, revoke Data Linking in Yado Asset, or revoke permissions in iOS Settings, at any time. This doesn't affect processing done before.
-- **Delete your account**: email us at the address below. We then delete, or anonymize, your account information, all items and categories synced to our servers (including deleted records), and your Data Linking authorization record. **If you use the same yado account in Yado Asset (an account on our US servers), deleting it also deletes that account's data in Yado Asset. This cannot be undone, so export anything you want to keep first.** The data on your device is not affected; you can delete it yourself.
+- **Delete your account**: email us at the address below. We then delete, or anonymize, your account information, all items and categories synced to our servers (including deleted records), and your Data Linking authorization record. **If you use the same Yado account in Yado Asset (an account on our US servers), deleting it also deletes that account's data in Yado Asset. This cannot be undone, so export anything you want to keep first.** The data on your device is not affected; you can delete it yourself.
 - **Ask and complain**: contact us for an explanation of this policy or how we handle your data.
 
 For anything you can't do in the App, contact us using the details below. We will respond within **15 business days** after verifying your identity.
