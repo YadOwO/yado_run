@@ -11,10 +11,10 @@
 
 - **结构化数据（JSON-LD）**：`src/data/seo.ts`
   - 首页 / 关于页：`WebSite` + `ProfilePage` + `Person`（`sameAs` 关联 GitHub 与 `yado1225.top`）
-  - 作品页：`CollectionPage` + `ItemList`（仅列公开产品，不泄露未公开片单）
+  - 作品页：`CollectionPage` + `ItemList`（仅列公开产品，不泄露未公开的 App）
   - 产品页：`SoftwareApplication` + `BreadcrumbList`（含别名、系统要求、功能列表、FAQ 入口；上架填入 `appStoreId` 后自动带 `downloadUrl` 与 iOS Smart App Banner）
   - FAQ 页：`FAQPage` + `BreadcrumbList`
-- **双语 FAQ 与事实规格页**：`/works/<slug>/faq/` 与 `/zh/works/<slug>/faq/`（已覆盖 yadoA、yadoI、yadoV，并加入 `sitemap.xml` 与产品页底部的「上映信息」入口）
+- **双语 FAQ 与事实规格页**：`/works/<slug>/faq/` 与 `/zh/works/<slug>/faq/`（已覆盖 yadoA、yadoI、yadoV，并加入 `sitemap.xml` 与产品页底部的「下载」区块入口）
 - **AI 爬虫事实索引**：`/llms.txt`（精简目录）与 `/llms-full.txt`（全量双语事实 + FAQ）
 - **社交分享卡片（1200×630 PNG）**：`/og-image.png`（全站）及 `/og/{yadoa,yadoi,yadov}.png`（各产品专属），补全 Open Graph 与 Twitter Card meta
 
@@ -27,6 +27,15 @@
 构建后，产品页按钮、Smart App Banner、JSON-LD `downloadUrl`、`/llms.txt`、`/llms-full.txt` 与 `/api/series.json` 会全部自动同步。
 
 ---
+
+### 页面文案（2026-12-14 起）
+
+全站文案从「电影感」改成正常的产品说法，以搜索为目标：
+- **标题**：每页 `<title>` 写清这一页是什么，末尾接品牌（英文 `| Yado`，中文 `| 芽豆系列`）。产品页用 `seo.title`，和 App Store 名称、副标题同一批词（芽豆账本「AI 语音记账」、芽豆空间「私密相册 · 隐藏照片视频」）。
+- **一行定位** `kind`：产品名下面那一行（首页、作品章、产品页、常见问题页、llms.txt 都用它），让人和 AI 一眼知道这是什么 App。
+- **可见的定义句**：产品页规格表下面直接显示 `seo.description`（「芽豆账本是一款面向 iPhone 的……」），AI 引用时有一句完整的话可抄。
+- **首页 h1**：首屏是动画，h1 是一句读屏/搜索引擎读的「Yado，独立 iOS 开发者，和芽豆系列 iPhone App」。
+- **状态**：已上架 / 即将上架 / 开发中 / 规划中；不再用上映、拍摄中、片单这类词。
 
 ## 二、合入 `main` 上线后 10 分钟必做
 
@@ -46,7 +55,7 @@ ChatGPT、Perplexity、Google AI Overview、DeepSeek 推荐 App 时，**第三�
 ### 1. 统一实体命名（非常重要）
 全网发帖、目录提交、个人简介里保持一致写法，避免 AI 把同一产品拆成多个实体：
 - 芽豆账本：`Yado Asset` / `芽豆账本`（2026-12-10 由「芽豆资产」改名；App 桌面名、隐私政策已统一，App Store 名称随 1.1 提审一起改；旧名字留在结构化数据的 alternateNames 里）
-- 芽豆有物：`yado Items` / `芽豆有物`
+- 芽豆有物：`Yado Items` / `芽豆有物`（2026-12-14 起首字母大写，和 Yado Asset、Yado Vault 一致；旧写法 yado Items 留在 alternateNames 里）
 - 芽豆空间：`Yado Vault` / `芽豆空间`
 
 ### 2. 高权重第三方信源（按 GEO 权重排序）

@@ -1,6 +1,6 @@
 ---
 /**
- * 作品章：芽豆系列。标题卡 → 即将上映（主推产品）→ 片单（海报墙预留）→ 下一章 → 片尾。
+ * 作品章：芽豆系列。标题卡 → 主推产品 → 其余产品（海报墙）→ 下一页 → 页脚。
  * 产品页挂在 /works/<slug>/ 下面。
  */
 import Base from '@/layouts/Base.astro';
@@ -28,13 +28,13 @@ const site = Astro.site ?? new URL('https://my.yado1225.top');
 <Base
   lang={lang}
   path="/works/"
-  title={`${label} — ${t.site.title}`}
-  description={chapter.logline[lang]}
+  title={`${chapter.seoTitle[lang]} | ${t.site.title}`}
+  description={chapter.description[lang]}
   jsonLd={worksJsonLd(lang, site)}
   firstScene={`01 — ${label}`}
 >
   <TitleCard scene="01" label={label} cue={{ href: '#coming-soon', label: t.hero.scroll }}>
-    <p class="meta kicker" data-enter>// {t.chapters.chapter}{chapterNo('works')} — {label}</p>
+    <p class="meta kicker" data-enter>// {chapterNo('works')} — {label}</p>
     <h1 class="display title" data-enter-lines>
       <span class="mask-line"><span style="--i:1">{t.works.title}</span></span>
     </h1>

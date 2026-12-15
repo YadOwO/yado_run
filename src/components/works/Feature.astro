@@ -54,7 +54,7 @@ const link = product.page ? href(lang, productPath(product)) : undefined;
       </h2>
       <i class="accent-bar" aria-hidden="true"></i>
       <p class="meta case original" data-reveal style="--i:2">
-        {product.name[other]} · {product.platform} · {product.year}
+        {product.kind ? `${product.kind[lang]} · ${product.name[other]}` : `${product.name[other]} · ${product.platform}`}
       </p>
     </div>
 

@@ -30,14 +30,14 @@ const site = Astro.site ?? new URL('https://my.yado1225.top');
 <Base
   lang={lang}
   path="/about/"
-  title={`${label} — ${t.site.title}`}
-  description={chapter.logline[lang]}
+  title={`${chapter.seoTitle[lang]} | ${t.site.title}`}
+  description={chapter.description[lang]}
   jsonLd={aboutJsonLd(lang, site)}
   firstScene={`01 — ${label}`}
 >
   <!-- 01 标题卡：签名当片名，旁边是一张 CAD 铭牌式人物介绍卡 -->
   <TitleCard scene="01" label={label} cue={{ href: '#hobbies', label: t.hero.scroll }}>
-    <p class="meta kicker" data-enter>// {t.chapters.chapter}{chapterNo('about')} — {label}</p>
+    <p class="meta kicker" data-enter>// {chapterNo('about')} — {label}</p>
     <h1 class="name">
       <Signature draw hat="large" class="sig" />
     </h1>

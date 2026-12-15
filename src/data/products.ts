@@ -1,15 +1,18 @@
 import type { L10n, Lang } from '@/i18n';
 
 /**
- * 片单：芽豆系列的全部作品。
+ * 芽豆系列的全部产品。
  * 加一个产品 = 在 PRODUCTS 里加一条；状态一改，全站的标签、按钮、排序跟着变。
  */
 
-/** 产品阶段，对应影片的制作状态；数组顺序就是作品章概况里的显示顺序 */
+/**
+ * 产品阶段：已上架、即将上架、开发中、规划中；数组顺序就是作品章概况里的显示顺序。
+ * 键名（now-showing 这些）是早先按电影起的，/api/series.json 的消费方不读它，但改名要全站一起改，所以保留。
+ */
 export const STATUSES = ['now-showing', 'coming-soon', 'production', 'development'] as const;
 export type Status = (typeof STATUSES)[number];
 
-/** 已经对外的阶段（即将上映、已上映）：状态标签的圆点会呼吸，也只有这些会进各 App 的「更多芽豆产品」 */
+/** 已经对外的阶段（即将上架、已上架）：状态标签的圆点会呼吸，也只有这些会进各 App 的「更多芽豆产品」 */
 export const PUBLIC_STATUSES = ['coming-soon', 'now-showing'] as const satisfies readonly Status[];
 export type PublicStatus = (typeof PUBLIC_STATUSES)[number];
 export function isPublicStatus(status: Status): status is PublicStatus {
@@ -134,7 +137,12 @@ export interface ProductFaqItem {
  * 不改动产品主视觉里的精简文案，同时保证所有事实与法律文档、App Store 上架口径一致。
  */
 export interface ProductSeo {
-  /** 80~150 字的产品事实简介（用于 <meta name="description">、JSON-LD 与 llms.txt） */
+  /**
+   * 产品页的 <title>（后面会接上品牌）：产品名 + 别人会搜的类别词，和 App Store 名称、副标题用同一批词。
+   * 不写「最」「第一」这类绝对化用语，也不写竞品和商标。
+   */
+  title: L10n;
+  /** 80~150 字的产品事实简介（用于 <meta name="description">、JSON-LD 与 llms.txt，也写在产品页规格下面） */
   description: L10n;
   /** Schema.org SoftwareApplication.applicationCategory */
   category: 'FinanceApplication' | 'LifestyleApplication' | 'UtilitiesApplication';
@@ -156,8 +164,13 @@ export interface Product {
   accent: string;
   platform: string;
   year: number;
+  /**
+   * 一行定位：这是个什么 App，用别人会搜的类别词写（例如「AI 语音记账 · 多账户净资产」）。
+   * 写在产品名下面（首页、作品章、产品页、常见问题页），也用在 llms.txt 里区分各个 App。
+   */
+  kind?: L10n;
   logline?: L10n;
-  /** 首页“即将上映”位 */
+  /** 作品章第一个、首页第一个介绍的产品（主推） */
   featured?: boolean;
   /** 有了独立产品页才填 */
   page?: ProductPage;
@@ -180,7 +193,7 @@ export interface SeriesListing {
 
 /**
  * 海报墙是否公开。
- * false：作品章片单只显示“另有 N 部作品拍摄中”，有了产品页的作品露出海报，其余是空白海报位，不露片名。
+ * false：作品章只显示“还有 N 个 App 正在开发”，有了产品页的露出海报，其余是空白海报位，不露名字。
  */
 export const SLATE_PUBLIC = false;
 
@@ -201,6 +214,7 @@ export const PRODUCTS: Product[] = [
     year: 2026,
     featured: true,
     series: { appStoreId: '6835818369' },
+    kind: { en: 'AI expense tracker · Net worth', zh: 'AI 语音记账 · 多账户净资产' },
     logline: {
       en: "A ledger that listens. Say it once, and it's written down.",
       zh: '会听话的账本。说一句话，账就记好了。',
@@ -209,12 +223,12 @@ export const PRODUCTS: Product[] = [
       theme: { paper: '#101112', surface: '#1B1C1E', ink: '#F2EFE7', lines: 'hand' },
       format: { en: 'iPhone', zh: 'iPhone' },
       account: {
-        en: 'On-device first · one yado account across the series',
+        en: 'On-device first · one Yado account across the series',
         zh: '先在本机用 · 芽豆系列共用一个账号',
       },
       still: {
         kind: 'voice',
-        caption: { en: 'Still 01 — Voice entry', zh: '剧照 01 — 语音记账' },
+        caption: { en: 'Demo — Voice entry', zh: '演示 — 语音记账' },
         heard: { en: '“Lunch 32, taxi 28”', zh: '「午饭 32，打车 28」' },
         done: { en: '2 entries logged', zh: '已记 2 笔' },
         rows: [
@@ -224,29 +238,29 @@ export const PRODUCTS: Product[] = [
       },
       highlights: [
         {
-          title: { en: 'Say it once.', zh: '说一句，就记好。' },
+          title: { en: 'One sentence, several entries', zh: '一句话记好几笔' },
           body: {
-            en: '“Lunch 32, taxi 28.” One sentence becomes two entries. The AI writes them down; you only glance.',
-            zh: '「午饭 32，打车 28」，一句话记成两笔。AI 负责写，你只需要看一眼。',
+            en: 'Hold and say “Lunch 32, taxi 28”: the AI splits it into two entries, picks the categories and files them to the right account. You can also type, or snap a receipt.',
+            zh: '按住说「午饭 32，打车 28」，AI 拆成两笔，分好类，记到对应的账户。不方便说话时也可以打字，或者拍一张小票。',
           },
         },
         {
-          title: { en: 'The home screen is the ledger.', zh: '首页就是账本。' },
+          title: { en: 'The home screen is the ledger', zh: '首页就是账本' },
           body: {
             en: 'Open it and write. No menus, no hunting for a plus button.',
             zh: '打开就能记，不用找入口，也不用先填表。',
           },
         },
         {
-          title: { en: 'Built around accounts.', zh: '以账户为中心。' },
+          title: { en: 'Accounts and net worth', zh: '多账户和净资产' },
           body: {
-            en: "See what's left in every account first — and why each balance changed.",
-            zh: '先看每个账户还剩多少，每一笔余额变化都说得清楚。',
+            en: 'Cash, debit and credit cards, investments and debts each get their own account. The Accounts tab adds them up into your net worth, and every balance change can be traced to an entry.',
+            zh: '现金、储蓄卡、信用卡、投资、负债分开记，账户页自动汇总净资产。每个账户还剩多少、余额为什么变了，都查得到。',
           },
         },
       ],
       behind: {
-        title: { en: 'Paper and ink.', zh: '纸和墨。' },
+        title: { en: 'Drawn like a paper ledger', zh: '像一本纸质账簿' },
         body: {
           en: 'The interface is drawn like a ledger book. Ink lines write themselves in, a bean drops onto the page, and every tap carries a haptic beat timed to the motion.',
           zh: '界面画得像一本账簿：墨线自己写出来，一颗豆子落到纸上，每一次点击都配了与动作同拍的触感。',
@@ -254,6 +268,10 @@ export const PRODUCTS: Product[] = [
       },
     },
     seo: {
+      title: {
+        en: 'Yado Asset: AI Voice Expense Tracker for iPhone',
+        zh: `${YADOA_NAME.zh} - AI 语音记账 App，多账户净资产管理`,
+      },
       description: {
         en: 'Yado Asset is an iPhone ledger and net-worth tracker (iOS 18+). Record multiple entries in one sentence by voice, text, or receipt photos, manage accounts, subscriptions, recurring entries, and foreign currencies, with on-device storage first and optional cloud sync.',
         zh: `${YADOA_NAME.zh}（${YADOA_NAME.en}）是一款面向 iPhone（iOS 18+）的账户资产管理与 AI 语音记账 App。说一句话就能记成多笔账，支持拍照识小票、多账户净资产汇总、订阅管理、周期记账与外币记账；基础记账不登录也能用，数据默认存在本机，云同步默认关闭。`,
@@ -355,13 +373,14 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'yadoi',
     codename: 'yadoI',
-    name: { en: 'yado Items', zh: '芽豆有物' },
+    name: { en: 'Yado Items', zh: '芽豆有物' },
     status: 'coming-soon',
     accent: '#B9D9F0',
     platform: 'iOS 18+',
     year: 2026,
     series: {},
     testFlight: 'https://testflight.apple.com/join/1AgUyncp',
+    kind: { en: 'Belongings tracker · Cost per day', zh: '物品管理 · 日均成本' },
     logline: {
       en: 'Everything you own, in one place.',
       zh: '你拥有的，都记在这里。',
@@ -371,13 +390,13 @@ export const PRODUCTS: Product[] = [
       theme: { paper: '#06090C', surface: '#11171C', ink: '#EAF2F7', lines: 'fine' },
       format: { en: 'iPhone', zh: 'iPhone' },
       account: {
-        en: 'On-device first · one yado account across the series',
+        en: 'On-device first · one Yado account across the series',
         zh: '先在本机用 · 芽豆系列共用一个账号',
       },
       // 和 App 首次引导里的三件示例物品一样（yadoI Features/Onboarding/OnboardingDemoSteps.swift）
       still: {
         kind: 'items',
-        caption: { en: 'Still 01 — Sample items', zh: '剧照 01 — 示例物品' },
+        caption: { en: 'Demo — Sample items', zh: '演示 — 示例物品' },
         items: [
           { name: { en: 'Camera', zh: '相机' }, icon: 'camera', status: 'in-use', price: 6999, days: 428 },
           { name: { en: 'Headphones', zh: '耳机' }, icon: 'headphones', status: 'retired', price: 1899, days: 1096 },
@@ -393,21 +412,21 @@ export const PRODUCTS: Product[] = [
       },
       highlights: [
         {
-          title: { en: 'Add it now, fill it in later.', zh: '先记下，以后再补。' },
+          title: { en: 'Add it now, fill it in later', zh: '先记下，以后再补' },
           body: {
             en: 'Snap a photo or pick an icon to add an item. Price and dates can wait. Photos are cut out on the phone and turned into a sticker.',
             zh: '拍张照或选个图标就能记一件，价格、日期以后再补。照片在手机上抠出主体，做成一张贴纸。',
           },
         },
         {
-          title: { en: 'What it costs per day.', zh: '每天花多少，算给你看。' },
+          title: { en: 'Cost per day, worked out', zh: '自动算出每天花多少' },
           body: {
             en: 'The price divided by the days you have had it. Sold items subtract the sale price. Total spent and how many are still in use, all worked out for you.',
             zh: '买价除以用了多少天，就是每天花多少；卖掉的扣掉售价。购入总额、还在用的有几件，都替你算好。',
           },
         },
         {
-          title: { en: 'From bought to gone.', zh: '从买来到离开。' },
+          title: { en: 'In use, retired or sold', zh: '使用中、已退役、已售出' },
           body: {
             en: 'Every item is in use, retired or sold. The timeline lines them up by purchase date, and a reminder comes before a warranty runs out.',
             zh: '每件东西有三种状态：使用中、已退役、已售出。时间轴按购入日期排开，保修快到期会提前提醒。',
@@ -415,7 +434,7 @@ export const PRODUCTS: Product[] = [
         },
       ],
       behind: {
-        title: { en: 'Mystery boxes and skins.', zh: '盲盒和皮肤。' },
+        title: { en: 'Achievement boxes and skins', zh: '成就盲盒和皮肤' },
         body: {
           en: 'Each achievement brings a mystery box. Tear the seal sideways to open it: inside is a skin or a new display for Home. Glacier is the default skin, near-black with ice-blue accents, and it is the one this page is drawn in.',
           zh: '达成成就会收到一个盲盒，横着撕开封条才能拆开，里面是一套皮肤或首页的新展台。冰川是默认的那一套：近黑的底色，冰蓝的强调色，这一页用的就是它。',
@@ -423,12 +442,16 @@ export const PRODUCTS: Product[] = [
       },
     },
     seo: {
+      title: {
+        en: 'Yado Items: Belongings & Cost-per-Day Tracker for iPhone',
+        zh: '芽豆有物 - 物品管理与日均成本记录 App',
+      },
       description: {
-        en: 'yado Items is an iPhone personal inventory and cost-per-day tracker (iOS 18+). Catalog what you own with on-device photo cutout stickers, track cost per day, lifecycle statuses (in use, retired, sold), purchase timelines, and warranty reminders without signing in.',
-        zh: '芽豆有物（yado Items）是一款面向 iPhone（iOS 18+）的个人物品管理与日均成本计算 App。拍张照在本机自动抠图成贴纸，自动计算每件物品每天花多少，记录使用中、已退役、已售出全生命周期，并提供时间轴与保修到期提醒；不登录也能完整使用。',
+        en: 'Yado Items is an iPhone personal inventory and cost-per-day tracker (iOS 18+). Catalog what you own with on-device photo cutout stickers, track cost per day, lifecycle statuses (in use, retired, sold), purchase timelines, and warranty reminders without signing in.',
+        zh: '芽豆有物（Yado Items）是一款面向 iPhone（iOS 18+）的个人物品管理与日均成本计算 App。拍张照在本机自动抠图成贴纸，自动计算每件物品每天花多少，记录使用中、已退役、已售出全生命周期，并提供时间轴与保修到期提醒；不登录也能完整使用。',
       },
       category: 'LifestyleApplication',
-      alternateNames: ['yado Items', 'Yado Items', '芽豆有物', 'yadoI'],
+      alternateNames: ['Yado Items', 'yado Items', '芽豆有物', 'yadoI'],
       features: {
         en: [
           'Quick capture: add an item with a photo, emoji, or built-in icon and fill in price or dates later',
@@ -436,7 +459,7 @@ export const PRODUCTS: Product[] = [
           'Automatic cost-per-day calculation (purchase price minus sale price if sold, divided by days owned) plus total held value',
           'Full item lifecycle: in use, retired, and sold, organized on a purchase timeline',
           'Local warranty expiration reminders scheduled directly on iOS',
-          'Achievement mystery boxes unlocking themes and Home displays; optional yado account sync for text fields and full local export backup',
+          'Achievement mystery boxes unlocking themes and Home displays; optional Yado account sync for text fields and full local export backup',
         ],
         zh: [
           '先记下再补全：拍照、选表情或内置图标即可记录物品，价格和日期以后随时补充',
@@ -450,21 +473,21 @@ export const PRODUCTS: Product[] = [
       faqs: [
         {
           question: {
-            en: 'What is yado Items made for?',
-            zh: '芽豆有物（yado Items）是用来做什么的？',
+            en: 'What is Yado Items made for?',
+            zh: '芽豆有物（Yado Items）是用来做什么的？',
           },
           answer: {
-            en: 'yado Items is a personal belongings tracker for iPhone (iOS 18+). It helps you catalog cameras, headphones, gadgets, furniture, or anything you own, see what each item costs per day, follow items from purchase to retirement or resale, and get reminded before warranties expire.',
+            en: 'Yado Items is a personal belongings tracker for iPhone (iOS 18+). It helps you catalog cameras, headphones, gadgets, furniture, or anything you own, see what each item costs per day, follow items from purchase to retirement or resale, and get reminded before warranties expire.',
             zh: '芽豆有物是一款面向 iPhone（iOS 18+）的个人物品记录 App。它帮你把相机、耳机、数码设备或日常物件整理在一处，算清每件东西每天花多少，记录从买来到退役或卖出的全过程，并在保修快到期前提醒你。',
           },
         },
         {
           question: {
-            en: 'How does yado Items calculate cost per day?',
+            en: 'How does Yado Items calculate cost per day?',
             zh: '「每天花多少」是怎么算出来的？',
           },
           answer: {
-            en: 'For items in use or retired, yado Items divides the purchase price by the number of days you have owned it. For sold items, it subtracts the sale price first so you see the true net daily cost. Held items (in use and retired) are summed into your total held purchase value; sold items are excluded from the held total.',
+            en: 'For items in use or retired, Yado Items divides the purchase price by the number of days you have owned it. For sold items, it subtracts the sale price first so you see the true net daily cost. Held items (in use and retired) are summed into your total held purchase value; sold items are excluded from the held total.',
             zh: '使用中或已退役的物品，用购入价除以持有天数，就是每天的使用成本；已售出的物品会先扣掉卖出价再除以持有天数，算出真实净日均成本。在用和退役的物品会计入「持有购入总值」，已售出的不计入持有合计。',
           },
         },
@@ -480,11 +503,11 @@ export const PRODUCTS: Product[] = [
         },
         {
           question: {
-            en: 'Do I need an account to use yado Items?',
+            en: 'Do I need an account to use Yado Items?',
             zh: '需要注册登录账号吗？有没有广告或追踪？',
           },
           answer: {
-            en: 'No. Every feature—recording items, categories, statistics, timeline, achievements, skins, warranty reminders, and full backup export—works without signing in. Signing in with a yado account is optional and only needed to sync item records across devices. yado Items includes no ads, no third-party analytics, no crash-reporting SDKs, and no in-app purchases.',
+            en: 'No. Every feature—recording items, categories, statistics, timeline, achievements, skins, warranty reminders, and full backup export—works without signing in. Signing in with a Yado account is optional and only needed to sync item records across devices. Yado Items includes no ads, no third-party analytics, no crash-reporting SDKs, and no in-app purchases.',
             zh: '不需要。记录物品、分类、统计、时间轴、成就皮肤、保修提醒和导出备份全部可以不登录直接使用。登录芽豆账号只是为了在多台设备间同步物品文字记录。芽豆有物没有广告、没有第三方统计或追踪 SDK，目前也没有 App 内购买。',
           },
         },
@@ -494,17 +517,17 @@ export const PRODUCTS: Product[] = [
             zh: '保修提醒和换机备份怎么用？',
           },
           answer: {
-            en: 'When you add a warranty end date to an item, yado Items schedules a local iOS notification before it expires—nothing passes through a server. You can export a full backup file (including items, categories, photos, achievements, and skin settings) from the Profile tab at any time.',
+            en: 'When you add a warranty end date to an item, Yado Items schedules a local iOS notification before it expires—nothing passes through a server. You can export a full backup file (including items, categories, photos, achievements, and skin settings) from the Profile tab at any time.',
             zh: '只要给物品填上保修截止日期，App 就会在设备本地安排 iOS 通知提醒，不经过服务器。换手机或想存档时，可以在「我的」里随时导出包含物品、分类、照片、成就和皮肤设置的完整备份文件。',
           },
         },
         {
           question: {
-            en: 'How does yado Items connect with Yado Asset?',
+            en: 'How does Yado Items connect with Yado Asset?',
             zh: `芽豆有物和${YADOA_NAME.zh}有什么联动？`,
           },
           answer: {
-            en: 'If you use both apps with the same yado account (US server), you can optionally authorize data linkage inside Yado Asset so your held item valuation appears on the Yado Asset accounts screen and counts toward net worth. Linkage is off by default and only shares aggregate totals and item counts—never item names, photos, categories, or notes.',
+            en: 'If you use both apps with the same Yado account (US server), you can optionally authorize data linkage inside Yado Asset so your held item valuation appears on the Yado Asset accounts screen and counts toward net worth. Linkage is off by default and only shares aggregate totals and item counts—never item names, photos, categories, or notes.',
             zh: `如果你用同一个芽豆账号同时使用芽豆有物和${YADOA_NAME.zh}，可以在${YADOA_NAME.zh}的「数据联动」中主动授权，把你的持有物品估值显示在账户页并计入净资产。该功能默认关闭，授权后只读取购入价合计与件数，绝不读取物品名称、照片、分类或备注明细，且随时可取消授权。`,
           },
         },
@@ -522,6 +545,7 @@ export const PRODUCTS: Product[] = [
     platform: 'iOS 18+',
     year: 2026,
     series: { appStoreId: '6844404373' },
+    kind: { en: 'Private photo & video vault', zh: '加密私密相册 · 隐藏照片视频' },
     logline: {
       en: "A space only you can open. Not even your phone's passcode gets in.",
       zh: '只有你打得开的空间。锁屏密码也不行。',
@@ -538,7 +562,7 @@ export const PRODUCTS: Product[] = [
       // 和 App 首页的样子一样：三个空间，只有名字和张数（yadoV docs/ui/home-dark.png）
       still: {
         kind: 'vault',
-        caption: { en: 'Still 01 — Unlock', zh: '剧照 01 — 解锁' },
+        caption: { en: 'Demo — Unlock', zh: '演示 — 解锁' },
         prompt: { en: 'Enter Password', zh: '输入密码' },
         title: { en: 'Spaces', zh: '空间' },
         summary: { en: '3 spaces · Only on this iPhone', zh: '3 个空间 · 只在这台手机上' },
@@ -550,36 +574,36 @@ export const PRODUCTS: Product[] = [
       },
       highlights: [
         {
-          title: { en: "Your phone's passcode won't open it.", zh: '锁屏密码打不开。' },
+          title: { en: "Your phone's passcode won't open it", zh: '锁屏密码打不开' },
           body: {
             en: 'The Hidden album and locked apps open with the passcode. Yado Vault has a password of its own, and Face ID only works on top of it. Once inside, you see your spaces first, not your photos.',
             zh: '系统的「已隐藏」相簿、上了锁的 App，知道锁屏密码就能打开。芽豆空间有自己的密码，面容 ID 只是在它之上的方便。打开后先看到的是空间，不是照片。',
           },
         },
         {
-          title: { en: 'No account. No server of ours.', zh: '没有账号，不连我们的服务器。' },
+          title: { en: 'No account, no servers of ours', zh: '不用账号，不连我们的服务器' },
           body: {
             en: 'Photos and videos are encrypted on the phone, and iCloud, if you turn it on, only ever holds the encrypted copy. No sign-in, no ads, no data collected.',
             zh: '照片和视频在手机上加密存放；开了 iCloud，传上去的也只有密文。不登录、没有广告，也不收集任何数据。',
           },
         },
         {
-          title: { en: 'It never loses a photo.', zh: '一张照片都不会丢。' },
+          title: { en: 'Checked on import, restorable after delete', zh: '存进来先核对，删掉能恢复' },
           body: {
             en: 'Each import is read back and checked before it counts, and anything you delete goes to Recently Deleted first. Whatever is inside, you can always view and save back to Photos, paid or not.',
             zh: '每一张存进来都读回核对过才算数，删掉的先进最近删除。存进来的东西，付不付费都能看、都能存回系统相册。',
           },
         },
         {
-          title: { en: 'Or it can look like a wallpaper app.', zh: '门前也可以是一个壁纸 App。' },
+          title: { en: 'Disguise as a wallpaper app', zh: '伪装成壁纸 App' },
           body: {
-            en: 'Turn on Disguise and opening the app shows a wallpaper app that really works. Draw a shape only you know, or tap through your own sequence, and the door appears, with Face ID or your password still behind it.',
-            zh: '打开「伪装」，点开 App 先看到一个真能用的壁纸 App。画对只有你知道的形状，或按你定的顺序点几下，门才出现，门后还是面容 ID 或密码。',
+            en: 'With the Full Version, turn on Disguise and opening the app shows a wallpaper app that really works. Draw a shape only you know, or tap through your own sequence, and the door appears, with Face ID or your password still behind it.',
+            zh: '完整版可以打开「伪装」，点开 App 先看到一个真能用的壁纸 App。画对只有你知道的形状，或按你定的顺序点几下，门才出现，门后还是面容 ID 或密码。',
           },
         },
       ],
       behind: {
-        title: { en: 'Clay is only for what is yours.', zh: '陶土色只给属于你的。' },
+        title: { en: 'Paper, ink and a touch of clay', zh: '纸色、墨色和一点陶土色' },
         body: {
           en: 'The interface is paper and ink: fine lines, no shadows, no colored icons. Clay appears only in moments that are yours: the key in the icon, the dots as you type your password, the hand-drawn tick that says it is you. This page is drawn in its dark appearance.',
           zh: '界面只有纸色和墨色，靠细线分开，没有阴影，也没有彩色图标。陶土色只出现在属于你的时刻：图标里那把钥匙、输密码时亮起的点、认出是你的那一笔对勾。这一页用的就是它的深色外观。',
@@ -587,6 +611,10 @@ export const PRODUCTS: Product[] = [
       },
     },
     seo: {
+      title: {
+        en: 'Yado Vault: Private Photo & Video Vault for iPhone and iPad',
+        zh: '芽豆空间 - 加密私密相册，隐藏照片和视频',
+      },
       description: {
         en: 'Yado Vault is an encrypted private photo and video vault for iPhone and iPad (iOS 18+). Protected by its own password—not your phone passcode—with AES-256-GCM encryption via Apple CryptoKit, zero accounts or Yado servers, optional encrypted iCloud sync, and an optional working wallpaper app disguise.',
         zh: '芽豆空间（Yado Vault）是一款面向 iPhone 和 iPad（iOS 18+）的独立密码加密私密相册。手机锁屏密码打不开它，采用系统原生 AES-256-GCM 加密，无账号、无开发者服务器、无广告无追踪；可选加密同步至你自己的 iCloud，还支持伪装成真能用的壁纸 App。',
@@ -736,7 +764,7 @@ export function appStoreUrl(appStoreId: string): string {
 export const slateProducts = PRODUCTS.filter((p) => !p.featured);
 
 /**
- * 各 App「更多芽豆产品」里能看到的产品：打了 `series` 且已经对外（即将上映或已上映）。
+ * 各 App「更多芽豆产品」里能看到的产品：打了 `series` 且已经对外（即将上架或已上架）。
  * 还在开发的产品即使打了 `series` 也不下发，和 `SLATE_PUBLIC` 不露片名是同一个意思。
  */
 export const seriesProducts = PRODUCTS.filter(
@@ -749,10 +777,10 @@ export const productsWithFaq = PRODUCTS.filter(
   (p): p is Product & { page: ProductPage; seo: ProductSeo } => !!p.page && !!p.seo && p.seo.faqs.length > 0,
 );
 
-/** 首页正片里的作品：有产品页的一部一个镜头，主推在前，其余按片单顺序跟在后面 */
+/** 首页正片里的产品：有产品页的一个一个镜头，主推在前，其余按 PRODUCTS 的顺序跟在后面 */
 export const filmProducts = [...productsWithPage].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
-/** 产品页底部的「下一部」：片单顺序里排在后面、也有产品页的那一部；没有就是 undefined（链到片单的空白海报位） */
+/** 产品页底部的「下一个 App」：PRODUCTS 里排在后面、也有产品页的那一个；没有就是 undefined（链到作品章的空白海报位） */
 export function nextWithPage(product: Product): (Product & { page: ProductPage }) | undefined {
   const at = PRODUCTS.indexOf(product);
   return productsWithPage.find((p) => PRODUCTS.indexOf(p) > at);

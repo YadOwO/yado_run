@@ -1,11 +1,11 @@
 ---
-app: yado Items
+app: Yado Items
 title: Terms of Use
 updated: 2026-12-02
 effective: 2026-11-26
 ---
 
-Welcome to yado Items ("the App"). These Terms are an agreement between you and the developer and operator of the App, the independent developer **YU JUNJIE** ("we", "us").
+Welcome to Yado Items ("the App"). These Terms are an agreement between you and the developer and operator of the App, the independent developer **YU JUNJIE** ("we", "us").
 
 **Please read these Terms carefully, especially the parts in bold about limitations of liability and disputes.** By downloading, installing or using the App, you agree to these Terms and our Privacy Policy. If you don't agree, please don't use the App.
 
@@ -16,13 +16,13 @@ If you are under 18, please read these Terms with your parent or guardian and us
 The App helps you keep a record of the things you own:
 
 - **Core features**: items (photos, categories, purchase and sale details, status, notes, warranty dates), category management, statistics, timeline, achievements, themes, warranty reminders, and backup export and restore. Core features don't require an account, and your data stays on your device;
-- **Optional features**: when you sign in with a yado account, your items and categories sync across your devices, and you can let Yado Asset read the value of your items.
+- **Optional features**: when you sign in with a Yado account, your items and categories sync across your devices, and you can let Yado Asset read the value of your items.
 
 We may add, change or remove features. We will tell you in the App in advance about changes that significantly affect you.
 
 ## 2. Your account
 
-1. The App uses a yado account on our servers in the United States, which is the same account as a Yado Asset account on our US servers (Yado Asset accounts registered in mainland China can't sign in to the App; see the Privacy Policy). You can sign in with Apple, with a username and password, or with your email. Please provide true and lawful information and don't impersonate anyone.
+1. The App uses a Yado account on our servers in the United States, which is the same account as a Yado Asset account on our US servers (Yado Asset accounts registered in mainland China can't sign in to the App; see the Privacy Policy). You can sign in with Apple, with a username and password, or with your email. Please provide true and lawful information and don't impersonate anyone.
 2. **Keep your account and password safe. Anything done through your account is treated as done by you.** If you notice someone else using your account, contact us promptly.
 3. You can contact us to delete your account. See the Privacy Policy for what happens when you do.
 4. If you seriously breach these Terms (see section 3), we may restrict or stop your account's access to some or all features, telling you in advance and explaining why where possible. You can still export the data on your device.

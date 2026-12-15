@@ -27,10 +27,7 @@ const reservedNo = String(CHAPTERS.length + 1).padStart(2, '0');
           <a class="row" href={href(lang, chapterPath(c))}>
             <div class="text">
               <div>
-                <p class="meta no">
-                  {t.chapters.chapter}
-                  {chapterNo(c.slug)}
-                </p>
+                <p class="meta no">{chapterNo(c.slug)}</p>
                 <h2 class="display title">{c.title[lang]}</h2>
               </div>
               <div class="body">
@@ -53,10 +50,7 @@ const reservedNo = String(CHAPTERS.length + 1).padStart(2, '0');
       RESERVE_NEXT_CHAPTER && (
         <li class="item item--reserved" data-reveal style={`--i:${CHAPTERS.length}`}>
           <div class="slim">
-            <span class="meta no">
-              {t.chapters.chapter}
-              {reservedNo}
-            </span>
+            <span class="meta no">{reservedNo}</span>
             <span class="display slim__title">{t.chapters.reservedTitle}</span>
             <span class="slim__note">{t.chapters.reservedNote}</span>
             <span class="meta tag">{t.chapters.reserved}</span>

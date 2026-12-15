@@ -1,5 +1,5 @@
 ---
-app: yado Items
+app: Yado Items
 title: Third-Party Sharing List
 updated: 2026-12-14
 effective: 2026-11-26
@@ -24,7 +24,7 @@ Photo cutout, framing and recognition in the App use the image recognition built
 | Provider | Operator | Purpose | Information | Location |
 | --- | --- | --- | --- | --- |
 | Tencent Cloud (servers) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | Running our servers, database and sign-in service | Account information, synced items and categories, Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
-| Tencent Cloud Object Storage (profile photos) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | Stores the profile photo you set in Yado Asset for the same yado account; this App only reads it to display it | Profile photo | California (Silicon Valley), United States |
+| Tencent Cloud Object Storage (profile photos) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | Stores the profile photo you set in Yado Asset for the same Yado account; this App only reads it to display it | Profile photo | California (Silicon Valley), United States |
 | Alibaba Cloud DirectMail | Alibaba Cloud Computing Co., Ltd. | Sending verification-code emails for signing in, signing up and resetting your password | Your email address, the verification code | China |
 
 Daily backups are kept on the server itself in the United States and on our own devices in the United States, and are not given to any other third party. These cloud providers supply infrastructure on our instructions and do not use your information for their own purposes. Item photos are not uploaded, so they are not included.
@@ -42,16 +42,16 @@ These libraries are all open-source software that runs only on your device and *
 
 The App has **no** analytics, crash-reporting, advertising or push notification SDKs.
 
-## 4. Between yado apps
+## 4. Between Yado apps
 
-yado Items and Yado Asset are developed and operated by the same developer, and a Yado Asset account on our US servers is the same yado account as in the App, so data moving between them is **not provided to a third party**. We still list it here so you know what moves between the two apps.
+Yado Items and Yado Asset are developed and operated by the same developer, and a Yado Asset account on our US servers is the same Yado account as in the App, so data moving between them is **not provided to a third party**. We still list it here so you know what moves between the two apps.
 
 | Read by | Information read | Purpose | How to stop it |
 | --- | --- | --- | --- |
 | Yado Asset | Total purchase price of in-use items and of retired items, and item counts (with and without a purchase price) | Showing item value on Yado Asset's Accounts screen and, if you choose, counting it in your net worth | Revoke under Profile → Data Linking in Yado Asset |
 
-- Yado Asset reads these totals through the yado shared service only after you **authorize it** under Profile → Data Linking in Yado Asset; without authorization, nothing is read;
+- Yado Asset reads these totals through the Yado shared service only after you **authorize it** under Profile → Data Linking in Yado Asset; without authorization, nothing is read;
 - It **does not read** item names, photos, categories, notes or other details;
 - You can revoke the authorization at any time in the same place, after which nothing more is read;
 - Yado Asset accounts on our Guangzhou servers (App Store region mainland China when you signed in or signed up) can't use Data Linking for now;
-- The two apps share one yado account, so the nickname and profile photo you set in Yado Asset appear on the profile pages of both apps; this is not Data Linking and needs no authorization.
+- The two apps share one Yado account, so the nickname and profile photo you set in Yado Asset appear on the profile pages of both apps; this is not Data Linking and needs no authorization.
