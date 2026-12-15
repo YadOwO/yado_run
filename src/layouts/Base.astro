@@ -70,7 +70,7 @@ const themeStyle = theme ? themeVars(theme) : undefined;
     <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).href} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={t.site.title} />
+    <meta property="og:site_name" content={t.site.name} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={ogAltLocale} />
     <meta property="og:url" content={canonical} />
@@ -121,7 +121,7 @@ const themeStyle = theme ? themeVars(theme) : undefined;
           }, true);
         }
 
-        // 节日（data/season.ts）：按访客的当前时间，在时间窗里才标上，雪和片尾的问候只认这个标记
+        // 节日（data/season.ts）：按访客的当前时间，在时间窗里才标上，雪和页脚的问候只认这个标记
         var now = Date.now();
         if (season && now >= season.from && now < season.until) d.dataset.season = season.id;
 

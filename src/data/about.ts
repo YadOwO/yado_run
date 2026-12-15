@@ -10,7 +10,7 @@ import vinyl from '@/assets/hobbies/vinyl.svg';
  */
 
 export const profile = {
-  identity: { en: 'Indie developer', zh: '独立开发' } as L10n,
+  identity: { en: 'Indie iOS developer', zh: '独立 iOS 开发' } as L10n,
   /** 「在做」一栏，链到作品章 */
   making: { en: 'The Yado series', zh: '芽豆系列' } as L10n,
   /** 首页正片「人物」镜头：几行大字（一行一个元素）和底下一句补充，说的是上面这几栏同样的事实 */
@@ -19,8 +19,8 @@ export const profile = {
     zh: ['我是 Yado，', '做独立开发。'],
   } as Record<keyof L10n, string[]>,
   summary: {
-    en: 'Working independently on the Yado series, one quiet app at a time.',
-    zh: '专注独立开发，正在持续打磨芽豆系列。',
+    en: 'Currently making the Yado series: iOS apps for bookkeeping, private photos and the things you own.',
+    zh: '目前在做芽豆系列：记账、私密相册和物品管理的 iOS App。',
   } as L10n,
 };
 

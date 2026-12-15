@@ -1,10 +1,10 @@
 ---
 /**
  * 产品页模版：每部作品同一套结构。
- * 主视觉 → 规格 → 剧照与看点 → 幕后 → 上映信息 → 下一部 → 片尾
+ * 概览 → 规格和简介 → 演示与功能 → 设计 → 下载 → 下一个 App → 页脚
  * 有剧照时，第一个看点和剧照是一场钉住的戏：画面停住，剧照跟着滚动把这个动作演一遍；其余看点照常列在下面。
  * 产品有自己的世界（page.theme）时，整页换成产品 App 深色外观的样子：App 的底色和墨色、系统衬线，线条照 App 的画法（手绘或直细线）。
- * 底部的「下一部」指向片单里下一部有产品页的作品，没有就指向片单。
+ * 底部的「下一个 App」指向 PRODUCTS 里下一个有产品页的，没有就指向作品章的海报墙。
  */
 import Base from '@/layouts/Base.astro';
 import Credits from '@/components/Credits.astro';
@@ -72,7 +72,7 @@ const specs = [
 <Base
   lang={lang}
   path={productPath(product)}
-  title={`${product.name[lang]} — ${t.site.title}`}
+  title={`${product.seo?.title[lang] ?? product.name[lang]} | ${t.site.title}`}
   description={product.seo?.description[lang] ?? product.logline?.[lang]}
   ogImage={productOgImage(product)}
   ogImageAlt={`${product.name[lang]} — ${product.logline?.[lang] ?? ''}`}
@@ -82,7 +82,7 @@ const specs = [
   theme={theme}
 >
   <div class:list={['product', { 'product--app': !!theme, 'product--hand': hand }]} style={`--accent:${product.accent}`}>
-    <!-- 01 主视觉 -->
+    <!-- 01 概览：App 图标 + 名字 + 一行定位 -->
     <section class="hero" data-scene="01" data-scene-label={t.scenes.keyArt} data-scene-accent={product.accent}>
       <KeyArt product={product} variant="full" />
       <div class="scrim" aria-hidden="true"></div>
@@ -99,7 +99,7 @@ const specs = [
             <i class="fine-title-rule" aria-hidden="true" data-enter style="--i:1" />
           )}
           <p class="meta case" data-enter style="--i:2">
-            {t.product.originalTitle} {product.name[other]} // {product.codename}
+            {product.kind && `${product.kind[lang]} // `}{product.name[other]}
           </p>
         </div>
         <div class="hero__side">
@@ -119,7 +119,7 @@ const specs = [
       </div>
     </section>
 
-    <!-- 02 规格：像影片的技术参数表 -->
+    <!-- 02 规格 + 一段简介：这个 App 是什么、能做什么，搜索引擎和 AI 引用的就是这一段 -->
     <section class="specs" data-scene="02" data-scene-label={t.scenes.specs} data-scene-accent={product.accent}>
       <InkRule hand={hand} heavy seed={`${product.slug}-specs`} />
       <dl>
@@ -132,9 +132,10 @@ const specs = [
           ))
         }
       </dl>
+      {product.seo && <p class="lede specs__about" data-reveal>{product.seo.description[lang]}</p>}
     </section>
 
-    <!-- 03 剧照与看点 -->
+    <!-- 03 演示与功能 -->
     <section class="highlights" data-scene="03" data-scene-label={t.scenes.highlights} data-scene-accent={product.accent}>
       {
         page.still && staged && (
@@ -181,7 +182,7 @@ const specs = [
       </div>
     </section>
 
-    <!-- 04 幕后 -->
+    <!-- 04 设计 -->
     <section class="behind" data-scene="04" data-scene-label={t.scenes.behind} data-scene-accent={product.accent}>
       <p class="meta behind__kicker" data-reveal>// {t.product.behind}</p>
       <h2 class="display behind__title" data-reveal-lines>
@@ -190,7 +191,7 @@ const specs = [
       <p class="lede behind__body" data-reveal style="--i:2">{page.behind.body[lang]}</p>
     </section>
 
-    <!-- 05 上映信息 + 下一部 -->
+    <!-- 05 下载与支持 + 下一个 App -->
     <section class="release" data-scene="05" data-scene-label={t.scenes.release} data-scene-accent={product.accent}>
       <InkRule hand={hand} heavy seed={`${product.slug}-release`} class="release__rule" />
       <div class="release__main">
@@ -349,6 +350,12 @@ const specs = [
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 2fr);
     border-bottom: 1px solid var(--line);
+  }
+
+  .specs__about {
+    max-width: 52em;
+    margin-top: clamp(28px, 5svh, 48px);
+    color: var(--ink-2);
   }
 
   .spec {

@@ -18,7 +18,7 @@ const { lang, slug, scene } = Astro.props;
 const t = strings[lang];
 const next = nextChapter(slug);
 const link = next ? href(lang, chapterPath(next)) : href(lang, '/');
-const kicker = next ? `${t.chapters.next} // ${t.chapters.chapter}${chapterNo(next.slug)}` : t.chapters.back;
+const kicker = next ? `${t.chapters.next} // ${chapterNo(next.slug)}` : t.chapters.back;
 const title = next ? next.title[lang] : t.hud.prologue;
 ---
 

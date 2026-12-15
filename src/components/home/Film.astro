@@ -184,7 +184,7 @@ const markers = scenes.map((scene, i) => {
 
     <!-- 01 首屏：开场五幕动态图形收束后直接常驻为首页第一屏 -->
     <div class="shot shot--monolith">
-      <h1 class="sr-only">{t.site.title} — {t.opening.credit}</h1>
+      <h1 class="sr-only">{t.site.h1}</h1>
       <Opening lang={lang} />
       <p class="cue meta" aria-hidden="true" data-scrub="out" style={at(0, 5)}>
         <span>{t.hero.scroll}<i></i></span>
@@ -196,7 +196,7 @@ const markers = scenes.map((scene, i) => {
       <div class="subject">
         <div class="person-head">
           <p class="meta person-kicker" data-scrub="fade" style={at(10, 18)}>
-            // {t.chapters.chapter}{chapterNo('about')} — {about.title[lang]}
+            // {chapterNo('about')} — {about.title[lang]}
           </p>
           <h2 class="display intro">
             {
@@ -228,9 +228,7 @@ const markers = scenes.map((scene, i) => {
         </ul>
         <div class="side" data-scrub="rise" style={at(24, 34)}>
           <p class="lede">{profile.summary[lang]}</p>
-          <Cta href={href(lang, chapterPath(about))}>
-            {t.chapters.chapter}{chapterNo('about')} — {about.title[lang]}
-          </Cta>
+          <Cta href={href(lang, chapterPath(about))}>{about.cta[lang]}</Cta>
         </div>
       </div>
     </div>
@@ -242,14 +240,12 @@ const markers = scenes.map((scene, i) => {
       </div>
       <div class="text">
         <div class="titles" data-scrub="rise" style={lineup.titles}>
-          <p class="meta card-kicker">// {t.chapters.chapter}{chapterNo('works')} — {works.title[lang]}</p>
+          <p class="meta card-kicker">// {chapterNo('works')} — {works.title[lang]}</p>
           <h2 class="display name">{t.works.title}</h2>
         </div>
         <div class="side" data-scrub="rise" style={lineup.side}>
           <p class="lede">{t.reel.lede}</p>
-          <Cta href={href(lang, chapterPath(works))}>
-            {t.chapters.chapter}{chapterNo('works')} — {works.title[lang]}
-          </Cta>
+          <Cta href={href(lang, chapterPath(works))}>{works.cta[lang]}</Cta>
         </div>
       </div>
     </div>
@@ -305,7 +301,7 @@ const markers = scenes.map((scene, i) => {
                   <i class="fine-rule" aria-hidden="true" data-scrub="wipe" style={w.at(66, 78)} />
                 )}
                 <p class="meta case">
-                  {w.product.name[other]} · {w.product.platform}
+                  {w.product.kind ? `${w.product.kind[lang]} · ${w.product.name[other]}` : `${w.product.name[other]} · ${w.product.platform}`}
                 </p>
               </div>
               <div class="side" data-scrub="rise" style={w.at(66, 76)}>
@@ -313,7 +309,7 @@ const markers = scenes.map((scene, i) => {
                 <p class="links">
                   <Cta href={w.link}>{t.feature.enter}</Cta>
                   <Cta quiet href={href(lang, chapterPath(works))}>
-                    {t.chapters.chapter}{chapterNo('works')} — {works.title[lang]}
+                    {works.cta[lang]}
                   </Cta>
                 </p>
               </div>
@@ -345,9 +341,7 @@ const markers = scenes.map((scene, i) => {
         </div>
         <div class="side" data-scrub="rise" style={encore.side}>
           {upcoming.length > 0 && <p class="lede">{t.slate.note}</p>}
-          <Cta href={href(lang, chapterPath(works))}>
-            {t.chapters.chapter}{chapterNo('works')} — {works.title[lang]}
-          </Cta>
+          <Cta href={href(lang, chapterPath(works))}>{works.cta[lang]}</Cta>
         </div>
       </div>
     </div>

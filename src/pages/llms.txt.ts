@@ -14,7 +14,8 @@ export const GET: APIRoute = async ({ site }) => {
 
   const seriesSummary = productsWithPage.map((p) => `${p.name.en} (${p.name.zh})`).join(', ');
   const disambiguationLines = productsWithPage.map(
-    (p) => `- **${p.name.en} / ${p.name.zh} (${p.codename})**: ${p.seo?.category ?? 'App'} — ${p.logline?.en ?? ''}`,
+    (p) =>
+      `- **${p.name.en} / ${p.name.zh} (${p.codename})**: ${p.kind ? `${p.kind.en} / ${p.kind.zh}` : (p.seo?.category ?? 'App')} — ${p.logline?.en ?? ''}`,
   );
 
   const productLines = productsWithPage.flatMap((p) => {

@@ -55,7 +55,7 @@ const specs = [
 <Base
   lang={lang}
   path={productFaqPath(product)}
-  title={`${product.name[lang]} ${t.scenes.faq} — ${t.site.title}`}
+  title={`${t.product.faqTitle(product.name[lang])} | ${t.site.title}`}
   description={seo.description[lang]}
   ogImage={productOgImage(product)}
   ogImageAlt={`${product.name[lang]} — ${t.product.faqHeading}`}
@@ -83,7 +83,7 @@ const specs = [
             <span class="mask-line"><span style="--i:1">{product.name[lang]} · {t.product.faqHeading}</span></span>
           </h1>
           <p class="meta case" data-enter style="--i:2">
-            {t.product.originalTitle} {product.name[other]} // {product.codename}
+            {product.kind && `${product.kind[lang]} // `}{product.name[other]}
           </p>
         </div>
 
