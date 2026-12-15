@@ -5,13 +5,23 @@
  * 书写动画照搬 yadoI 启动动画（yadoI/BrandAssets/yadoI.json）前半段只有 logo 的部分：
  * 同样的笔顺、时长和缓动，Lottie 的 trim path 换成 stroke-dashoffset。
  */
+import SantaHat from './season/SantaHat.astro';
+import { hats, seasonShipped } from '@/data/season';
+
 interface Props {
   draw?: boolean | 'inview';
   class?: string;
   label?: string;
+  /**
+   * 节日戴圣诞帽（data/season.ts）：small 是左上角那种小签名，帽子相对大一点；large 是整屏的大签名。
+   * 写出来的签名等写完再落下来，不写的一直戴着。
+   */
+  hat?: 'small' | 'large';
 }
 
-const { draw = false, class: className, label = 'Yado' } = Astro.props;
+const { draw = false, class: className, label = 'Yado', hat } = Astro.props;
+const hatAt = hat && seasonShipped ? hats[hat === 'large' ? 'signatureLarge' : 'signature'] : undefined;
+const hatEnter = draw === true ? 'load' : draw === 'inview' ? 'inview' : undefined;
 
 /**
  * 笔顺（Lottie 60fps 的帧换成秒）：
@@ -54,6 +64,7 @@ const strokes = [
   data-inview={draw === 'inview' ? '' : undefined}
 >
   {strokes.map((s) => <path d={s.d} pathLength="1" style={`--d:${s.delay}s;--t:${s.dur}s;--e:${s.ease}`} />)}
+  {hatAt && <SantaHat at={hatAt} enter={hatEnter} />}
 </svg>
 
 <style>
@@ -61,6 +72,11 @@ const strokes = [
     width: 100%;
     height: auto;
     overflow: visible;
+  }
+
+  .signature {
+    /* 圣诞帽在最后一笔写完后落下来（全程 2s） */
+    --hat-delay: calc(var(--sig-start, 0s) + 2.1s * var(--sig-scale, 1));
   }
 
   path {

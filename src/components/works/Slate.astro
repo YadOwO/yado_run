@@ -7,6 +7,8 @@
 import Cta from '@/components/Cta.astro';
 import KeyArt from '@/components/KeyArt.astro';
 import StatusChip from '@/components/StatusChip.astro';
+import GiftRibbon from '@/components/season/GiftRibbon.astro';
+import { seasonShipped } from '@/data/season';
 import { isPublicStatus, productPath, slateProducts, themeVars } from '@/data/products';
 import { href, strings, type Lang } from '@/i18n';
 
@@ -67,6 +69,8 @@ const headingLines = t.slate.count(inProduction);
               </a>
             ) : (
               <div class="poster poster--reserved">
+                {/* 节日：还没公开的作品系上礼物丝带（data/season.ts） */}
+                {seasonShipped && <GiftRibbon />}
                 <span class="meta no">NO.{pad(i + 2)} // TBA</span>
                 <i class="crosshair" aria-hidden="true">+</i>
                 <span class="untitled display">{t.slate.untitled}</span>

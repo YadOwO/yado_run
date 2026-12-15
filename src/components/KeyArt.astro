@@ -8,7 +8,9 @@
  * 海报也画成 App 图标，它放大成首屏时才是同一帧；海报所在的那一块要自己带上 data-theme 和产品的底色、墨色（见 works/Slate）。
  */
 import type { Product } from '@/data/products';
+import { hats, seasonShipped } from '@/data/season';
 import { markInstance, productMarks } from './productMarks';
+import SantaHat from './season/SantaHat.astro';
 
 interface Props {
   product: Product;
@@ -22,6 +24,8 @@ const mark = productMarks[product.slug];
 /** 同一页可能出现两次同一个标志（首页正片和目录缩略），遮罩和渐变的 id 带上用途才不会串 */
 const maskId = `wipe-${product.slug}-${variant}`;
 const art = mark && markInstance(mark, `${product.slug}-${variant}`);
+/** 节日的圣诞帽（data/season.ts） */
+const hat = seasonShipped ? hats[product.slug] : undefined;
 ---
 
 <div
@@ -52,6 +56,7 @@ const art = mark && markInstance(mark, `${product.slug}-${variant}`);
           {art.paths.map((p, i) => (
             <path d={p.d} fill={p.fill} mask={i === art.paths.length - 1 ? `url(#${maskId})` : undefined} />
           ))}
+          {hat && <SantaHat at={hat} enter="inview" />}
         </svg>
       ) : (
         <span class="mark__fallback display">{product.codename}</span>
@@ -140,6 +145,8 @@ const art = mark && markInstance(mark, `${product.slug}-${variant}`);
   .mark svg {
     height: 52%;
     width: auto;
+    /* 节日的圣诞帽会伸出标志的边 */
+    overflow: visible;
     filter: drop-shadow(0 28px 48px rgb(0 0 0 / 0.55));
     transition: transform 1.4s var(--ease-film);
   }

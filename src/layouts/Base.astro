@@ -11,7 +11,9 @@ import serifWoff2 from '@fontsource/instrument-serif/files/instrument-serif-lati
 import monoWoff2 from '@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2?url';
 
 import Hud from '@/components/Hud.astro';
+import Snow from '@/components/season/Snow.astro';
 import { themeVars, type ProductTheme } from '@/data/products';
+import { seasonWindow as season } from '@/data/season';
 import { href, htmlLang, strings, type Lang } from '@/i18n';
 
 interface Props {
@@ -96,8 +98,8 @@ const themeStyle = theme ? themeVars(theme) : undefined;
     {!theme && <link rel="preload" href={serifWoff2} as="font" type="font/woff2" crossorigin />}
     <link rel="preload" href={monoWoff2} as="font" type="font/woff2" crossorigin />
 
-    <!-- 在首帧之前决定三件事：片头放不放（每个会话一次；带锚点、减少动态效果、非首页都跳过），返回按钮显不显示，这一页是不是退回来的 -->
-    <script is:inline define:vars={{ opening }}>
+    <!-- 在首帧之前决定四件事：片头放不放（每个会话一次；带锚点、减少动态效果、非首页都跳过），返回按钮显不显示，这一页是不是退回来的，现在是不是节日 -->
+    <script is:inline define:vars={{ opening, season }}>
       (function () {
         var d = document.documentElement;
         d.classList.remove('no-js');
@@ -118,6 +120,10 @@ const themeStyle = theme ? themeVars(theme) : undefined;
             if (t && t.tagName === 'SCRIPT' && d.dataset.opening === 'active') d.dataset.opening = 'skip';
           }, true);
         }
+
+        // 节日（data/season.ts）：按访客的当前时间，在时间窗里才标上，雪和片尾的问候只认这个标记
+        var now = Date.now();
+        if (season && now >= season.from && now < season.until) d.dataset.season = season.id;
 
         // 返回按钮：这个标签页里，前面有本站的另一个页面才显示（直接打开的页面没有可回的地方）。
         // 同一页的另一种语言、同一页的锚点不算「上一页」，跳过去找再前面的；要回到的那一条记在 <html> 上。
@@ -171,6 +177,7 @@ const themeStyle = theme ? themeVars(theme) : undefined;
     </main>
     <slot name="footer" />
 
+    {season && <Snow />}
     <div class="vignette" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
 

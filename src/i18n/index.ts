@@ -153,6 +153,8 @@ const en = {
     ],
     contact: 'Contact',
     tbc: 'To be continued.',
+    /** 节日期间片尾多的一句问候（见 data/season.ts） */
+    season: 'Merry Christmas & Happy New Year',
   },
   legal: {
     updated: 'Last updated: ',
@@ -290,6 +292,7 @@ const zh: typeof en = {
     ],
     contact: '联系',
     tbc: '未完待续。',
+    season: '圣诞快乐 · 新年快乐',
   },
   legal: {
     updated: '更新日期：',
