@@ -14,7 +14,9 @@ Node version is pinned in `.node-version` (26) and managed with fnm; pnpm is ins
 
 No test runner is configured. `astro check` is not set up: @astrojs/check 0.9 crashes with Astro 7 (and does not support TypeScript 7).
 
-**Deployment:** Vercel's Git integration deploys every push to `main` to production (other branches get preview deploys). There is no GitHub Actions deploy workflow and no tags are needed (`vercel.json` declares the Astro framework).
+**Deployment:** Vercel's Git integration deploys every push to `main` to production (other branches get preview deploys). There is no GitHub Actions deploy workflow and no tags are needed (`vercel.json` declares the Astro framework and `trailingSlash: true`, which 308-redirects `/about` to `/about/`; paths with a file extension are left alone).
+
+**IndexNow:** after each successful production deployment, the GitHub Action `.github/workflows/indexnow.yml` runs `scripts/ping-indexnow.mjs`, which pushes every URL in the live sitemap to IndexNow (Bing, also used by ChatGPT search). It is triggered by the `deployment_status` event Vercel sends, and only runs for environment `Production` with state `success` (preview deploys are skipped). To run it by hand: `node scripts/ping-indexnow.mjs` locally, or "Run workflow" on the IndexNow action in GitHub. The script checks that the live key file (`public/<key>.txt`) matches before pushing; don't remove that file.
 
 ## Architecture
 
@@ -30,7 +32,7 @@ src/
   data/products.ts     # every Yado product; status drives labels everywhere; product pages live at /works/<slug>/
   layouts/Base.astro   # head, fonts, HUD, opening flag, the one script
   views/               # HomeView, AboutView, WorksView, ProductView — shared by en and zh pages
-  pages/               # thin wrappers for en and zh/, plus sitemap.xml.ts (generated at build)
+  pages/               # thin wrappers for en and zh/, plus sitemap.xml.ts (generated at build) and 404.astro (one bilingual page, `noindex`, no language switch)
   components/          # TitleCard, Hud, Cta, ChapterStill, NextChapter, KeyArt, Signature, Opening, Credits, productMarks.ts, home/*, works/*, product/*
   components/ink/      # hand-drawn strokes ported from the yadoA app (rule, box, blob, tick), generated as SVG paths at build time
 ```

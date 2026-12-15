@@ -85,6 +85,13 @@ const en = {
     next: 'Next',
     back: 'Back to home',
   },
+  /** 404 页：只有一页，英文和中文写在一起（各自一栏） */
+  notFound: {
+    title: 'Page not found',
+    lede: 'This address has no page. It may be mistyped, or the page has moved.',
+    home: 'Home',
+    works: 'All apps',
+  },
   about: {
     labels: { identity: 'Identity', making: 'Making', contact: 'Contact' },
     still: 'Hobby',
@@ -148,6 +155,8 @@ const en = {
     testFlightStatus: 'TestFlight beta',
     testFlightNote: 'Open the link on your iPhone. You will need the TestFlight app from the App Store.',
     next: 'Next app',
+    /** 产品图标的读屏名（KeyArt）：`Yado Asset app icon` */
+    iconLabel: (name: string) => `${name} app icon`,
     nextTba: 'More apps in development',
   },
   /** 产品页演示「示例物品」（芽豆有物）里的字，和 App 里的说法一致 */
@@ -233,6 +242,12 @@ const zh: typeof en = {
     next: '下一页',
     back: '回到首页',
   },
+  notFound: {
+    title: '找不到这个页面',
+    lede: '这个地址没有页面，可能是输错了，或者页面换了位置。',
+    home: '首页',
+    works: '全部作品',
+  },
   about: {
     labels: { identity: '身份', making: '在做', contact: '联系' },
     still: '爱好',
@@ -293,6 +308,7 @@ const zh: typeof en = {
     testFlightStatus: 'TestFlight 测试中',
     testFlightNote: '在 iPhone 上打开链接，需要先从 App Store 装好 TestFlight。',
     next: '下一个 App',
+    iconLabel: (name: string) => `${name} App 图标`,
     nextTba: '更多 App 开发中',
   },
   itemsStill: {

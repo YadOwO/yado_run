@@ -40,7 +40,9 @@
 ## 二、合入 `main` 上线后 10 分钟必做
 
 1. **Google Search Console**：添加属性 `https://my.yado1225.top`（建议用 DNS TXT 验证整个 `yado1225.top` 域属性，一次覆盖根域和子域），提交 `https://my.yado1225.top/sitemap.xml`。
-2. **Bing Webmaster Tools（关键：ChatGPT Search 直接吃 Bing 索引）**：导入 GSC 或直接验证，提交 `https://my.yado1225.top/sitemap.xml`；同时开启 IndexNow（可选）。
+2. **Bing Webmaster Tools（关键：ChatGPT Search 直接吃 Bing 索引）**：导入 GSC 或直接验证，提交 `https://my.yado1225.top/sitemap.xml`。
+   - **IndexNow 已自动推送**：每次 Vercel 生产部署成功，GitHub Action `IndexNow`（`.github/workflows/indexnow.yml`）会运行 `scripts/ping-indexnow.mjs`，把线上 sitemap 里的全部 URL 推给 IndexNow。只在 `deployment_status` 事件的 environment 为 `Production`、state 为 `success` 时执行，预览部署不触发。脚本推送前会先校验线上 key 文件 `/6c3ed800b72aa5c12a7522f0d13707c3.txt`，不要删掉 `public/` 里的这个文件。
+   - **需要手动推送时**：本地执行 `node scripts/ping-indexnow.mjs`（Node 18 以上，无需安装依赖），或在 GitHub 仓库的 Actions → IndexNow → Run workflow 手动运行。运行结果看 Action 日志里的 `IndexNow 响应: HTTP 200/202`。
 3. **上线抽检**：
    - Rich Results Test 跑一遍 `/works/yadoa/` 和 `/works/yadoa/faq/`，确认 `SoftwareApplication` 和 `FAQPage` 无报错；
    - 访问 `https://my.yado1225.top/llms.txt` 和 `/llms-full.txt`，确认返回 `200`；

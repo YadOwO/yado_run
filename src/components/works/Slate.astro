@@ -57,8 +57,8 @@ const headingLines = t.slate.count(inProduction);
                 data-theme={product.page.theme ? 'app' : undefined}
                 style={`--accent:${product.accent};${product.page.theme ? themeVars(product.page.theme) : ''}`}
               >
-                <KeyArt product={product} variant="poster" />
-                <span class="meta case no">NO.{pad(i + 2)} // {product.codename}</span>
+                <KeyArt lang={lang} product={product} variant="poster" />
+                <span class="meta case no" aria-hidden="true">NO.{pad(i + 2)} // {product.codename}</span>
                 <span class="credit">
                   <span class="credit__titles">
                     <StatusChip status={product.status} lang={lang} />

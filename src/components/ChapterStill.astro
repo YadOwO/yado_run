@@ -7,20 +7,22 @@
 import KeyArt from '@/components/KeyArt.astro';
 import Signature from '@/components/Signature.astro';
 import { featuredProduct } from '@/data/products';
+import type { Lang } from '@/i18n';
 
 interface Props {
+  lang: Lang;
   /** 章节 slug；不传就是预留位 */
   slug?: string;
   /** 空画幅中间那行小字 */
   placeholder?: string;
 }
 
-const { slug, placeholder } = Astro.props;
+const { lang, slug, placeholder } = Astro.props;
 ---
 
 {
   slug === 'works' && featuredProduct ? (
-    <KeyArt product={featuredProduct} variant="thumb" />
+    <KeyArt lang={lang} product={featuredProduct} variant="thumb" />
   ) : (
     <div class:list={['frame', { 'frame--empty': slug !== 'about' }]}>
       <span class="crop crop--tl" aria-hidden="true" />

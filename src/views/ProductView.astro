@@ -84,7 +84,7 @@ const specs = [
   <div class:list={['product', { 'product--app': !!theme, 'product--hand': hand }]} style={`--accent:${product.accent}`}>
     <!-- 01 概览：App 图标 + 名字 + 一行定位 -->
     <section class="hero" data-scene="01" data-scene-label={t.scenes.keyArt} data-scene-accent={product.accent}>
-      <KeyArt product={product} variant="full" />
+      <KeyArt lang={lang} product={product} variant="full" />
       <div class="scrim" aria-hidden="true"></div>
 
       <div class="hero__text">

@@ -15,9 +15,11 @@ interface Props {
   firstScene: string;
   /** 当前页是否挂载了开场短片（首页显示「重播片头」按钮） */
   opening?: boolean;
+  /** 是否显示语言切换（404 两种语言写在同一页，不需要） */
+  langSwitch?: boolean;
 }
 
-const { lang, path, firstScene, opening = false } = Astro.props;
+const { lang, path, firstScene, opening = false, langSwitch = true } = Astro.props;
 const t = strings[lang];
 ---
 
@@ -53,10 +55,14 @@ const t = strings[lang];
         </button>
       )
     }
-    <nav class="lang meta" aria-label={t.hud.language}>
-      <a href={href('en', path)} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
-      <a href={href('zh', path)} hreflang="zh-CN" aria-current={lang === 'zh' ? 'true' : undefined}>中</a>
-    </nav>
+    {
+      langSwitch && (
+        <nav class="lang meta" aria-label={t.hud.language}>
+          <a href={href('en', path)} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+          <a href={href('zh', path)} hreflang="zh-CN" aria-current={lang === 'zh' ? 'true' : undefined}>中</a>
+        </nav>
+      )
+    }
   </div>
 
   {/* 左下：当前场景编号与名称 */}
