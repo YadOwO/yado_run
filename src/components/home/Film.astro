@@ -13,9 +13,11 @@ import Opening from '@/components/Opening.astro';
 import StatusChip from '@/components/StatusChip.astro';
 import InkRule from '@/components/ink/InkRule.astro';
 import { markInstance, productMarks } from '@/components/productMarks';
+import SantaHat from '@/components/season/SantaHat.astro';
 import { hobbies, profile } from '@/data/about';
 import { chapterNo, chapterPath, getChapter } from '@/data/chapters';
 import { productPath, themeVars, type Product, type ProductPage } from '@/data/products';
+import { hats, seasonShipped } from '@/data/season';
 import { href, otherLang, strings, type Lang } from '@/i18n';
 
 interface Props {
@@ -72,6 +74,8 @@ const reel = products.map((product, i) => {
     theme,
     mark,
     art: mark && markInstance(mark, `${product.slug}-film`),
+    /** 节日的圣诞帽（data/season.ts） */
+    hat: seasonShipped ? hats[product.slug] : undefined,
     maskId: `wipe-${product.slug}-film`,
     link: href(lang, productPath(product)),
     at: (a: number, b: number) => scrub(pos(a), pos(b)),
@@ -197,6 +201,7 @@ const markers = scenes.map((scene, i) => {
                     {w.art.paths.map((p, i, all) => (
                       <path d={p.d} fill={p.fill} mask={i === all.length - 1 ? `url(#${w.maskId})` : undefined} />
                     ))}
+                    {w.hat && <SantaHat at={w.hat} />}
                   </svg>
                 ) : (
                   <span class="display mark__fallback">{w.product.codename}</span>
@@ -515,6 +520,8 @@ const markers = scenes.map((scene, i) => {
     display: block;
     height: min(40svh, 58vw);
     width: auto;
+    /* 节日的圣诞帽会伸出标志的边 */
+    overflow: visible;
     filter: drop-shadow(0 28px 48px rgb(0 0 0 / 0.55));
     transition: transform 1.4s var(--ease-film);
   }
@@ -711,6 +718,11 @@ const markers = scenes.map((scene, i) => {
         animation: film-tick linear both;
       }
 
+      /* 节日的圣诞帽：对勾写完，从上面落到标志上 */
+      .subject :global(.hat .drop) {
+        animation: film-hat linear both;
+      }
+
       .shot--works {
         animation: film-works-on linear both;
       }
@@ -736,6 +748,11 @@ const markers = scenes.map((scene, i) => {
       .pin .world,
       .pin .subject,
       .pin .wipe {
+        animation-timeline: --film;
+        animation-range: var(--in);
+      }
+
+      .pin .subject :global(.hat .drop) {
         animation-timeline: --film;
         animation-range: var(--in);
       }
@@ -862,6 +879,21 @@ const markers = scenes.map((scene, i) => {
     100% {
       transform: none;
       opacity: 1;
+    }
+  }
+
+  /* 圣诞帽落下（节日）：滚动是线性的，落的那一段自己带缓动 */
+  @keyframes film-hat {
+    0%,
+    68% {
+      opacity: 0;
+      transform: translate(0, -180px) rotate(-14deg);
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    80%,
+    100% {
+      opacity: 1;
+      transform: none;
     }
   }
 

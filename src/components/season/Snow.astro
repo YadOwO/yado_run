@@ -1,0 +1,152 @@
+---
+/**
+ * 节日的雪（时间窗见 data/season.ts）：三层，远的小、淡、慢，近的大、虚、快（像镜头前失焦的雪）。
+ * 每层是一块铺满的图案，往下平移一个图案高度再从头来，接缝看不出来；外面再包一层左右慢慢晃，像有风。只动 transform，不用脚本。
+ * 雪花在构建时用固定种子随机撒进图案，做成遮罩，颜色取墨色（--ink），产品自己的世界里跟着变。
+ * 雪在片框前面（HUD 之上、暗角和颗粒之下）；只有 <html data-season> 时才下；片头放着时不下，放完慢慢下起来；减少动态效果时不下。
+ */
+
+/** 固定种子的伪随机（mulberry32），每次构建撒出来的位置都一样 */
+function rng(seed: number) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+interface Layer {
+  /** 图案的宽、高（px）：做得宽，一屏里横着最多重复一两次，看不出格子 */
+  w: number;
+  h: number;
+  /** 雪花按格子撒：cols × rows 格，每格一片、在格里随便落，不会扎堆也不会空一大块 */
+  cols: number;
+  rows: number;
+  /** 雪花半径范围（px，含柔边） */
+  r: [number, number];
+  /** 雪花不透明度范围 */
+  alpha: [number, number];
+  /** 实心部分占半径的比例：越小越虚，近处的像镜头前失焦的雪 */
+  core: number;
+  /** 落下一块图案的时长（s） */
+  fall: number;
+  /** 左右晃一趟的时长（s） */
+  sway: number;
+  /** 左右晃的幅度（px） */
+  drift: number;
+  seed: number;
+}
+
+/** 远、中、近 */
+const layers: Layer[] = [
+  { w: 610, h: 340, cols: 5, rows: 4, r: [0.9, 1.5], alpha: [0.2, 0.4], core: 0.5, fall: 26, sway: 7.5, drift: 10, seed: 11 },
+  { w: 930, h: 520, cols: 6, rows: 3, r: [1.6, 2.6], alpha: [0.34, 0.58], core: 0.35, fall: 18, sway: 6, drift: 18, seed: 23 },
+  { w: 1370, h: 760, cols: 3, rows: 3, r: [5, 8], alpha: [0.22, 0.4], core: 0.1, fall: 11, sway: 5, drift: 30, seed: 37 },
+];
+
+/** 一层的图案：SVG 遮罩。靠近边上的雪花在对边补一份，平铺时不会被切掉半个 */
+function flakes({ w, h, cols, rows, r, alpha, core, seed }: Layer) {
+  const rand = rng(seed);
+  const lerp = ([a, b]: [number, number]) => a + (b - a) * rand();
+  const dots: string[] = [];
+  for (let col = 0; col < cols; col++) {
+    for (let row = 0; row < rows; row++) {
+      const x = ((col + rand()) * w) / cols;
+      const y = ((row + rand()) * h) / rows;
+      const radius = lerp(r);
+      const opacity = lerp(alpha).toFixed(2);
+      for (const dx of [-w, 0, w]) {
+        for (const dy of [-h, 0, h]) {
+          const cx = x + dx;
+          const cy = y + dy;
+          if (cx + radius < 0 || cx - radius > w || cy + radius < 0 || cy - radius > h) continue;
+          dots.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${radius.toFixed(2)}" opacity="${opacity}"/>`);
+        }
+      }
+    }
+  }
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">` +
+    `<radialGradient id="f"><stop offset="${core}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
+    `<g fill="url(#f)">${dots.join('')}</g></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+const styles = layers.map(
+  (l) =>
+    `--tile-w:${l.w}px;--tile-h:${l.h}px;--fall:${l.fall}s;--sway:${l.sway}s;--drift:${l.drift}px;--flakes:${flakes(l)}`,
+);
+---
+
+<div class="snow" aria-hidden="true">
+  {
+    styles.map((style) => (
+      <span style={style}>
+        <i />
+      </span>
+    ))
+  }
+</div>
+
+<style>
+  .snow {
+    position: fixed;
+    inset: 0;
+    z-index: 75;
+    display: none;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 2.4s var(--ease-film);
+  }
+
+  :global(:root[data-season]) .snow {
+    display: block;
+  }
+
+  /* 片头放着时不下；放完（或跳过）再慢慢下起来，重播时立刻收起 */
+  :global(:root[data-opening='active']) .snow {
+    opacity: 0;
+    transition: none;
+  }
+
+  /* 外层左右晃 */
+  .snow span {
+    position: absolute;
+    inset: 0;
+    animation: snow-sway var(--sway) ease-in-out infinite alternate;
+  }
+
+  /* 里层往下落：比画面高出一块图案，落一块的高度正好接上 */
+  .snow i {
+    position: absolute;
+    inset: calc(-1 * var(--tile-h)) calc(-1 * var(--drift)) 0;
+    background: var(--ink);
+    mask-image: var(--flakes);
+    mask-size: var(--tile-w) var(--tile-h);
+    will-change: transform;
+    animation: snow-fall var(--fall) linear infinite;
+  }
+
+  @keyframes snow-fall {
+    to {
+      transform: translate3d(0, var(--tile-h), 0);
+    }
+  }
+
+  @keyframes snow-sway {
+    from {
+      transform: translate3d(calc(-1 * var(--drift)), 0, 0);
+    }
+    to {
+      transform: translate3d(var(--drift), 0, 0);
+    }
+  }
+
+  /* 减少动态效果：不下雪（停住的雪点看起来像屏幕上的灰） */
+  @media (prefers-reduced-motion: reduce) {
+    :global(:root[data-season]) .snow {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,118 @@
+---
+/**
+ * 圣诞帽（节日，见 data/season.ts）：一个 <g>，画在标志自己的 SVG 里，跟着标志一起缩放；所在的 SVG 要 overflow: visible，帽子会伸出标志的边。
+ * 只有 <html data-season> 时才戴上。戴好之后每隔几秒歪一下。
+ * 怎么戴上（enter），落下之前等多久由祖先上的 --hat-delay 决定：
+ * - inview：所在画面进入视口（祖先加上 .is-in，KeyArt 就是）后落下来，默认等 1.35s，强调色那一笔正好写完；
+ * - load：页面一打开就开始等，默认不等（Signature 用它：签名写完再落）；
+ * - 不填：一直戴着。首页正片里的落下由 home/Film 挂在滚动时间线上（.drop）。
+ */
+import type { HatPlacement } from '@/data/season';
+
+interface Props {
+  at: HatPlacement;
+  enter?: 'inview' | 'load';
+}
+
+const { at, enter } = Astro.props;
+---
+
+<g
+  class:list={['hat', enter && `hat--${enter}`]}
+  transform={`translate(${at.x} ${at.y}) rotate(${at.r}) scale(${at.s})`}
+  aria-hidden="true"
+>
+  <g class="drop">
+    <g class="tilt">
+      {/* 帽身往右后方耷拉下来；右边一块压暗当背光面，左边一道提亮 */}
+      <path
+        class="red"
+        d="M-112 -8C-104 -120 -44 -228 36 -262C108 -292 176 -244 198 -158L204 -118C170 -168 130 -194 86 -176C100 -120 110 -60 114 -8Z"
+      />
+      <path
+        d="M86 -176C130 -194 170 -168 204 -118L198 -158C190 -190 172 -214 150 -228C130 -210 106 -190 86 -176Z"
+        fill="#000"
+        opacity="0.22"
+      />
+      <path d="M36 -262C-10 -242 -60 -190 -88 -110C-60 -170 -20 -220 36 -262Z" fill="#fff" opacity="0.12" />
+      {/* 毛边和绒球：墨色，下半边压暗一点 */}
+      <rect class="fur" x="-138" y="-40" width="276" height="76" rx="38" />
+      <rect x="-138" y="2" width="276" height="34" rx="17" fill="#000" opacity="0.08" />
+      <circle class="fur" cx="204" cy="-112" r="40" />
+    </g>
+  </g>
+</g>
+
+<style>
+  .hat {
+    display: none;
+  }
+
+  :global(:root[data-season]) .hat {
+    display: inline;
+  }
+
+  .red {
+    fill: #d8473d;
+  }
+
+  .fur {
+    fill: var(--ink);
+  }
+
+  .drop,
+  .tilt {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  /* 每隔几秒歪一下 */
+  .tilt {
+    animation: hat-tilt 7s ease-in-out 3s infinite;
+  }
+
+  @keyframes hat-tilt {
+    0%,
+    84%,
+    100% {
+      transform: none;
+    }
+    88% {
+      transform: rotate(-6deg);
+    }
+    92% {
+      transform: rotate(4deg);
+    }
+    96% {
+      transform: rotate(-2deg);
+    }
+  }
+
+  /* 进入视口后落下来：先藏在上面 */
+  :global(.js) .hat--inview .drop {
+    opacity: 0;
+    transform: translate(0, -180px) rotate(-14deg);
+  }
+
+  :global(.js .is-in) .hat--inview .drop {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 1s var(--ease-film) var(--hat-delay, 1.35s),
+      opacity 0.3s ease var(--hat-delay, 1.35s);
+  }
+
+  .hat--load .drop {
+    animation: hat-drop 1s var(--ease-film) var(--hat-delay, 0s) both;
+  }
+
+  @keyframes hat-drop {
+    from {
+      opacity: 0;
+      transform: translate(0, -180px) rotate(-14deg);
+    }
+    30% {
+      opacity: 1;
+    }
+  }
+</style>

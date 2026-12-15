@@ -6,6 +6,8 @@
  * 职务靠右、名字靠左，分在一条中轴线两边，像电影的片尾字幕。
  */
 import Signature from './Signature.astro';
+import XmasTree from './season/XmasTree.astro';
+import { seasonShipped } from '@/data/season';
 import { contact, strings, type Lang } from '@/i18n';
 
 interface Props {
@@ -49,10 +51,12 @@ const host = Astro.site?.host ?? 'my.yado1225.top';
   </dl>
 
   <div class="end">
+    {seasonShipped && <XmasTree />}
     <div class="sig-lockup">
       <Signature draw="inview" class="sig" />
     </div>
     <p class="display tbc" data-reveal style="--i:4">{t.credits.tbc}</p>
+    {seasonShipped && <p class="meta greeting" data-reveal style="--i:5">{t.credits.season}</p>}
     <p class="meta fine">© {year} YADO // {host}</p>
   </div>
 </footer>
@@ -221,5 +225,15 @@ const host = Astro.site?.host ?? 'my.yado1225.top';
   .fine {
     margin-top: 28px;
     color: var(--ink-4);
+  }
+
+  /* 节日（data/season.ts）：签名框上面立一棵圣诞树（XmasTree），「未完待续」下面多一句问候；只在 <html data-season> 时出现 */
+  .greeting {
+    display: none;
+    color: var(--brand);
+  }
+
+  :global(:root[data-season]) .greeting {
+    display: block;
   }
 </style>
