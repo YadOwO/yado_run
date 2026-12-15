@@ -20,7 +20,10 @@ export const GET: APIRoute = async ({ site }) => {
 
   const productLines = productsWithPage.flatMap((p) => {
     const descEn = p.seo?.description.en ?? p.logline?.en ?? '';
-    const statusLabel = p.status === 'now-showing' ? 'Available on the App Store' : 'Coming soon (TestFlight / pre-launch)';
+    const statusLabel =
+      p.status === 'now-showing'
+        ? `Available on the App Store${p.notInChinaStore ? ' (not yet on the China mainland App Store / 中国大陆暂未上架)' : ''}`
+        : 'Coming soon (TestFlight / pre-launch)';
     const links: string[] = [
       `- [${p.name.en} / ${p.name.zh} (${p.codename})](${abs(productPath(p))}): ${descEn}`,
       `  - Platform: ${p.platform} (${p.page.format.en}) | Status: ${statusLabel}`,

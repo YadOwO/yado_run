@@ -124,6 +124,11 @@ export interface ProductPage {
   still?: Still;
   highlights: Highlight[];
   behind: { title: L10n; body: L10n };
+  /**
+   * App Store 截图每张的说明（图片的 alt 和下面那行字），按顺序对应
+   * `src/assets/screenshots/<slug>/<en|zh>/01.jpg、02.jpg…`。换截图时说明一起改，张数对不上构建会报错。
+   */
+  screenshots?: L10n[];
 }
 
 export interface ProductFaqItem {
@@ -178,6 +183,11 @@ export interface Product {
   testFlight?: string;
   /** 填了才会出现在各 App 的「更多芽豆产品」里，见 `seriesProducts` */
   series?: SeriesListing;
+  /**
+   * 已上架但中国大陆 App Store 还没有：产品页的下载按钮下面注明，JSON-LD 的 Offer 和 llms.txt 也写上。
+   * 中国大陆上架后删掉。
+   */
+  notInChinaStore?: boolean;
   /** SEO / GEO 事实与问答数据 */
   seo?: ProductSeo;
 }
@@ -266,6 +276,16 @@ export const PRODUCTS: Product[] = [
           zh: '界面画得像一本账簿：墨线自己写出来，一颗豆子落到纸上，每一次点击都配了与动作同拍的触感。',
         },
       },
+      // App Store 上的 7 张截图（英文取自美区，中文取自中国区）
+      screenshots: [
+        { en: 'Hold to speak: several entries in one sentence', zh: '按住说一句话，记下几笔' },
+        { en: 'Accounts and net worth', zh: '多账户和净资产' },
+        { en: 'Spending chart and categories', zh: '支出图表和分类统计' },
+        { en: 'Log a receipt photo', zh: '拍小票记账' },
+        { en: 'Add, change, delete or ask in a sentence', zh: '一句话记账、改账、删账、查账' },
+        { en: 'No account needed, optional sync, Face ID lock', zh: '不登录也能用，同步可选，面容 ID 上锁' },
+        { en: 'Try 5 AI entries before signing in', zh: '不登录先试 5 次 AI 记账' },
+      ],
     },
     seo: {
       title: {
@@ -545,6 +565,8 @@ export const PRODUCTS: Product[] = [
     platform: 'iOS 18+',
     year: 2026,
     series: { appStoreId: '6844404373' },
+    // 美区等地区已上架，中国大陆 App Store 还没有
+    notInChinaStore: true,
     kind: { en: 'Private photo & video vault', zh: '加密私密相册 · 隐藏照片视频' },
     logline: {
       en: "A space only you can open. Not even your phone's passcode gets in.",
@@ -609,6 +631,17 @@ export const PRODUCTS: Product[] = [
           zh: '界面只有纸色和墨色，靠细线分开，没有阴影，也没有彩色图标。陶土色只出现在属于你的时刻：图标里那把钥匙、输密码时亮起的点、认出是你的那一笔对勾。这一页用的就是它的深色外观。',
         },
       },
+      // App Store 上的 8 张 iPhone 截图（英文取自美区，中文是 App Store Connect 里简体中文那一套）
+      screenshots: [
+        { en: 'Unlock with your password', zh: '输入密码解锁' },
+        { en: 'Your spaces', zh: '空间列表' },
+        { en: 'Photos by month', zh: '照片按月份排列' },
+        { en: 'Viewing a photo', zh: '查看照片' },
+        { en: 'Disguise: opens to a wallpaper', zh: '伪装：打开先看到壁纸' },
+        { en: 'Disguise settings', zh: '伪装设置' },
+        { en: 'Storage: this iPhone only or iCloud', zh: '存储方式：仅本机或 iCloud' },
+        { en: 'Recently Deleted', zh: '最近删除' },
+      ],
     },
     seo: {
       title: {

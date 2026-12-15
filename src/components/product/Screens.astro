@@ -1,0 +1,189 @@
+---
+/**
+ * 产品页的「截图」：App Store 上那几张截图排成一排，每张下面一行说明。
+ * 支持滚动时间线时，这一段钉住一屏，往下滚，这一排往左平移过去（竖着滚多少，横着走多少）；
+ * 不支持或要求减少动态效果时，是一条可以左右滑的横排。
+ * 截图是 App 的浅色外观，原样放，不调色：这就是用户在 App Store 和手机上看到的样子。
+ */
+import { Image } from 'astro:assets';
+import type { Product } from '@/data/products';
+import type { Screenshot } from '@/data/screenshots';
+import { strings, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  product: Product;
+  shots: Screenshot[];
+  /** HUD 上的场景编号 */
+  scene: string;
+}
+
+const { lang, product, shots, scene } = Astro.props;
+const t = strings[lang];
+const name = product.name[lang];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section
+  class="screens"
+  data-scene={scene}
+  data-scene-label={t.scenes.screens}
+  data-scene-accent={product.accent}
+  style={`--n:${shots.length}`}
+>
+  <div class="screens__pin">
+    <div class="screens__head">
+      <p class="meta screens__kicker" data-reveal>// {t.scenes.screens}</p>
+      <h2 class="display screens__title" data-reveal style="--i:1">{t.product.screensTitle(name)}</h2>
+    </div>
+    <div class="screens__rail" data-reveal style="--i:2">
+      <ol class="screens__track">
+        {
+          shots.map((shot, i) => (
+            <li class="shot">
+              <figure>
+                <Image
+                  class="shot__img"
+                  src={shot.src}
+                  alt={`${name} — ${shot.caption[lang]}`}
+                  widths={[300, 600, 880]}
+                  sizes="300px"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="shot__caption">
+                  <span class="meta shot__no">{pad(i + 1)}</span>
+                  <span>{shot.caption[lang]}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .screens {
+    /* 截图的高度决定一切：宽按原图 880×1912 的比例算 */
+    --shot-h: min(58svh, 620px);
+    --shot-w: calc(var(--shot-h) * 880 / 1912);
+    --gap: clamp(16px, 2vw, 28px);
+    padding: clamp(24px, 4svh, 48px) 0 clamp(64px, 12svh, 140px);
+  }
+
+  .screens__head {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 0 var(--gutter);
+    margin-bottom: clamp(28px, 5svh, 52px);
+  }
+
+  .screens__kicker {
+    color: var(--accent);
+  }
+
+  .screens__title {
+    font-size: var(--fs-h2);
+  }
+
+  /* 不钉住时：一条能左右滑的横排，停在每张的左边 */
+  .screens__track {
+    display: flex;
+    gap: var(--gap);
+    padding: 0 var(--gutter) 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .screens__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shot {
+    flex: none;
+    width: var(--shot-w);
+    scroll-snap-align: start;
+  }
+
+  .shot__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 880 / 1912;
+    border-radius: calc(var(--shot-w) * 0.085);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent),
+      0 24px 56px rgb(0 0 0 / 0.45);
+  }
+
+  .shot__caption {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .shot__no {
+    flex: none;
+    padding-top: 0.15em;
+    color: var(--ink-4);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /*
+       * 钉住一屏，多出来的滚动距离正好等于这一排比屏幕宽出的部分：
+       * 竖着滚一屏的距离，这一排横着走同样的距离，最后一张停在右边距上。
+       */
+      .screens {
+        --travel: max(0px, var(--n) * (var(--shot-w) + var(--gap)) - var(--gap) + 2 * var(--gutter) - 100vw);
+        height: calc(100lvh + var(--travel));
+        padding: 0;
+        view-timeline: --screens block;
+      }
+
+      .screens__pin {
+        position: sticky;
+        top: 0;
+        height: 100lvh;
+        overflow: clip;
+      }
+
+      .screens__head {
+        padding-top: calc(var(--hud-inset) + 72px);
+      }
+
+      .screens__track {
+        width: max-content;
+        overflow: visible;
+        animation: screens-pan linear both;
+      }
+
+      .screens__pin .screens__track {
+        animation-timeline: --screens;
+        animation-range: contain 0% contain 100%;
+      }
+    }
+  }
+
+  @keyframes screens-pan {
+    to {
+      translate: calc(-1 * var(--travel)) 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .shot__caption {
+      font-size: 0.75rem;
+      gap: 8px;
+    }
+  }
+</style>

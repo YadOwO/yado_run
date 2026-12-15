@@ -38,11 +38,11 @@ const link = product.page ? href(lang, productPath(product)) : undefined;
   {
     link ? (
       <a class="art" href={link} aria-label={`${product.name[lang]} — ${t.feature.enter}`} data-reveal style="--i:1">
-        <KeyArt product={product} variant="panel" />
+        <KeyArt lang={lang} product={product} variant="panel" />
       </a>
     ) : (
       <div class="art" data-reveal style="--i:1">
-        <KeyArt product={product} variant="panel" />
+        <KeyArt lang={lang} product={product} variant="panel" />
       </div>
     )
   }

@@ -38,9 +38,24 @@ interface Props {
   runtime?: number;
   /** 产品自己的世界：整页换成产品 App 深色外观的底色和墨色（见 tokens.css 的 data-theme='app'） */
   theme?: ProductTheme;
+  /** 不进搜索引擎的页面（404）：输出 noindex，不输出 canonical、hreflang 和 og:url */
+  noindex?: boolean;
+  /** HUD 右上角的语言切换；404 只有一页、两种语言写在一起，就不要它 */
+  langSwitch?: boolean;
 }
 
-const { lang, path, opening = false, firstScene, runtime = 90, theme, appStoreId, jsonLd } = Astro.props;
+const {
+  lang,
+  path,
+  opening = false,
+  firstScene,
+  runtime = 90,
+  theme,
+  appStoreId,
+  jsonLd,
+  noindex = false,
+  langSwitch = true,
+} = Astro.props;
 const t = strings[lang];
 const title = Astro.props.title ?? t.site.title;
 const description = Astro.props.description ?? t.site.description;
@@ -64,16 +79,24 @@ const themeStyle = theme ? themeVars(theme) : undefined;
     <meta name="description" content={description} />
     <meta name="author" content="Yado" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en" href={new URL(href('en', path), site).href} />
-    <link rel="alternate" hreflang="zh-CN" href={new URL(href('zh', path), site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).href} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={canonical} />
+          <link rel="alternate" hreflang="en" href={new URL(href('en', path), site).href} />
+          <link rel="alternate" hreflang="zh-CN" href={new URL(href('zh', path), site).href} />
+          <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).href} />
+        </>
+      )
+    }
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={t.site.name} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={ogAltLocale} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
@@ -167,10 +190,10 @@ const themeStyle = theme ? themeVars(theme) : undefined;
   </head>
   <body data-runtime={runtime}>
     {
-      /* 产品自己的世界里不铺网格：App 里没有这层网格，产品页的规格表、看点、上映信息又都有自己的线，叠在网格上会交错 */
+      /* 产品自己的世界里不铺网格：App 里没有这层网格，产品页的规格表、功能、下载又都有自己的线，叠在网格上会交错 */
       !theme && <div class="cad-backdrop" aria-hidden="true"></div>
     }
-    <Hud lang={lang} path={path} firstScene={firstScene} opening={opening} />
+    <Hud lang={lang} path={path} firstScene={firstScene} opening={opening} langSwitch={langSwitch} />
 
     <main>
       <slot />

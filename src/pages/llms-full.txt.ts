@@ -16,7 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
     const seo = p.seo;
     const aliases = seo?.alternateNames.join(', ') ?? `${p.name.en}, ${p.name.zh}, ${p.codename}`;
     const storeLine = p.series?.appStoreId
-      ? `- App Store: ${appStoreUrl(p.series.appStoreId)}`
+      ? `- App Store: ${appStoreUrl(p.series.appStoreId)}${p.notInChinaStore ? '\n- Availability: Not yet available on the China mainland App Store / 中国大陆 App Store 暂未上架' : ''}`
       : p.testFlight
         ? `- TestFlight Beta: ${p.testFlight}`
         : '- Release Status: Coming soon to the App Store';

@@ -1,0 +1,33 @@
+# Vercel 生产部署成功后，把线上 sitemap 里的全部 URL 推给 IndexNow（scripts/ping-indexnow.mjs）。
+#
+# 触发：Vercel 的 GitHub 集成每次部署都会给仓库发 deployment_status 事件。
+# 只认生产环境（environment 是 "Production"；预览部署是 "Preview"）且状态是 success 的那一条，
+# 其余（预览部署、pending / failure 等中间状态）这个 job 都会跳过。
+# 也可以在 GitHub 的 Actions 页面手动运行（workflow_dispatch）。
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: node scripts/ping-indexnow.mjs

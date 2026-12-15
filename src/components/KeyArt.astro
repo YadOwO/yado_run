@@ -9,15 +9,19 @@
  */
 import type { Product } from '@/data/products';
 import { hats, seasonShipped } from '@/data/season';
+import { strings, type Lang } from '@/i18n';
 import { markInstance, productMarks } from './productMarks';
 import SantaHat from './season/SantaHat.astro';
 
 interface Props {
+  lang: Lang;
   product: Product;
   variant: 'thumb' | 'panel' | 'poster' | 'full';
 }
 
-const { product, variant } = Astro.props;
+const { lang, product, variant } = Astro.props;
+/** 读屏名用产品名，不用代号：「芽豆账本 App 图标」/ "Yado Asset app icon" */
+const label = strings[lang].product.iconLabel(product.name[lang]);
 const app = (variant === 'full' || variant === 'poster') && !!product.page?.theme;
 
 const mark = productMarks[product.slug];
@@ -39,7 +43,7 @@ const hat = seasonShipped ? hats[product.slug] : undefined;
   <div class="mark">
     {
       mark && art ? (
-        <svg viewBox={mark.viewBox} fill="none" role="img" aria-label={product.codename}>
+        <svg viewBox={mark.viewBox} fill="none" role="img" aria-label={label}>
           <defs>
             <Fragment set:html={art.defs} />
             <mask id={maskId} maskUnits="userSpaceOnUse">

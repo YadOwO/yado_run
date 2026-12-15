@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * 每次 yado_run 合并上线到 main（Vercel 发布完成）后执行：
- *   node scripts/ping-indexnow.mjs
- * 自动读取线上 sitemap.xml 里的全部 URL，一次性推送给 IndexNow（Bing / ChatGPT Search 底层索引共享），
+ * 读取线上 sitemap.xml 里的全部 URL，一次性推送给 IndexNow（Bing / ChatGPT Search 底层索引共享），
  * 加快新页面和改名更新进入 Bing 与 AI 搜索结果。
+ *
+ * 自动执行：Vercel 生产部署成功后由 GitHub Action 运行（.github/workflows/indexnow.yml）。
+ * 手动执行：本地 `node scripts/ping-indexnow.mjs`，或在 GitHub 的 Actions 页面手动运行 IndexNow。
  */
 const HOST = 'my.yado1225.top';
 const KEY = '6c3ed800b72aa5c12a7522f0d13707c3';

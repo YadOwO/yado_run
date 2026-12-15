@@ -1,8 +1,8 @@
 ---
 /**
- * 产品页模版：每部作品同一套结构。
- * 概览 → 规格和简介 → 演示与功能 → 设计 → 下载 → 下一个 App → 页脚
- * 有剧照时，第一个看点和剧照是一场钉住的戏：画面停住，剧照跟着滚动把这个动作演一遍；其余看点照常列在下面。
+ * 产品页模版：每个 App 同一套结构。
+ * 概览 → 规格和简介 → 演示与功能 →（有截图时）截图 → 设计 → 下载 → 下一个 App → 页脚
+ * 有演示时，第一个功能和演示是一场钉住的戏：画面停住，演示跟着滚动把这个动作做一遍；其余功能照常列在下面。
  * 产品有自己的世界（page.theme）时，整页换成产品 App 深色外观的样子：App 的底色和墨色、系统衬线，线条照 App 的画法（手绘或直细线）。
  * 底部的「下一个 App」指向 PRODUCTS 里下一个有产品页的，没有就指向作品章的海报墙。
  */
@@ -12,6 +12,7 @@ import Cta from '@/components/Cta.astro';
 import KeyArt from '@/components/KeyArt.astro';
 import StatusChip from '@/components/StatusChip.astro';
 import ItemsStill from '@/components/product/ItemsStill.astro';
+import Screens from '@/components/product/Screens.astro';
 import VaultStill from '@/components/product/VaultStill.astro';
 import VoiceStill from '@/components/product/VoiceStill.astro';
 import InkBox from '@/components/ink/InkBox.astro';
@@ -27,7 +28,9 @@ import {
   type Product,
   type ProductPage,
 } from '@/data/products';
+import { screenshotsOf } from '@/data/screenshots';
 import { productJsonLd } from '@/data/seo';
+import { getImage } from 'astro:assets';
 import { contact, href, otherLang, strings, type Lang } from '@/i18n';
 
 interface Props {
@@ -44,11 +47,11 @@ const { theme } = page;
 /** App 是手绘笔迹的才用手绘线条，否则是直细线 */
 const hand = theme?.lines === 'hand';
 
-/** 第一个看点交给那场钉住的戏，列表从第二个开始（编号不变） */
+/** 第一个功能交给那场钉住的戏，列表从第二个开始（编号不变） */
 const staged = page.still ? page.highlights[0] : undefined;
 const listed = page.highlights.map((h, i) => ({ h, i })).slice(staged ? 1 : 0);
 
-/** 片单里的下一部：有产品页就点进去，否则去片单看空白海报位 */
+/** 下一个有产品页的 App；没有就去作品章看空白海报位 */
 const next = nextWithPage(product);
 const nextHref = href(lang, next ? productPath(next) : '/works/#slate');
 const nextTitle = next ? next.name[lang] : t.product.nextTba;
@@ -59,6 +62,17 @@ const privacyHref = hasPrivacy ? href(lang, legalPath(product.slug, 'privacy')) 
 const faqHref = product.seo?.faqs.length ? href(lang, productFaqPath(product)) : undefined;
 const storeHref = product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
 const site = Astro.site ?? new URL('https://my.yado1225.top');
+
+/** App Store 截图；JSON-LD 的 screenshot 用 880 宽的 jpg */
+const shots = screenshotsOf(product, lang);
+const shotUrls = await Promise.all(
+  shots.map(async (shot) => new URL((await getImage({ src: shot.src, width: 880, format: 'jpg' })).src, site).href),
+);
+
+/** 场景编号：没有截图的产品页少一节，后面的往前挪 */
+let sceneNo = 3;
+const nextScene = () => pad(++sceneNo);
+const scenes = { screens: shots.length ? nextScene() : '', behind: nextScene(), release: nextScene(), credits: nextScene() };
 
 const specs = [
   { label: t.product.specs.platform, value: product.platform, mono: true },
@@ -77,14 +91,14 @@ const specs = [
   ogImage={productOgImage(product)}
   ogImageAlt={`${product.name[lang]} — ${product.logline?.[lang] ?? ''}`}
   appStoreId={product.series?.appStoreId}
-  jsonLd={productJsonLd(product, lang, site)}
+  jsonLd={productJsonLd(product, lang, site, shotUrls)}
   firstScene={`01 — ${t.scenes.keyArt}`}
   theme={theme}
 >
   <div class:list={['product', { 'product--app': !!theme, 'product--hand': hand }]} style={`--accent:${product.accent}`}>
     <!-- 01 概览：App 图标 + 名字 + 一行定位 -->
     <section class="hero" data-scene="01" data-scene-label={t.scenes.keyArt} data-scene-accent={product.accent}>
-      <KeyArt product={product} variant="full" />
+      <KeyArt lang={lang} product={product} variant="full" />
       <div class="scrim" aria-hidden="true"></div>
 
       <div class="hero__text">
@@ -106,9 +120,12 @@ const specs = [
           {product.logline && <p class="logline" data-enter style="--i:3">{product.logline[lang]}</p>}
           {
             storeHref ? (
-              <Cta href={storeHref} rel="noopener" data-enter style="--i:4">
-                {t.product.appStore}
-              </Cta>
+              <div class="store" data-enter style="--i:4">
+                <Cta href={storeHref} rel="noopener">
+                  {t.product.appStore}
+                </Cta>
+                {product.notInChinaStore && <p class="store__note">{t.product.notInChina}</p>}
+              </div>
             ) : product.testFlight ? (
               <Cta href={product.testFlight} rel="noopener" data-enter style="--i:4">
                 {t.product.testFlight}
@@ -182,8 +199,11 @@ const specs = [
       </div>
     </section>
 
-    <!-- 04 设计 -->
-    <section class="behind" data-scene="04" data-scene-label={t.scenes.behind} data-scene-accent={product.accent}>
+    <!-- 截图（有才出现） -->
+    {shots.length > 0 && <Screens lang={lang} product={product} shots={shots} scene={scenes.screens} />}
+
+    <!-- 设计 -->
+    <section class="behind" data-scene={scenes.behind} data-scene-label={t.scenes.behind} data-scene-accent={product.accent}>
       <p class="meta behind__kicker" data-reveal>// {t.product.behind}</p>
       <h2 class="display behind__title" data-reveal-lines>
         <span class="mask-line"><span>{page.behind.title[lang]}</span></span>
@@ -191,8 +211,8 @@ const specs = [
       <p class="lede behind__body" data-reveal style="--i:2">{page.behind.body[lang]}</p>
     </section>
 
-    <!-- 05 下载与支持 + 下一个 App -->
-    <section class="release" data-scene="05" data-scene-label={t.scenes.release} data-scene-accent={product.accent}>
+    <!-- 下载与支持 + 下一个 App -->
+    <section class="release" data-scene={scenes.release} data-scene-label={t.scenes.release} data-scene-accent={product.accent}>
       <InkRule hand={hand} heavy seed={`${product.slug}-release`} class="release__rule" />
       <div class="release__main">
         <div data-reveal><StatusChip status={product.status} lang={lang} /></div>
@@ -203,6 +223,7 @@ const specs = [
               <Cta href={storeHref} rel="noopener">
                 {t.product.appStore}
               </Cta>
+              {product.notInChinaStore && <p class="beta__note">{t.product.notInChina}</p>}
             </div>
           ) : product.testFlight ? (
             <div class="beta" data-reveal style="--i:2">
@@ -260,7 +281,7 @@ const specs = [
     </section>
   </div>
 
-  <Credits lang={lang} scene="06" slot="footer" />
+  <Credits lang={lang} scene={scenes.credits} slot="footer" />
 </Base>
 
 <style>
@@ -411,12 +432,12 @@ const specs = [
     padding-top: 0.2em;
   }
 
-  /* ---------- 03 剧照与看点 ---------- */
+  /* ---------- 03 演示与功能 ---------- */
   .highlights {
     padding: clamp(40px, 8svh, 80px) var(--gutter) clamp(80px, 14svh, 160px);
   }
 
-  /* 钉住的那场戏：主体（剧照）在中间，这个看点的标题和说明压在底部，和首屏一个构图 */
+  /* 钉住的那场戏：主体（演示）在中间，这个功能的标题和说明压在底部，和首屏一个构图 */
   .act {
     --scrub-timeline: --act;
   }
@@ -470,7 +491,7 @@ const specs = [
 
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      /* 2.6 屏高，画面钉住 1.6 屏的滚动距离，剧照在这段里演完 */
+      /* 2.6 屏高，画面钉住 1.6 屏的滚动距离，演示在这段里做完 */
       .act {
         height: 260svh;
         view-timeline: --act block;
@@ -564,7 +585,7 @@ const specs = [
     grid-column: 8 / span 5;
   }
 
-  /* ---------- 04 幕后 ---------- */
+  /* ---------- 设计 ---------- */
   .behind {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
@@ -590,7 +611,7 @@ const specs = [
     align-self: end;
   }
 
-  /* ---------- 05 上映信息 ---------- */
+  /* ---------- 下载 ---------- */
   .release {
     position: relative;
     display: grid;
@@ -626,6 +647,14 @@ const specs = [
     gap: 14px;
   }
 
+  .store {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .store__note,
   .beta__note {
     max-width: 30rem;
     font-size: 0.875rem;
@@ -772,6 +801,22 @@ const specs = [
 
     .hero__side {
       gap: 14px;
+    }
+
+    /* 首屏本来就挤：下载按钮下面那行说明收小、贴近按钮 */
+    .store {
+      gap: 6px;
+    }
+
+    .store__note {
+      font-size: 0.75rem;
+    }
+  }
+
+  /* 矮屏手机（iPhone SE 这一类）首屏再多一行就顶到标志了：这行说明只留在页面下面的「下载」里 */
+  @media (max-width: 640px) and (max-height: 700px) {
+    .store__note {
+      display: none;
     }
   }
 </style>

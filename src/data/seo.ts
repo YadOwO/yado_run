@@ -73,6 +73,7 @@ function softwareApplicationEntity(
   lang: Lang,
   site: URL,
   detailed: boolean,
+  screenshots: string[] = [],
 ) {
   const url = abs(site, href(lang, productPath(product)));
   const storeUrl = product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
@@ -98,6 +99,8 @@ function softwareApplicationEntity(
       priceCurrency: 'USD',
       availability:
         product.status === 'now-showing' ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+      // 中国大陆 App Store 还没上架（ISO 3166 国家代码）
+      ...(product.notInChinaStore && { ineligibleRegion: 'CN' }),
     },
   };
 
@@ -111,6 +114,9 @@ function softwareApplicationEntity(
     app['@context'] = 'https://schema.org';
     if (seo?.features[lang]?.length) {
       app.featureList = seo.features[lang];
+    }
+    if (screenshots.length) {
+      app.screenshot = screenshots;
     }
     if (seo?.faqs.length) {
       app.softwareHelp = {
@@ -214,11 +220,16 @@ function breadcrumbJsonLd(items: { name: string; url: string }[]) {
   };
 }
 
-/** 产品页：SoftwareApplication + Brand + Person + BreadcrumbList */
-export function productJsonLd(product: Product & { page: ProductPage }, lang: Lang, site: URL = DEFAULT_SITE) {
+/** 产品页：SoftwareApplication + Brand + Person + BreadcrumbList（screenshots 是截图的完整地址） */
+export function productJsonLd(
+  product: Product & { page: ProductPage },
+  lang: Lang,
+  site: URL = DEFAULT_SITE,
+  screenshots: string[] = [],
+) {
   const t = strings[lang];
   const url = abs(site, href(lang, productPath(product)));
-  const app = softwareApplicationEntity(product, lang, site, true);
+  const app = softwareApplicationEntity(product, lang, site, true, screenshots);
 
   const breadcrumb = breadcrumbJsonLd([
     { name: 'Yado', url: abs(site, href(lang, '/')) },
