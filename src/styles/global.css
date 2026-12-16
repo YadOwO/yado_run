@@ -18,6 +18,9 @@ html {
   -webkit-text-size-adjust: 100%;
   overscroll-behavior-y: none;
   scrollbar-width: none;
+  /* html 也要写：html 是 visible 时，body 的 overflow 会被挪给视口，body 自己就不裁了，
+     手机上照样能横着拖（芽豆账本订阅票据的地灯就这样把页面撑宽过） */
+  overflow-x: clip;
 }
 
 html::-webkit-scrollbar {
