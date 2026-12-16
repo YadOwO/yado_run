@@ -1,8 +1,9 @@
 ---
 /**
  * 产品页模版：每个 App 同一套结构。
- * 概览 → 规格和简介 → 演示与功能 →（有截图时）截图 → 设计 → 下载 → 下一个 App → 页脚
+ * 概览 → 规格和简介 → 演示与功能 →（有功能专题时）功能专题 →（有截图时）截图 → 设计 → 下载 → 下一个 App → 页脚
  * 有演示时，第一个功能和演示是一场钉住的戏：画面停住，演示跟着滚动把这个动作做一遍；其余功能照常列在下面。
+ * 功能专题（page.spotlights）是单独讲一个功能的一节，各有自己的演示和要点（芽豆账本的订阅管理）。
  * 产品有自己的世界（page.theme）时，整页换成产品 App 深色外观的样子：App 的底色和墨色、系统衬线，线条照 App 的画法（手绘或直细线）。
  * 底部的「下一个 App」指向 PRODUCTS 里下一个有产品页的，没有就指向作品章的海报墙。
  */
@@ -13,6 +14,7 @@ import KeyArt from '@/components/KeyArt.astro';
 import StatusChip from '@/components/StatusChip.astro';
 import ItemsStill from '@/components/product/ItemsStill.astro';
 import Screens from '@/components/product/Screens.astro';
+import Spotlight from '@/components/product/Spotlight.astro';
 import VaultStill from '@/components/product/VaultStill.astro';
 import VoiceStill from '@/components/product/VoiceStill.astro';
 import InkBox from '@/components/ink/InkBox.astro';
@@ -69,9 +71,10 @@ const shotUrls = await Promise.all(
   shots.map(async (shot) => new URL((await getImage({ src: shot.src, width: 880, format: 'jpg' })).src, site).href),
 );
 
-/** 场景编号：没有截图的产品页少一节，后面的往前挪 */
+/** 场景编号：功能专题有几节占几个号，没有截图的产品页少一节，后面的往前挪 */
 let sceneNo = 3;
 const nextScene = () => pad(++sceneNo);
+const spotlights = (page.spotlights ?? []).map((spotlight) => ({ spotlight, scene: nextScene() }));
 const scenes = { screens: shots.length ? nextScene() : '', behind: nextScene(), release: nextScene(), credits: nextScene() };
 
 const specs = [
@@ -198,6 +201,9 @@ const specs = [
         </ol>
       </div>
     </section>
+
+    <!-- 功能专题（有才出现） -->
+    {spotlights.map(({ spotlight, scene }) => <Spotlight lang={lang} product={product} spotlight={spotlight} scene={scene} hand={hand} />)}
 
     <!-- 截图（有才出现） -->
     {shots.length > 0 && <Screens lang={lang} product={product} shots={shots} scene={scenes.screens} />}

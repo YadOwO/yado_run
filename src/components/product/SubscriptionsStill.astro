@@ -1,0 +1,759 @@
+---
+/**
+ * 演示：芽豆账本订阅页「概览」顶上那叠近期扣费（yadoA Features/Subscriptions/UserSubscriptionUpcomingFanView.swift）。
+ * 竖版穿孔票据摊成扇形，正中那张是选中的一笔，上面写着还有几天扣；下面是手绘的日期刻度尺，账本红的指针立在正中。
+ * 最上面是一条扣费提醒（和 App 发的通知同一句话），最下面是「每月约」「每年约」两个合计（只算订阅中的，年付按 12 个月折）。
+ * 票据的尺寸、扇形的角度和位移、刻度尺的样子都照 App 里的数。
+ *
+ * 支持滚动时间线时跟着滚动演一遍（时间线是这张图自己的 view-timeline）：
+ * 正中那张先升上来，两边的从它后面摊开，刻度尺写出来、指针落下，合计浮上来，最后提醒落下。往回滚会倒着演。
+ * 不支持或要求减少动态效果时，就是摊好的样子。
+ */
+import InkRule from '@/components/ink/InkRule.astro';
+import { blobPath, rulePath } from '@/components/ink/handDrawn';
+import { markInstance, productMarks } from '@/components/productMarks';
+import type { Product, SubscriptionsStillData, UpcomingCharge } from '@/data/products';
+import { strings, type Lang } from '@/i18n';
+
+interface Props {
+  still: SubscriptionsStillData;
+  lang: Lang;
+  product: Product;
+}
+
+const { still, lang, product } = Astro.props;
+const t = strings[lang].subsStill;
+const locale = lang === 'en' ? 'en-US' : 'zh-CN';
+
+/* ---------- 金额和日期：按页面语言格式化 ---------- */
+const money = (amount: number, currency = t.currency) =>
+  new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount);
+
+const DAY = 86_400_000;
+const toMs = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
+const dateFormat = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { timeZone: 'UTC', ...options });
+const shortDate = dateFormat({ month: 'short', day: 'numeric' });
+const weekday = dateFormat({ weekday: 'short' });
+/** 票上那行日期：「12月18日 周五」「Fri, Dec 18」 */
+const cardDate = (iso: string) => {
+  const d = new Date(toMs(iso));
+  return lang === 'zh' ? `${shortDate.format(d)} ${weekday.format(d)}` : `${weekday.format(d)}, ${shortDate.format(d)}`;
+};
+
+/* ---------- 选中的那一笔：顶上的倒数、提醒说的都是它 ---------- */
+const focus = still.upcoming[still.focus];
+const daysUntil = Math.round((toMs(focus.date) - toMs(still.today)) / DAY);
+const isToday = daysUntil === 0;
+const countdown = isToday ? t.dueToday : t.inDays(daysUntil);
+const notice = t.noticeBody(focus.name[lang], shortDate.format(new Date(toMs(focus.date))), money(focus.price[lang]));
+
+/* ---------- 扇形：正中一张，左右各画两张；越往外越小、越斜、越低（和 App 一样的数） ---------- */
+const fan = still.upcoming
+  .map((charge, index) => ({ charge, rel: index - still.focus }))
+  .filter(({ rel }) => Math.abs(rel) <= 2)
+  .map(({ charge, rel }) => {
+    const far = Math.abs(rel);
+    const style = [
+      `--x:${rel * 38}px`,
+      `--y:${far * 8}px`,
+      `--r:${rel * 7.5}deg`,
+      `--s:${1 - far * 0.065}`,
+      `--o:${far ? 0.88 : 1}`,
+      `z-index:${10 - far}`,
+      // 正中那张先升上来，外面的晚一点、从它后面摊开
+      far === 0 ? cue(10, 24) : cue(14 + far * 4, 28 + far * 4),
+    ].join(';');
+    return { charge, rel, style };
+  });
+
+/** 竖版穿孔票据的轮廓：左右在 60% 高处各挖一个半圆缺口（PerforatedVerticalTicketShape） */
+const TW = 186;
+const TH = 222;
+const NOTCH = 7;
+const CORNER = 20;
+const notchY = Math.min(Math.max(TH * 0.6, CORNER + NOTCH + 6), TH - CORNER - NOTCH - 6);
+const ticketPath = [
+  `M${CORNER} 0H${TW - CORNER}`,
+  `A${CORNER} ${CORNER} 0 0 1 ${TW} ${CORNER}V${notchY - NOTCH}`,
+  `A${NOTCH} ${NOTCH} 0 0 0 ${TW} ${notchY + NOTCH}V${TH - CORNER}`,
+  `A${CORNER} ${CORNER} 0 0 1 ${TW - CORNER} ${TH}H${CORNER}`,
+  `A${CORNER} ${CORNER} 0 0 1 0 ${TH - CORNER}V${notchY + NOTCH}`,
+  `A${NOTCH} ${NOTCH} 0 0 0 0 ${notchY - NOTCH}V${CORNER}`,
+  `A${CORNER} ${CORNER} 0 0 1 ${CORNER} 0Z`,
+].join('');
+
+/** 外币订阅：页面的货币和它不同时，金额下面小字写原价 */
+const foreignOf = (charge: UpcomingCharge) =>
+  charge.foreign && charge.foreign.currency !== t.currency ? money(charge.foreign.amount, charge.foreign.currency) : undefined;
+
+/** 分类图标（App 里是 SF Symbols：play.rectangle、sparkles、icloud、ticket），24 格描边画 */
+const glyphs: Record<UpcomingCharge['category'], string> = {
+  media: 'M6.2 5h11.6A3.2 3.2 0 0 1 21 8.2v7.6a3.2 3.2 0 0 1-3.2 3.2H6.2A3.2 3.2 0 0 1 3 15.8V8.2A3.2 3.2 0 0 1 6.2 5zM10.2 9.3v5.4l4.6-2.7z',
+  ai: 'M10 3.5c.6 4.1 2.4 5.9 6.5 6.5-4.1.6-5.9 2.4-6.5 6.5-.6-4.1-2.4-5.9-6.5-6.5 4.1-.6 5.9-2.4 6.5-6.5zM17.5 13.8c.3 1.6 1 2.4 2.7 2.7-1.7.3-2.4 1-2.7 2.7-.3-1.7-1-2.4-2.7-2.7 1.7-.3 2.4-1.1 2.7-2.7z',
+  cloud: 'M7 18.5h10a3.5 3.5 0 0 0 .4-6.98 5 5 0 0 0-9.62-1.3A4.2 4.2 0 0 0 7 18.5z',
+  membership:
+    'M5.5 6h13A1.5 1.5 0 0 1 20 7.5v2.25a2.25 2.25 0 0 0 0 4.5v2.25a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5v-2.25a2.25 2.25 0 0 0 0-4.5V7.5A1.5 1.5 0 0 1 5.5 6zM14.5 8.5v7',
+};
+
+/* ---------- 刻度尺：选中那天左右各 4 天，有扣费的日子刻度长一点、下面点一颗墨点 ---------- */
+const chargeDays = new Set(still.upcoming.map((c) => toMs(c.date)));
+const ticks = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map((offset) => {
+  const ms = toMs(focus.date) + offset * DAY;
+  return { label: new Date(ms).getUTCDate(), center: offset === 0, charge: chargeDays.has(ms) };
+});
+const RULER_W = 316;
+
+/* ---------- 合计：只算订阅中的；年付除以 12 折到每个月 ---------- */
+const perMonth = (c: UpcomingCharge) => c.price[lang] / (c.cycle === 'yearly' ? 12 : 1);
+const monthly = still.upcoming.reduce((sum, c) => sum + perMonth(c), 0);
+const yearly = still.upcoming.reduce((sum, c) => sum + perMonth(c) * 12, 0);
+
+/* ---------- 提醒上的 App 图标 ---------- */
+const mark = productMarks[product.slug];
+const art = mark && markInstance(mark, `${product.slug}-subs`);
+
+/**
+ * 这张图自己的滚动时间线上的一段（cover 百分比）：0 是图的顶边刚从屏幕底下露出来，50 左右是图在屏幕正中。
+ * 写成 --from / --to 交给 data-scrub（global.css）和这里的几条关键帧。
+ */
+function cue(from: number, to: number) {
+  return `--from:cover ${from}%;--to:cover ${to}%`;
+}
+---
+
+<figure class:list={['subs', { 'subs--today': isToday }]} data-reveal>
+  <!-- 扣费提醒：App 发的通知 -->
+  <div class="notice" data-scrub="drop" style={cue(40, 48)}>
+    <span class="notice__icon" aria-hidden="true">
+      {
+        mark && art ? (
+          <svg viewBox={mark.viewBox}>
+            <defs set:html={art.defs} />
+            {art.paths.map((p) => (
+              <path d={p.d} fill={p.fill} />
+            ))}
+          </svg>
+        ) : null
+      }
+    </span>
+    <span class="notice__text">
+      <span class="notice__head">
+        <b class="notice__title">{t.noticeTitle}</b>
+        <span class="notice__time">{t.now}</span>
+      </span>
+      <span class="notice__body">{notice}</span>
+    </span>
+  </div>
+
+  <!-- 选中那一笔：还有几天、哪天从哪扣；右边是翻页（这里只是样子） -->
+  <div class="head" data-scrub="rise" style={cue(6, 20)}>
+    <div class="head__text">
+      <p class="head__count">{countdown}</p>
+      <p class="head__sub">{cardDate(focus.date)} · {focus.channel[lang]}</p>
+    </div>
+    <p class="pager" aria-hidden="true">
+      <svg class:list={['chev', { 'chev--off': still.focus === 0 }]} viewBox="0 0 10 16"><path d="M7.5 2 2 8l5.5 6"></path></svg>
+      <span>{still.focus + 1}/{still.upcoming.length}</span>
+      <svg class:list={['chev', { 'chev--off': still.focus === still.upcoming.length - 1 }]} viewBox="0 0 10 16"><path d="M2.5 2 8 8l-5.5 6"></path></svg>
+    </p>
+  </div>
+
+  <!-- 扇形票据：先画外面的，正中那张压在最上面 -->
+  <div class="fan">
+    {
+      fan.map(({ charge, rel, style }) => (
+        <div
+          class:list={['ticket', { 'ticket--center': rel === 0 }]}
+          data-scrub={rel === 0 ? 'lift' : 'deal'}
+          style={style}
+          aria-hidden={rel === 0 ? undefined : 'true'}
+        >
+          <svg class="ticket__shape" viewBox={`0 0 ${TW} ${TH}`} aria-hidden="true">
+            <path d={ticketPath} />
+            <line class="ticket__perf" x1="14" x2={TW - 14} y1={notchY} y2={notchY} />
+          </svg>
+          <div class="ticket__top" style={`height:${notchY}px`}>
+            <span class="ticket__icon" aria-hidden="true">
+              <svg class="ticket__blob" viewBox="0 0 46 46">
+                <path d={blobPath(46, 46, `subs-${charge.date}-${charge.category}`)} />
+              </svg>
+              <svg class="ticket__glyph" viewBox="0 0 24 24">
+                <path d={glyphs[charge.category]} />
+              </svg>
+            </span>
+            <span class="ticket__name">{charge.name[lang]}</span>
+            <span class="ticket__date">{cardDate(charge.date)}</span>
+          </div>
+          <div class="ticket__bottom">
+            <span class="ticket__amount">{money(charge.price[lang])}</span>
+            {foreignOf(charge) && <span class="ticket__foreign">{foreignOf(charge)}</span>}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <!-- 刻度尺：指针从正中那张下沿垂下来 -->
+  <div class="ruler" aria-hidden="true">
+    <span class="pointer" data-scrub="pointer" style={cue(30, 38)}></span>
+    <div class="ruler__track">
+      <svg class="ruler__line" viewBox={`0 0 ${RULER_W} 3`} preserveAspectRatio="none" data-scrub="wipe" style={cue(20, 36)}>
+        <path d={rulePath(RULER_W, 3, 'subs-ruler')} vector-effect="non-scaling-stroke"></path>
+      </svg>
+      <div class="ticks" data-scrub="fade" style={cue(26, 38)}>
+        {
+          ticks.map((tick, i) => (
+            <Fragment>
+              <span class:list={['tick', { 'tick--center': tick.center, 'tick--charge': tick.charge }]}>
+                <i class="tick__bar" />
+                <span class="tick__label">{tick.label}</span>
+                <i class="tick__dot" />
+              </span>
+              {i < ticks.length - 1 && (
+                <span class="minor">
+                  <i />
+                  <i />
+                </span>
+              )}
+            </Fragment>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- 合计 -->
+  <div class="sum" data-scrub="rise" style={cue(30, 42)}>
+    <InkRule hand heavy seed="subs-sum" class="sum__rule" />
+    <dl>
+      <div>
+        <dt>{t.monthly}</dt>
+        <dd>{money(monthly)}</dd>
+      </div>
+      <div>
+        <dt>{t.yearly}</dt>
+        <dd>{money(yearly)}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <figcaption class="meta case">{still.caption[lang]}</figcaption>
+</figure>
+
+<style>
+  .subs {
+    --scrub-timeline: --subs;
+    --red: var(--accent);
+    position: relative;
+    isolation: isolate;
+    width: 340px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    color: var(--ink);
+  }
+
+  /* 卡片是按手机上的大小画的，大屏上整体放大（和产品页那场演示一样） */
+  @media (min-width: 1100px) and (min-height: 760px) {
+    .subs {
+      zoom: 1.2;
+    }
+  }
+
+  @media (min-width: 1600px) and (min-height: 960px) {
+    .subs {
+      zoom: 1.4;
+    }
+  }
+
+  /* 最窄的手机上整体收一点，扇形不出边 */
+  @media (max-width: 374px) {
+    .subs {
+      zoom: 0.86;
+    }
+  }
+
+  /* ---------- 扣费提醒 ---------- */
+  .notice {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 30px;
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--ink) 9%, var(--bg-raise));
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--ink) 7%, transparent),
+      0 22px 44px -12px rgb(0 0 0 / 0.6);
+  }
+
+  /* 深色 App 图标：标志占图标的 760/1024 */
+  .notice__icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    aspect-ratio: 1;
+    border-radius: 22.5%;
+    background:
+      radial-gradient(ellipse 60% 52% at 26% 0%, rgb(255 255 255 / 0.05), transparent 72%),
+      linear-gradient(
+        150deg,
+        var(--icon-top, color-mix(in srgb, var(--bg-raise) 92%, var(--ink))) 0%,
+        var(--icon-mid, var(--bg-raise)) 38%,
+        var(--bg) 78%
+      );
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+
+  .notice__icon svg {
+    width: 74.2%;
+    height: auto;
+  }
+
+  .notice__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .notice__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .notice__title {
+    font-weight: 600;
+  }
+
+  .notice__time {
+    flex: none;
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+
+  /* ---------- 倒数和翻页 ---------- */
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .head__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .head__count {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .subs--today .head__count {
+    color: var(--red);
+  }
+
+  .head__sub {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+
+  .pager {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 4px;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chev {
+    width: 8px;
+    height: auto;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .chev--off {
+    stroke: var(--ink-4);
+  }
+
+  /* ---------- 扇形票据（舞台 316 × 242，票 186 × 222，和 App 一样） ---------- */
+  .fan {
+    position: relative;
+    align-self: center;
+    width: 316px;
+    height: 242px;
+  }
+
+  /* 地灯打在票据脚下 */
+  .fan::before {
+    content: '';
+    position: absolute;
+    inset: 10% -30% -24%;
+    z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) 22%, transparent), transparent);
+    pointer-events: none;
+  }
+
+  .ticket {
+    position: absolute;
+    left: calc(50% - 93px);
+    top: 10px;
+    width: 186px;
+    height: 222px;
+    display: flex;
+    flex-direction: column;
+    transform-origin: 50% 100%;
+    transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--s));
+    filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.4));
+  }
+
+  .ticket__shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .ticket__shape path {
+    fill: var(--bg-raise);
+    stroke: color-mix(in srgb, var(--ink) 18%, transparent);
+    stroke-width: 0.95;
+  }
+
+  .ticket--center .ticket__shape path {
+    stroke: color-mix(in srgb, var(--ink) 38%, transparent);
+    stroke-width: 1.3;
+  }
+
+  .ticket__perf {
+    stroke: color-mix(in srgb, var(--ink) 22%, transparent);
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-dasharray: 4 3.5;
+  }
+
+  .subs--today .ticket--center .ticket__shape path {
+    stroke: color-mix(in srgb, var(--red) 70%, transparent);
+  }
+
+  .subs--today .ticket--center .ticket__perf {
+    stroke: color-mix(in srgb, var(--red) 40%, transparent);
+  }
+
+  /* 两边的票只把字压淡一点，票面不透明（App 里 opacity 加在内容上、底在它后面） */
+  .ticket__top,
+  .ticket__bottom {
+    position: relative;
+    opacity: var(--o);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    text-align: center;
+  }
+
+  .ticket__top {
+    flex: none;
+    gap: 8px;
+  }
+
+  .ticket__bottom {
+    flex: 1;
+    gap: 3px;
+  }
+
+  /* 分类图标：随手涂出的淡墨底上一个描边图形 */
+  .ticket__icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+  }
+
+  .ticket__icon > * {
+    grid-area: 1 / 1;
+  }
+
+  .ticket__blob {
+    width: 100%;
+    height: 100%;
+    fill: color-mix(in srgb, var(--ink) 9%, transparent);
+  }
+
+  .ticket__glyph {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ticket__name {
+    max-width: 100%;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ticket__date {
+    font-size: 0.75rem;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .ticket__amount {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .subs--today .ticket--center .ticket__amount {
+    color: var(--red);
+  }
+
+  .ticket__foreign {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- 刻度尺 ---------- */
+  .ruler {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 14px;
+  }
+
+  .pointer {
+    width: 2.2px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--red);
+    transform-origin: 50% 0;
+  }
+
+  /* 线和刻度叠在同一格里：刻度从线上垂下来 */
+  .ruler__track {
+    display: grid;
+    width: 100%;
+  }
+
+  .ruler__track > * {
+    grid-area: 1 / 1;
+  }
+
+  .ruler__line {
+    width: 100%;
+    height: 3px;
+    overflow: visible;
+    fill: none;
+    stroke: color-mix(in srgb, var(--ink) 22%, transparent);
+    stroke-width: 1;
+    stroke-linecap: round;
+  }
+
+  .ticks {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .tick {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-height: 38px;
+  }
+
+  .tick__bar {
+    width: 1.2px;
+    height: 7px;
+    border-radius: 1px;
+    background: color-mix(in srgb, var(--ink) 25%, transparent);
+  }
+
+  .tick__label {
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    line-height: 1;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tick__dot {
+    width: 3.5px;
+    height: 3.5px;
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .tick--charge .tick__bar {
+    height: 10px;
+    background: color-mix(in srgb, var(--ink) 55%, transparent);
+  }
+
+  .tick--charge .tick__label {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .tick--charge .tick__dot {
+    background: color-mix(in srgb, var(--ink) 55%, transparent);
+  }
+
+  .tick--center .tick__bar {
+    width: 2px;
+    height: 14px;
+    background: var(--red);
+  }
+
+  .tick--center .tick__label {
+    font-weight: 700;
+    color: var(--red);
+  }
+
+  .tick--center .tick__dot {
+    background: var(--red);
+  }
+
+  .minor {
+    display: flex;
+    gap: 4px;
+    padding-top: 1.5px;
+  }
+
+  .minor i {
+    width: 0.9px;
+    height: 4.5px;
+    border-radius: 1px;
+    background: color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+
+  /* ---------- 合计 ---------- */
+  .sum {
+    margin-top: 22px;
+  }
+
+  .sum dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 16px;
+  }
+
+  .sum dl > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sum dl > div + div {
+    padding-left: 18px;
+    border-left: 1px solid var(--line);
+  }
+
+  .sum dt {
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+
+  .sum dd {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  figcaption {
+    margin-top: 22px;
+    text-align: center;
+  }
+
+  /* ---------- 跟着滚动演：时间线是这张图自己 ---------- */
+  .ticket {
+    --scrub: subs-deal;
+  }
+
+  .ticket--center {
+    --scrub: subs-lift;
+  }
+
+  .notice {
+    --scrub: subs-drop;
+  }
+
+  .pointer {
+    --scrub: subs-pointer;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .subs {
+        view-timeline: --subs block;
+      }
+    }
+  }
+
+  @keyframes subs-lift {
+    from {
+      opacity: 0;
+      transform: translate(0px, 40px) rotate(0deg) scale(0.96);
+    }
+  }
+
+  /* 从正中那张后面摊出来：起点藏在它后面，淡入只是为了它还没升上来时不露馅 */
+  @keyframes subs-deal {
+    from {
+      opacity: 0;
+      transform: translate(0px, 12px) rotate(0deg) scale(0.94);
+    }
+  }
+
+  @keyframes subs-drop {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -16px, 0) scale(0.97);
+    }
+  }
+
+  @keyframes subs-pointer {
+    from {
+      transform: scaleY(0);
+    }
+  }
+</style>

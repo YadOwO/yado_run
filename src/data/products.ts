@@ -78,6 +78,56 @@ export interface VaultStillData {
 export const dailyCost = (item: StillItem) => (item.price - (item.salePrice ?? 0)) / Math.max(item.days, 1);
 
 /**
+ * 产品页上单独讲一个功能的一节（芽豆账本的订阅管理）：排在功能列表后面，
+ * 左边标题和一段说明，右边这个功能的演示，下面几条要点和一行小字。
+ */
+export interface Spotlight {
+  /** 这一节的小标题，也是 HUD 左下角的区块名 */
+  label: L10n;
+  title: L10n;
+  body: L10n;
+  still: SpotlightStill;
+  /** 要点：一个短标题、一两句说明 */
+  points: Highlight[];
+  /** 要点下面一行小字：会员和非会员的区别这类 */
+  note?: L10n;
+}
+
+/** 功能专题里的演示，按 kind 挑 components/product/ 里的组件 */
+export type SpotlightStill = SubscriptionsStillData;
+
+/**
+ * 订阅（芽豆账本）：订阅页「概览」顶上那叠近期扣费的竖版票据摊开，账本红的指针落在一张上，下面是日期刻度尺
+ * （yadoA Features/Subscriptions/UserSubscriptionUpcomingFanView.swift）；上面落下一条扣费提醒，最下面是每月、每年的合计。
+ * 金额按页面语言的货币写（英文页美元、中文页人民币，货币在 i18n 的 subsStill.currency），日期按页面语言格式化。
+ */
+export interface SubscriptionsStillData {
+  kind: 'subscriptions';
+  caption: L10n;
+  /** 演示里的「今天」（YYYY-MM-DD），倒数几天从它算 */
+  today: string;
+  /** 近期扣费，按扣费日从近到远 */
+  upcoming: UpcomingCharge[];
+  /** 摊在正中、指针落在上面的那张（upcoming 的下标）；扣费提醒说的也是它 */
+  focus: number;
+}
+
+export interface UpcomingCharge {
+  name: L10n;
+  /** 和 App 的订阅分类一致，图标画在 SubscriptionsStill 里 */
+  category: 'media' | 'ai' | 'cloud' | 'membership';
+  /** 扣费日 YYYY-MM-DD */
+  date: string;
+  /** 每期金额：英文页按美元，中文页按人民币 */
+  price: Record<Lang, number>;
+  cycle: 'monthly' | 'yearly';
+  /** 扣费渠道，和 App 里的说法一致 */
+  channel: L10n;
+  /** 外币订阅的原价：页面的货币和它不同时，金额下面小字写出来 */
+  foreign?: { currency: string; amount: number };
+}
+
+/**
  * 产品自己的世界：产品页换成产品 App 深色外观的底色和墨色，线条照 App 的样子画，标题改用系统衬线（与 App 一致）。
  * 用深色外观而不是浅色，是为了和站点的暗场一路衔接：点进来仍然是暗的，但已经是这个 App 的样子。
  * 片框（HUD、文字、线条）仍然只有一种墨色；强调色仍是 Product.accent（它本来就是 App 深色外观里的那一档）。
@@ -123,6 +173,8 @@ export interface ProductPage {
   account: L10n;
   still?: Still;
   highlights: Highlight[];
+  /** 单独讲的功能，各成一节，排在功能列表后面、截图前面 */
+  spotlights?: Spotlight[];
   behind: { title: L10n; body: L10n };
   /**
    * App Store 截图每张的说明（图片的 alt 和下面那行字），按顺序对应
@@ -269,6 +321,107 @@ export const PRODUCTS: Product[] = [
           },
         },
       ],
+      // 订阅管理（yadoA docs/rules/subscription-rules.md）：基础的列表、合计、提醒、自动记账人人都有，
+      // 演示里的概览（扇形卡叠、刻度尺）和外币订阅是会员功能，图注和要点里都写明
+      spotlights: [
+        {
+          label: { en: 'Subscriptions', zh: '订阅管理' },
+          title: {
+            en: 'Track subscriptions, with a reminder before each charge',
+            zh: '订阅记在一处，扣费前提醒你',
+          },
+          body: {
+            en: 'Streaming, AI tools, cloud storage and anything else that renews, in one list: what they cost a month and a year, and which one charges next, when and through what. Get a reminder 1, 3 or 7 days before a charge, and before a trial ends so you can cancel in time.',
+            zh: '视频会员、AI 工具、云存储这类按期扣费的服务记在一处：每月、每年一共花多少，下一笔哪天扣、从哪扣，都看得清。扣费前 1 天、3 天或 7 天提醒你；试用快结束时也会提醒，不想续费可以及时取消。',
+          },
+          still: {
+            kind: 'subscriptions',
+            caption: {
+              en: 'Sample — Overview (Yado Asset Plus)',
+              zh: '示例 — 订阅概览（会员）',
+            },
+            today: '2026-12-15',
+            focus: 2,
+            upcoming: [
+              {
+                name: { en: 'Cloud storage', zh: '云存储' },
+                category: 'cloud',
+                date: '2026-12-15',
+                price: { en: 29.99, zh: 210 },
+                cycle: 'yearly',
+                channel: { en: 'App Store', zh: 'App Store' },
+              },
+              {
+                name: { en: 'Music streaming', zh: '音乐会员' },
+                category: 'media',
+                date: '2026-12-16',
+                price: { en: 10.99, zh: 15 },
+                cycle: 'monthly',
+                channel: { en: 'App Store', zh: '支付宝' },
+              },
+              {
+                name: { en: 'Video streaming', zh: '视频会员' },
+                category: 'media',
+                date: '2026-12-18',
+                price: { en: 15.49, zh: 25 },
+                cycle: 'monthly',
+                channel: { en: 'App Store', zh: 'App Store' },
+              },
+              {
+                name: { en: 'AI assistant', zh: 'AI 助手' },
+                category: 'ai',
+                date: '2026-12-20',
+                price: { en: 20, zh: 144 },
+                cycle: 'monthly',
+                channel: { en: 'Card on Website', zh: '官网信用卡' },
+                foreign: { currency: 'USD', amount: 20 },
+              },
+              {
+                name: { en: 'Delivery pass', zh: '外卖会员' },
+                category: 'membership',
+                date: '2026-12-24',
+                price: { en: 9.99, zh: 15 },
+                cycle: 'monthly',
+                channel: { en: 'Card on Website', zh: '微信支付' },
+              },
+            ],
+          },
+          points: [
+            {
+              title: { en: 'Say it, or use a screenshot', zh: '说一句，或者截个图' },
+              body: {
+                en: 'Tell Yado Assistant “Video streaming, $15.49 a month, on the 18th” and it’s added. Or pick up to 3 screenshots of your subscriptions and add them all at once; ones you already have are skipped.',
+                zh: '对芽豆助手说「视频会员每月 25，18 号扣」就记好了。也可以选最多 3 张订阅页的截图，里面的订阅一次加进来，已经记过的会跳过。',
+              },
+            },
+            {
+              title: { en: 'Found in your ledger', zh: '从账本里找出像订阅的' },
+              body: {
+                en: 'It looks through the last two years of expenses for ones with the same note, about the same price and a regular schedule that are still being charged. Tap Add to track one. Worked out on your iPhone, offline.',
+                zh: '在最近两年的支出里，按备注找出每期金额差不多、隔得很规律、最近还在扣的，点「加入」就记成订阅。只在手机上算，不联网。',
+              },
+            },
+            {
+              title: { en: 'Recorded when it charges', zh: '扣费时自动记一笔' },
+              body: {
+                en: 'Turn on Record Automatically and each charge is entered as an expense, also listed under Recurring. Leave it off to just keep track, so nothing you enter by hand is recorded twice.',
+                zh: '打开自动记账，每次扣费自动记一笔支出，在周期记账里也能看到。不打开就只记录订阅，不生成流水，和你手动记的不会重复。',
+              },
+            },
+            {
+              title: { en: 'Overview and calendar (Yado Asset Plus)', zh: '概览和月历（会员）' },
+              body: {
+                en: 'Upcoming charges fanned out as tickets you can swipe through, and a month calendar of what charges when, with this month split into paid, due today and upcoming.',
+                zh: '近期扣费摊成一叠票据，左右滑着翻；月历上看哪天扣、扣多少，本月已扣、今天扣、待扣分开算。',
+              },
+            },
+          ],
+          note: {
+            en: 'Up to 3 subscriptions without Yado Asset Plus (cancelled ones don’t count). Members can add as many as they like, including ones in other currencies.',
+            zh: '未开通会员时至多记 3 个订阅（已取消的不算），会员不限个数，也可以记外币订阅。',
+          },
+        },
+      ],
       behind: {
         title: { en: 'Drawn like a paper ledger', zh: '像一本纸质账簿' },
         body: {
@@ -302,7 +455,8 @@ export const PRODUCTS: Product[] = [
         en: [
           'Voice, text, and receipt-photo bookkeeping via Yado Assistant (split one sentence into multiple entries)',
           'Account-centered ledger covering cash, debit, credit cards, virtual accounts, investments, debts, and receivables with net-worth summary',
-          'Subscription tracking with renewal reminders and recurring transactions (up to 3 each without Plus; unlimited with Yado Asset Plus)',
+          'Subscription tracking: monthly and yearly totals, reminders 1, 3 or 7 days before each charge and before trials end, adding by voice, text or screenshot, spotting repeat charges already in your ledger, and optional automatic entries for each charge',
+          'Subscriptions and recurring transactions: up to 3 each without Plus; unlimited with Yado Asset Plus',
           'Weekly, monthly, and yearly income/expense charts, plus category breakdowns and asset analytics (Yado Asset Plus)',
           'Ledger currency selection and foreign-currency entries automatically converted to your main currency (Yado Asset Plus)',
           'On-device first: basic bookkeeping works without signing in; cloud sync is off by default; full data export/restore and Face ID / Passcode Lock',
@@ -310,7 +464,8 @@ export const PRODUCTS: Product[] = [
         zh: [
           '语音记账、打字与拍小票记账（芽豆助手）：一句话自动拆成多笔、分好类并匹配账户，也支持语音修改、删除和查询',
           '以账户为中心管理现金、储蓄卡、信用卡、虚拟账户、投资、负债与债权，账户页自动汇总净资产',
-          '订阅管理（扣费前提醒）与周期记账（未开通会员时各至多 3 条，会员不限数量）',
+          '订阅管理：影音、AI 工具、云存储等订阅记在一处，看每月、每年合计，扣费前 1、3 或 7 天提醒，试用结束前也提醒；可一句话或截图添加，可从账本里找出像订阅的支出，扣费时可自动记一笔',
+          '订阅管理与周期记账：未开通会员时各至多 3 条，会员不限数量',
           '按周、月、年查看收支图表；分类统计与资产分析（会员）支持趋势、负债率与构成分析',
           '自定义账本主币种；外币记账（会员）自动按汇率折算成主币种',
           '本机优先：基础记账不登录也能用，云端同步默认关闭；支持面容 ID / 密码锁与完整数据导出备份',
