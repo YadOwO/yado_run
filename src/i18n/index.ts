@@ -171,6 +171,19 @@ const en = {
     total: 'Held purchase total',
     status: { 'in-use': 'In use', retired: 'Retired', sold: 'Sold' },
   },
+  /** 产品页演示「订阅概览」（芽豆账本）里的字，和 App 里的说法一致（yadoA Localizable.xcstrings 的 subscription.*） */
+  subsStill: {
+    /** 演示金额用的货币：英文页美元，中文页人民币 */
+    currency: 'USD',
+    inDays: (n: number) => (n === 1 ? 'In 1 day' : `In ${n} days`),
+    dueToday: 'Due Today',
+    monthly: 'Monthly',
+    yearly: 'Yearly',
+    /** 扣费提醒的通知，和 App 发的同一句话 */
+    noticeTitle: 'Subscription Renewing Soon',
+    noticeBody: (name: string, date: string, amount: string) => `${name} will charge ${amount} on ${date}.`,
+    now: 'now',
+  },
   credits: {
     heading: 'Credits',
     roles: [
@@ -324,6 +337,16 @@ const zh: typeof en = {
     perDay: '/天',
     total: '持有购入总值',
     status: { 'in-use': '使用中', retired: '已退役', sold: '已售出' },
+  },
+  subsStill: {
+    currency: 'CNY',
+    inDays: (n: number) => `${n} 天后`,
+    dueToday: '今天扣',
+    monthly: '每月约',
+    yearly: '每年约',
+    noticeTitle: '订阅即将扣费',
+    noticeBody: (name: string, date: string, amount: string) => `「${name}」将在 ${date} 扣费 ${amount}。`,
+    now: '现在',
   },
   credits: {
     heading: '制作',

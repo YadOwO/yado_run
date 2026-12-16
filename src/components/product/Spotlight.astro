@@ -1,0 +1,205 @@
+---
+/**
+ * 产品页上单独讲一个功能的一节（产品数据里的 page.spotlights，例如芽豆账本的订阅管理）。
+ * 左边小标题、标题和一段说明，右边这个功能的演示；下面一排要点，最后一行小字（会员和非会员的区别这类）。
+ * 上面紧挨着功能列表（最后一行自带分隔线），所以这一节顶上不再画线，靠强调色的小标题开头。
+ * 线条和编号照产品的画法：手绘（芽豆账本）是随手画的墨线和涂出的色块，否则是直细线和细线方框。
+ * 窄屏上从上往下排：文字、演示、要点。
+ */
+import InkRule from '@/components/ink/InkRule.astro';
+import { blobPath } from '@/components/ink/handDrawn';
+import SubscriptionsStill from '@/components/product/SubscriptionsStill.astro';
+import type { Product, Spotlight } from '@/data/products';
+import type { Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  product: Product;
+  spotlight: Spotlight;
+  /** HUD 上的场景编号 */
+  scene: string;
+  /** 产品 App 是手绘笔迹的（theme.lines === 'hand'） */
+  hand: boolean;
+}
+
+const { lang, product, spotlight, scene, hand } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+const seed = `${product.slug}-spotlight-${scene}`;
+---
+
+<section
+  class:list={['spot', { 'spot--hand': hand }]}
+  data-scene={scene}
+  data-scene-label={spotlight.label[lang]}
+  data-scene-accent={product.accent}
+>
+  <div class="spot__main">
+    <div class="spot__text">
+      <p class="meta spot__kicker" data-reveal>// {spotlight.label[lang]}</p>
+      <h2 class="display spot__title" data-reveal style="--i:1">{spotlight.title[lang]}</h2>
+      <p class="lede spot__body" data-reveal style="--i:2">{spotlight.body[lang]}</p>
+    </div>
+    <div class="spot__still">
+      {spotlight.still.kind === 'subscriptions' && <SubscriptionsStill still={spotlight.still} lang={lang} product={product} />}
+    </div>
+  </div>
+
+  <ol class="spot__points">
+    {
+      spotlight.points.map((point, i) => (
+        <li class="point" data-reveal style={`--i:${i}`}>
+          <InkRule hand={hand} seed={`${seed}-point-${i}`} class="point__rule" />
+          <span class="meta point__no">
+            {hand && (
+              <svg class="point__blob" viewBox="0 0 34 34" aria-hidden="true">
+                <path d={blobPath(34, 34, `${seed}-point-${i}`)} />
+              </svg>
+            )}
+            <span>{pad(i + 1)}</span>
+          </span>
+          <h3 class="display point__title">{point.title[lang]}</h3>
+          <p class="point__body">{point.body[lang]}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  {spotlight.note && <p class="spot__note" data-reveal>{spotlight.note[lang]}</p>}
+</section>
+
+<style>
+  .spot {
+    position: relative;
+    margin: 0 var(--gutter);
+    padding: clamp(64px, 12svh, 140px) 0 clamp(48px, 8svh, 96px);
+  }
+
+  .spot__main {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+    row-gap: clamp(48px, 8svh, 80px);
+    align-items: center;
+  }
+
+  .spot__text {
+    grid-column: 1 / span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .spot__kicker {
+    color: var(--accent);
+  }
+
+  .spot__title {
+    font-size: var(--fs-h2);
+  }
+
+  .spot__still {
+    grid-column: 7 / span 6;
+    display: grid;
+    place-items: center;
+  }
+
+  /* ---------- 要点 ---------- */
+  .spot__points {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(20px, 2.6vw, 44px);
+    row-gap: 44px;
+    margin-top: clamp(64px, 11svh, 128px);
+  }
+
+  .point {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-top: 24px;
+  }
+
+  .point > :global(.point__rule) {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+  }
+
+  /* 直细线：编号框进细线方框（和功能列表的编号一样） */
+  .point__no {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+
+  /* 手绘：编号写在一块随手涂出的墨色底上 */
+  .spot--hand .point__no {
+    border: 0;
+    background: none;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+
+  .point__no > * {
+    grid-area: 1 / 1;
+  }
+
+  .point__blob {
+    width: 100%;
+    height: 100%;
+    fill: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  .point__title {
+    font-size: clamp(1.1875rem, 1.5vw, 1.4375rem);
+    line-height: 1.25;
+  }
+
+  :lang(zh) .point__title {
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    line-height: 1.4;
+  }
+
+  .point__body {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+
+  .spot__note {
+    max-width: 48em;
+    margin-top: clamp(36px, 6svh, 56px);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+
+  /* ---------- 窄一点：要点两列；再窄：文字、演示、要点从上往下排 ---------- */
+  @media (max-width: 1100px) {
+    .spot__points {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .spot__text,
+    .spot__still {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .spot__points {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 36px;
+    }
+  }
+</style>
