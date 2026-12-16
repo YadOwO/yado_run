@@ -63,6 +63,7 @@ const headingLines = t.slate.count(inProduction);
                   <span class="credit__titles">
                     <StatusChip status={product.status} lang={lang} />
                     <span class="display name">{product.name[lang]}</span>
+                    {product.kind && <span class="meta case kind">{product.kind[lang]}</span>}
                   </span>
                   <Cta class="go" />
                 </span>
@@ -216,6 +217,12 @@ const headingLines = t.slate.count(inProduction);
   :lang(zh) .name {
     font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
     font-weight: 500;
+  }
+
+  /* 名字下面一行写它是做什么的 App（kind），窄海报上允许换行 */
+  .kind {
+    color: var(--ink-2);
+    line-height: 1.4;
   }
 
   .credit > :global(.go) {
