@@ -1,7 +1,7 @@
 ---
 app: Yado Vault
 title: Third-Party Sharing List
-updated: 2026-12-10
+updated: 2026-12-16
 effective: 2026-12-10
 ---
 
@@ -32,7 +32,7 @@ The services below are provided by iOS and your own Apple Account. You turn them
 | System photo picker and Photos | Apple (on your phone) | When you import, delete originals or save back to your library | The photos and videos you choose, processed on your phone only |
 | App Store (in-app purchases) | Apple | When you view prices, buy or restore purchases | Purchases, payment, renewals and refunds are handled by Apple, and we never receive your payment details or Apple Account; the App verifies Apple-signed transactions on your phone |
 
-iCloud, the App Store and these other services are covered by [Apple's Privacy Policy](https://www.apple.com/legal/privacy/).
+iCloud, the App Store and these other services are covered by [Apple's Privacy Policy](https://www.apple.com/legal/privacy/). For Apple Accounts whose country or region is mainland China, iCloud is operated by AIPO Cloud (Guizhou) Technology Co. Ltd under its own terms.
 
 ## 5. Services used by our website and mailbox
 
