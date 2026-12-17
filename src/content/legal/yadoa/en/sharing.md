@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Third-Party Sharing List
-updated: 2026-12-14
+updated: 2026-12-17
 effective: 2026-11-09
 ---
 
@@ -11,7 +11,7 @@ When the list changes, we update this page and the date at the top. **If we add 
 
 ## 1. AI model providers
 
-AI bookkeeping needs a large language model to understand what you say and the images you send. Depending on the model tier you choose, the request (for example, whether it includes an image) and each provider's availability, we use one or more of the providers below. **We will ask for your explicit permission before you first use AI bookkeeping. If you don't use AI bookkeeping, none of your ledger content is sent to these providers (except the subscription icon lookup when you're signed in, which may send only a subscription name; see "Subscription icon lookup" below).**
+AI bookkeeping needs a large language model to understand what you say and the images you send. Depending on the model tier you choose, the request (for example, whether it includes an image) and each provider's availability, we use one or more of the providers below. **We will ask for your explicit permission before you first use AI bookkeeping. If you don't use AI bookkeeping, none of your ledger content is sent to these providers (except the subscription icon lookup when you're signed in, which may send only a subscription name, and the AI format check when importing bills; see "Subscription icon lookup" and "Importing bills from other apps" below).**
 
 **What is sent** (the same for every provider):
 
@@ -40,6 +40,10 @@ When you're signed in and open the Subscriptions page, our server looks up icons
 | Our server (yado_ai) | Us | Checks our own icon library first | The same regional server as AI bookkeeping above |
 | Apple App Store search and image CDN (mzstatic.com) | Apple Inc. | Search when the library has no match; download icon images | Covered by Apple's Privacy Policy |
 | Alibaba Cloud Model Studio (Bailian) / OpenRouter | As above | Identifies the service name when search finds nothing | Used by region, same as AI bookkeeping |
+
+### Importing bills from other apps
+
+When you import bills from WeChat, Alipay or other bookkeeping apps, the file is read and converted on your device. Only when the App doesn't recognize the format, or needs merchant names to pick categories, our server sends the following to the AI provider above (by your region, the same as AI bookkeeping): **at most the first 30 lines of the file as written, the values of a few category columns, merchant names that need a category with the item description from their first appearance, your category list, ledger currency and App language.** The whole bill and your account ID are not sent, and our server doesn't keep this content after processing.
 
 ## 2. Sign-in and system services
 
