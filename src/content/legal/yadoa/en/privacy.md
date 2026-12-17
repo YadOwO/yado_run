@@ -144,7 +144,7 @@ We provide your information to third parties only in the cases below. See the [T
 - **Apple**: Apple verifies your identity when you use Sign in with Apple, and on devices without on-device recognition, iOS sends speech to Apple for recognition. iOS handles this directly; we are not involved.
 - **In-app purchases**: when you buy points or become a member in the App, Apple handles payment through the App Store, and we never receive your payment details. We give Apple a randomly generated purchase identifier so it can tell which account a purchase belongs to; it contains none of your account information.
 
-**If we add a new recipient, we will update the list and ask for your permission again before you next use the related feature.**
+**If we start providing your information to a new third party, we will update the list and ask for your permission again before you next use the related feature.**
 
 ### Service providers
 

@@ -7,7 +7,7 @@ effective: 2026-11-09
 
 This list is part of our [Privacy Policy](/legal/yadoa/privacy/). It covers every case in which the App provides personal information to third parties or has it processed by service providers, and every third-party library in the App.
 
-When the list changes, we update this page and the date at the top. **If we add a new recipient, we will ask for your permission again before you next use the related feature.**
+When the list changes, we update this page and the date at the top. **If we start providing your information to a new third party, we will ask for your permission again before you next use the related feature. If we add a new service provider that processes data on our behalf, we will list it here.**
 
 ## 1. AI model providers
 
