@@ -9,7 +9,7 @@ import NextChapter from '@/components/NextChapter.astro';
 import TitleCard from '@/components/TitleCard.astro';
 import Feature from '@/components/works/Feature.astro';
 import Slate from '@/components/works/Slate.astro';
-import { chapterNo, getChapter } from '@/data/chapters';
+import { getChapter } from '@/data/chapters';
 import { featuredProduct } from '@/data/products';
 import { worksJsonLd } from '@/data/seo';
 import { strings, type Lang } from '@/i18n';
@@ -34,7 +34,7 @@ const site = Astro.site ?? new URL('https://my.yado1225.top');
   firstScene={`01 — ${label}`}
 >
   <TitleCard scene="01" label={label} cue={{ href: '#coming-soon', label: t.hero.scroll }}>
-    <p class="meta kicker" data-enter>// {chapterNo('works')} — {label}</p>
+    <p class="meta kicker" data-enter>// {label}</p>
     <h1 class="display title" data-enter-lines>
       <span class="mask-line"><span style="--i:1">{t.works.title}</span></span>
     </h1>

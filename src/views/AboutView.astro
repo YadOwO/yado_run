@@ -9,7 +9,7 @@ import NextChapter from '@/components/NextChapter.astro';
 import Signature from '@/components/Signature.astro';
 import TitleCard from '@/components/TitleCard.astro';
 import { hobbies, profile } from '@/data/about';
-import { chapterNo, chapterPath, getChapter } from '@/data/chapters';
+import { chapterPath, getChapter } from '@/data/chapters';
 import { aboutJsonLd } from '@/data/seo';
 import { contact, href, strings, type Lang } from '@/i18n';
 
@@ -37,7 +37,7 @@ const site = Astro.site ?? new URL('https://my.yado1225.top');
 >
   <!-- 01 标题卡：签名当片名，旁边是一张 CAD 铭牌式人物介绍卡 -->
   <TitleCard scene="01" label={label} cue={{ href: '#hobbies', label: t.hero.scroll }}>
-    <p class="meta kicker" data-enter>// {chapterNo('about')} — {label}</p>
+    <p class="meta kicker" data-enter>// {label}</p>
     <h1 class="name">
       <Signature draw hat="large" class="sig" />
     </h1>
