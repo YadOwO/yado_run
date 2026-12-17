@@ -160,10 +160,10 @@ const hat = seasonShipped ? hats[product.slug] : undefined;
     translate: 0 -6svh;
   }
 
-  /* 海报底部压着片名，标志往上让一点 */
+  /* 海报底部压着名称和简介（简介可能换成两行），标志缩小并上移，免得被文字盖住 */
   .keyart--poster .mark svg {
-    height: 46%;
-    translate: 0 -9%;
+    height: 40%;
+    translate: 0 -27%;
   }
 
   /* ---------- App 图标（深色外观） ---------- */

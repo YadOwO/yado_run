@@ -18,13 +18,17 @@ export const GET: APIRoute = async ({ site }) => {
   ];
   const base = site ?? new URL('https://my.yado1225.top');
   const abs = (path: string) => new URL(path, base).href;
+  const lastmod = new Date().toISOString().slice(0, 10);
 
   const urls = paths.flatMap((path) =>
     LOCALES.map((lang) => {
-      const alternates = LOCALES.map(
-        (alt) => `    <xhtml:link rel="alternate" hreflang="${htmlLang[alt]}" href="${abs(href(alt, path))}" />`,
-      ).join('\n');
-      return `  <url>\n    <loc>${abs(href(lang, path))}</loc>\n${alternates}\n  </url>`;
+      const alternates = [
+        ...LOCALES.map(
+          (alt) => `    <xhtml:link rel="alternate" hreflang="${htmlLang[alt]}" href="${abs(href(alt, path))}" />`,
+        ),
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(href('en', path))}" />`,
+      ].join('\n');
+      return `  <url>\n    <loc>${abs(href(lang, path))}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`;
     }),
   );
 

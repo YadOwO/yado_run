@@ -18,7 +18,7 @@ import InkRule from '@/components/ink/InkRule.astro';
 import { markInstance, productMarks } from '@/components/productMarks';
 import SantaHat from '@/components/season/SantaHat.astro';
 import { hobbies, profile } from '@/data/about';
-import { chapterNo, chapterPath, getChapter } from '@/data/chapters';
+import { chapterPath, getChapter } from '@/data/chapters';
 import { PRODUCTS, isPublicStatus, productPath, themeVars, type Product, type ProductPage } from '@/data/products';
 import { hats, seasonShipped } from '@/data/season';
 import { href, otherLang, strings, type Lang } from '@/i18n';
@@ -196,7 +196,7 @@ const markers = scenes.map((scene, i) => {
       <div class="subject">
         <div class="person-head">
           <p class="meta person-kicker" data-scrub="fade" style={at(10, 18)}>
-            // {chapterNo('about')} — {about.title[lang]}
+            // {about.title[lang]}
           </p>
           <h2 class="display intro">
             {
@@ -240,7 +240,7 @@ const markers = scenes.map((scene, i) => {
       </div>
       <div class="text">
         <div class="titles" data-scrub="rise" style={lineup.titles}>
-          <p class="meta card-kicker">// {chapterNo('works')} — {works.title[lang]}</p>
+          <p class="meta card-kicker">// {works.title[lang]}</p>
           <h2 class="display name">{t.works.title}</h2>
         </div>
         <div class="side" data-scrub="rise" style={lineup.side}>
