@@ -96,7 +96,7 @@ const APPS = [
       en: 'A ledger that listens. Say it once, and it is written down.',
     },
     lead: {
-      zh: '芽豆账本是一款面向 iPhone（iOS 18 及以上）的 AI 语音记账与多账户净资产管理应用。打开即可记账，支持语音、文字、小票与账单导入；数据先保存在本机，按需开启登录与加密云同步。',
+      zh: '芽豆账本是一款面向 iPhone（iOS 18 及以上）的 AI 语音记账与多账户净资产管理应用。打开即可记账，支持语音、打字与拍小票记账；数据先保存在本机，按需开启登录与加密云同步。',
       en: 'Yado Asset is an AI voice expense tracker and multi-account net worth app for iPhone (iOS 18+). Open and log by voice, text, or receipt scan. Local-first by default, with optional sign-in and encrypted cloud sync.',
     },
     features: {
@@ -291,6 +291,8 @@ function transformLegalPage(app, lang, doc) {
 
   let html = readFileSync(srcPath, 'utf8');
   html = html.replaceAll(SOURCE_ORIGIN, TARGET_ORIGIN);
+  // dist-cn 不复制 _astro/ 目录，去掉 Astro 注入的模块脚本，避免 404
+  html = html.replace(/<script\b[^>]*\bsrc="\/_astro\/[^"]*"[^>]*><\/script>/g, '');
 
   const supportHref = lang === 'zh' ? `/zh/works/${app.slug}/` : `/works/${app.slug}/`;
   const supportLabel = lang === 'zh' ? `${app.name.zh}支持页` : `${app.name.en} Support`;
