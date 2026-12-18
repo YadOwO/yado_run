@@ -40,7 +40,7 @@ The items below have nothing to do with the App itself. They are involved only w
 
 | Service | Operator | When | Information | Location |
 | --- | --- | --- | --- | --- |
-| Alibaba Cloud (website hosting) | Alibaba Cloud Computing Ltd. | You open the support page, Privacy Policy, Terms of Use or this list on `yadov.yadoapp.top`, in the App or in a browser | Your IP address, browser and system information, the time and the page requested | Mainland China |
+| Alibaba Cloud (website hosting) | Alibaba Cloud Computing Ltd. | You open the support page, Privacy Policy, Terms of Use or this list on `my.yadoapp.top`, in the App or in a browser | Your IP address, browser and system information, the time and the page requested | Mainland China |
 | Vercel (website hosting) | Vercel Inc. | Earlier versions of the App or browsers opening the corresponding pages on `my.yado1225.top` | Your IP address, browser and system information, the time and the page requested | United States (served through a global network) |
 | Gmail (our mailbox) | Google LLC | You send feedback to yado.support@gmail.com | Your email address and the content of your email | United States |
 
