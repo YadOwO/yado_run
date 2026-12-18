@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Third-Party Sharing List
-updated: 2026-12-17
+updated: 2026-12-18
 effective: 2026-11-09
 ---
 
@@ -96,3 +96,14 @@ Yado Asset and Yado Items are developed and operated by the same developer, and 
 - You can revoke at any time in the same place, and nothing is read after that;
 - Accounts on our Guangzhou servers (App Store region mainland China when you signed in or signed up) can't use Data Linking for now;
 - On our US servers the two apps share one Yado account, so the nickname and profile photo you set in Yado Asset appear on the profile pages of both apps; this is not Data Linking and needs no authorization.
+
+## 6. Services used by our website
+
+The items below have nothing to do with the App itself. They are involved only when you open the documents on our website:
+
+| Service | Operator | When | Information | Location |
+| --- | --- | --- | --- | --- |
+| Alibaba Cloud (website hosting) | Alibaba Cloud Computing Co., Ltd. | You open the support page, Privacy Policy, Terms of Use or this list on `my.yadoapp.top`, in the App or in a browser | Your IP address, browser and system information, the time and the page requested | Mainland China |
+| Vercel (website hosting) | Vercel Inc. | You open the corresponding pages on `my.yado1225.top`, in the App or in a browser | Your IP address, browser and system information, the time and the page requested | United States (served through a global network) |
+
+These pages contain no analytics, advertising or tracking code and set no cookies. These providers only host our website as part of their services.
