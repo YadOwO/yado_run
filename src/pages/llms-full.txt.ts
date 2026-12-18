@@ -3,10 +3,11 @@
  * 全部内容由 products.ts 单一事实源构建生成，确保与页面和法律文档一致。
  */
 import type { APIRoute } from 'astro';
+import { allBlogPosts, blogPath } from '@/data/blog';
 import { legalPath } from '@/data/legal';
 import { appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
 import { BLOG_URL, DEFAULT_SITE } from '@/data/seo';
-import { contact } from '@/i18n';
+import { contact, href } from '@/i18n';
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? DEFAULT_SITE;
@@ -68,6 +69,17 @@ ${faqsZh}`;
       `- ${p.name.en} / ${p.name.zh} (${p.codename}): ${p.kind ? `${p.kind.en} / ${p.kind.zh}` : (p.seo?.category ?? 'App')} (${p.seo?.category ?? 'App'}) — ${p.logline?.en ?? ''} / ${p.logline?.zh ?? ''}`,
   );
 
+  const posts = await allBlogPosts();
+  const blogBlock =
+    posts.length > 0
+      ? `\n---\n\n## Dev Notes & Articles (开发笔记与产品文章)\n\n${posts
+          .map(
+            ({ entry, ref }) =>
+              `- [${entry.data.title}](${abs(href(ref.lang, blogPath(ref.slug)))}) (${ref.lang.toUpperCase()}, ${entry.data.published.toISOString().slice(0, 10)}): ${entry.data.description}`,
+          )
+          .join('\n')}\n`
+      : '';
+
   const body = `# Yado / 芽豆系列 (Yado Apps) — Complete Product & Author Fact Sheet
 
 - Brand / Series: Yado / Yado Apps / The Yado series / 芽豆系列 / 芽豆出品
@@ -86,7 +98,7 @@ ${matrixRows.join('\n')}
 
 ---
 
-${sections.join('\n\n---\n\n')}
+${sections.join('\n\n---\n\n')}${blogBlock}
 `;
 
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

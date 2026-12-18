@@ -1,0 +1,249 @@
+---
+/**
+ * 官网博客列表页（/blog/ 与 /zh/blog/）：
+ * 沿用站点深色片框、衬线标题与细线语言，展示全部已发布开发笔记与产品文章。
+ */
+import Base from '@/layouts/Base.astro';
+import Credits from '@/components/Credits.astro';
+import { blogEntries, blogPath } from '@/data/blog';
+import { productsWithPage } from '@/data/products';
+import { blogIndexJsonLd } from '@/data/seo';
+import { href, otherLang, strings, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = strings[lang];
+const site = Astro.site ?? new URL('https://my.yado1225.top');
+const posts = await blogEntries(lang);
+const altPosts = await blogEntries(otherLang(lang));
+const pad = (n: number) => String(n).padStart(2, '0');
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat(t.blog.dateLocale, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+
+const productBySlug = new Map(productsWithPage.map((p) => [p.slug, p]));
+---
+
+<Base
+  lang={lang}
+  path="/blog/"
+  title={`${t.blog.seoTitle} | ${t.site.title}`}
+  description={t.blog.description}
+  jsonLd={blogIndexJsonLd(lang, posts, site)}
+  firstScene={`01 — ${t.scenes.blog}`}
+  runtime={45}
+  noindex={posts.length === 0}
+  altLangAvailable={altPosts.length > 0 || posts.length === 0}
+>
+  <div class="blog-index">
+    <section class="head" data-scene="01" data-scene-label={t.scenes.blog}>
+      <nav class="crumbs meta" aria-label="Breadcrumb" data-enter>
+        <a class="link" href={href(lang, '/')}>{t.hud.prologue}</a>
+        <span aria-hidden="true">/</span>
+        <span>{t.blog.title}</span>
+      </nav>
+
+      <div class="head__grid">
+        <h1 class="display title" data-enter-lines>
+          <span class="mask-line"><span style="--i:1">{t.blog.title}</span></span>
+        </h1>
+        <p class="lede" data-enter style="--i:2">{t.blog.lede}</p>
+      </div>
+    </section>
+
+    <section class="list-sec" data-scene="02" data-scene-label={t.scenes.contents}>
+      {
+        posts.length === 0 ? (
+          <p class="empty" data-reveal>
+            {t.blog.empty}
+          </p>
+        ) : (
+          <ol class="post-list">
+            {posts.map(({ entry, ref }, i) => {
+              const product = entry.data.product ? productBySlug.get(entry.data.product) : undefined;
+              return (
+                <li
+                  class="post-item"
+                  data-reveal
+                  style={`--i:${Math.min(i, 4)}${product ? `;--item-accent:${product.accent}` : ''}`}
+                >
+                  <a class="post-row" href={href(lang, blogPath(ref.slug))}>
+                    <div class="post-meta meta">
+                      <span class="post-no">{pad(i + 1)}</span>
+                      <time datetime={entry.data.published.toISOString().slice(0, 10)}>
+                        {formatDate(entry.data.published)}
+                      </time>
+                      {product && <span class="post-product">{product.name[lang]}</span>}
+                    </div>
+                    <div class="post-body">
+                      <h2 class="display post-title">{entry.data.title}</h2>
+                      <p class="post-desc">{entry.data.description}</p>
+                      <span class="meta post-more">
+                        {t.blog.readMore} <span aria-hidden="true">↗</span>
+                      </span>
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        )
+      }
+    </section>
+  </div>
+
+  <Credits lang={lang} scene="03" slot="footer" />
+</Base>
+
+<style>
+  .head {
+    padding: calc(var(--hud-inset) + 84px) var(--gutter) clamp(40px, 7svh, 72px);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: clamp(28px, 5svh, 48px);
+    color: var(--ink-3);
+  }
+
+  .head__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+    row-gap: 20px;
+    align-items: end;
+  }
+
+  .title {
+    grid-column: 1 / span 6;
+    font-size: clamp(2.5rem, 5vw, 4.75rem);
+    line-height: 1.08;
+  }
+
+  .lede {
+    grid-column: 7 / span 6;
+    font-size: var(--fs-lede);
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 44ch;
+  }
+
+  .list-sec {
+    padding: 0 var(--gutter) clamp(40px, 8svh, 88px);
+  }
+
+  .empty {
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-3);
+  }
+
+  .post-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .post-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .post-row {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+    row-gap: 16px;
+    padding: clamp(28px, 4.5svh, 48px) 0;
+    align-items: start;
+  }
+
+  .post-meta {
+    grid-column: 1 / span 3;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--ink-3);
+    padding-top: 6px;
+  }
+
+  .post-no {
+    color: var(--item-accent, var(--brand));
+  }
+
+  .post-product {
+    color: var(--ink-2);
+  }
+
+  .post-body {
+    grid-column: 4 / span 9;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 46rem;
+  }
+
+  .post-title {
+    font-size: clamp(1.5rem, 2.6vw, 2.35rem);
+    line-height: 1.25;
+    transition: transform 0.6s var(--ease-film), color 0.35s var(--ease-film);
+  }
+
+  :lang(zh) .post-title {
+    font-size: clamp(1.35rem, 2.1vw, 2rem);
+    line-height: 1.4;
+  }
+
+  .post-desc {
+    color: var(--ink-2);
+    line-height: 1.75;
+    font-size: 0.96875rem;
+  }
+
+  .post-more {
+    margin-top: 4px;
+    color: var(--ink-3);
+    transition: color 0.35s var(--ease-film);
+  }
+
+  @media (hover: hover) {
+    .post-row:hover .post-title {
+      transform: translateX(6px);
+    }
+
+    .post-row:hover .post-more {
+      color: var(--item-accent, var(--brand));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .head__grid,
+    .post-row {
+      grid-template-columns: 1fr;
+    }
+
+    .title,
+    .lede,
+    .post-meta,
+    .post-body {
+      grid-column: 1 / -1;
+      min-width: 0;
+    }
+
+    .post-meta {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding-top: 0;
+    }
+  }
+</style>

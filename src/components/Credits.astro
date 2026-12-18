@@ -7,8 +7,9 @@
  */
 import Signature from './Signature.astro';
 import XmasTree from './season/XmasTree.astro';
+import { blogEntries } from '@/data/blog';
 import { seasonShipped } from '@/data/season';
-import { contact, strings, type Lang } from '@/i18n';
+import { contact, href, strings, type Lang } from '@/i18n';
 
 interface Props {
   lang: Lang;
@@ -19,6 +20,7 @@ const { lang, scene } = Astro.props;
 const t = strings[lang];
 const year = new Date().getFullYear();
 const host = Astro.site?.host ?? 'my.yado1225.top';
+const hasBlog = (await blogEntries(lang)).length > 0;
 ---
 
 <footer class="credits" data-scene={scene} data-scene-label={t.scenes.credits}>
@@ -48,6 +50,18 @@ const host = Astro.site?.host ?? 'my.yado1225.top';
         <a class="link" href={contact.github.url} rel="noopener">{contact.github.handle}</a>
       </dd>
     </div>
+    {
+      hasBlog && (
+        <div class="row" data-reveal style={`--i:${t.credits.roles.length + 2}`}>
+          <dt class="meta">{t.credits.blog}</dt>
+          <dd>
+            <a class="link" href={href(lang, '/blog/')}>
+              {t.credits.blogLabel}
+            </a>
+          </dd>
+        </div>
+      )
+    }
   </dl>
 
   <div class="end">

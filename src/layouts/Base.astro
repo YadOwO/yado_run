@@ -22,6 +22,8 @@ interface Props {
   path: string;
   title?: string;
   description?: string;
+  /** Open Graph 类型，文章页传 `article` */
+  ogType?: 'website' | 'article';
   /** 社交分享卡片图路径（相对站点根目录），默认 `/og-image.png` */
   ogImage?: string;
   /** 社交分享卡片图替代文字 */
@@ -40,6 +42,8 @@ interface Props {
   theme?: ProductTheme;
   /** 不进搜索引擎的页面（404）：输出 noindex，不输出 canonical、hreflang 和 og:url */
   noindex?: boolean;
+  /** 另一种语言版本是否存在（单语博客文章时设为 false，避免输出指向 404 的 hreflang 与语言切换） */
+  altLangAvailable?: boolean;
   /** HUD 右上角的语言切换；404 只有一页、两种语言写在一起，就不要它 */
   langSwitch?: boolean;
 }
@@ -47,6 +51,7 @@ interface Props {
 const {
   lang,
   path,
+  ogType = 'website',
   opening = false,
   firstScene,
   runtime = 90,
@@ -54,6 +59,7 @@ const {
   appStoreId,
   jsonLd,
   noindex = false,
+  altLangAvailable = true,
   langSwitch = true,
 } = Astro.props;
 const t = strings[lang];
@@ -85,17 +91,23 @@ const themeStyle = theme ? themeVars(theme) : undefined;
       ) : (
         <>
           <link rel="canonical" href={canonical} />
-          <link rel="alternate" hreflang="en" href={new URL(href('en', path), site).href} />
-          <link rel="alternate" hreflang="zh-CN" href={new URL(href('zh', path), site).href} />
-          <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).href} />
+          {altLangAvailable ? (
+            <>
+              <link rel="alternate" hreflang="en" href={new URL(href('en', path), site).href} />
+              <link rel="alternate" hreflang="zh-CN" href={new URL(href('zh', path), site).href} />
+              <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).href} />
+            </>
+          ) : (
+            <link rel="alternate" hreflang={htmlLang[lang]} href={canonical} />
+          )}
         </>
       )
     }
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={t.site.name} />
     <meta property="og:locale" content={ogLocale} />
-    <meta property="og:locale:alternate" content={ogAltLocale} />
+    {altLangAvailable && <meta property="og:locale:alternate" content={ogAltLocale} />}
     {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -193,7 +205,7 @@ const themeStyle = theme ? themeVars(theme) : undefined;
       /* 产品自己的世界里不铺网格：App 里没有这层网格，产品页的规格表、功能、下载又都有自己的线，叠在网格上会交错 */
       !theme && <div class="cad-backdrop" aria-hidden="true"></div>
     }
-    <Hud lang={lang} path={path} firstScene={firstScene} opening={opening} langSwitch={langSwitch} />
+    <Hud lang={lang} path={path} firstScene={firstScene} opening={opening} langSwitch={langSwitch && altLangAvailable} />
 
     <main>
       <slot />

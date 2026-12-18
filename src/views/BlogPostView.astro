@@ -1,0 +1,370 @@
+---
+/**
+ * 单篇博客文章页（/blog/<slug>/ 与 /zh/blog/<slug>/）：
+ * 聚焦沉浸阅读体验，文末自动关联产品下载与 FAQ，并输出完整 BlogPosting JSON-LD。
+ */
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Credits from '@/components/Credits.astro';
+import Cta from '@/components/Cta.astro';
+import { blogPath, hasBlogTranslation, type BlogPostItem } from '@/data/blog';
+import {
+  appStoreUrl,
+  productFaqPath,
+  productOgImage,
+  productPath,
+  productsWithPage,
+} from '@/data/products';
+import { blogPostJsonLd } from '@/data/seo';
+import { href, otherLang, strings, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  post: BlogPostItem;
+}
+
+const { lang, post } = Astro.props;
+const { entry, ref } = post;
+const { data } = entry;
+const t = strings[lang];
+const site = Astro.site ?? new URL('https://my.yado1225.top');
+const { Content } = await render(entry);
+
+const altAvailable = await hasBlogTranslation(ref.slug, otherLang(lang));
+const product = data.product ? productsWithPage.find((p) => p.slug === data.product) : undefined;
+const storeHref = product?.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat(t.blog.dateLocale, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+---
+
+<Base
+  lang={lang}
+  path={blogPath(ref.slug)}
+  title={`${data.title} | ${t.site.title}`}
+  description={data.description}
+  ogType="article"
+  ogImage={product ? productOgImage(product) : '/og-image.png'}
+  ogImageAlt={data.title}
+  appStoreId={product?.series?.appStoreId}
+  jsonLd={blogPostJsonLd(post, lang, site)}
+  firstScene={`01 — ${t.scenes.blog}`}
+  runtime={60}
+  altLangAvailable={altAvailable}
+>
+  <article class="post" style={product ? `--accent:${product.accent}` : '--accent:var(--brand)'}>
+    <header class="post-head" data-scene="01" data-scene-label={t.scenes.blog}>
+      <nav class="crumbs meta" aria-label="Breadcrumb" data-enter>
+        <a class="link" href={href(lang, '/')}>{t.hud.prologue}</a>
+        <span aria-hidden="true">/</span>
+        <a class="link" href={href(lang, '/blog/')}>{t.blog.title}</a>
+      </nav>
+
+      <h1 class="display title" data-enter>{data.title}</h1>
+      <p class="lede" data-enter style="--i:1">{data.description}</p>
+
+      <div class="meta-bar meta" data-enter style="--i:2">
+        <span>
+          {t.blog.published}
+          <time datetime={data.published.toISOString().slice(0, 10)}> {formatDate(data.published)}</time>
+        </span>
+        {
+          data.updated && (
+            <span>
+              {t.blog.updated}
+              <time datetime={data.updated.toISOString().slice(0, 10)}> {formatDate(data.updated)}</time>
+            </span>
+          )
+        }
+        {
+          product && (
+            <a class="link product-pill" href={href(lang, productPath(product))}>
+              {product.name[lang]}
+            </a>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="prose" data-scene="02" data-scene-label={t.scenes.blog}>
+      <Content />
+    </div>
+
+    {
+      product && (
+        <aside class="related" data-reveal>
+          <p class="meta kicker">// {t.blog.relatedProduct}</p>
+          <div class="related__box">
+            <div class="related__info">
+              <h2 class="display related__name">{product.name[lang]}</h2>
+              {product.logline && <p class="related__desc">{product.logline[lang]}</p>}
+            </div>
+            <div class="related__actions">
+              {storeHref ? (
+                <Cta href={storeHref} rel="noopener">
+                  {t.product.appStore}
+                </Cta>
+              ) : product.testFlight ? (
+                <Cta href={product.testFlight} rel="noopener">
+                  {t.product.testFlight}
+                </Cta>
+              ) : null}
+              <Cta href={href(lang, productPath(product))} quiet={!!(storeHref || product.testFlight)}>
+                {t.blog.viewProduct}
+              </Cta>
+              {product.seo?.faqs.length ? (
+                <a class="meta link related__faq" href={href(lang, productFaqPath(product))}>
+                  {t.product.faq} ↗
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </aside>
+      )
+    }
+
+    <nav class="post-foot meta" aria-label={t.blog.backToList}>
+      <a class="link" href={href(lang, '/blog/')}>← {t.blog.backToList}</a>
+    </nav>
+  </article>
+
+  <Credits lang={lang} scene="03" slot="footer" />
+</Base>
+
+<style>
+  .post {
+    max-width: calc(46rem + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: calc(var(--hud-inset) + 84px) var(--gutter) 0;
+  }
+
+  .post-head {
+    padding-bottom: clamp(28px, 5svh, 44px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: clamp(24px, 4svh, 40px);
+    color: var(--ink-3);
+  }
+
+  .title {
+    font-size: clamp(1.9rem, 4vw, 3.25rem);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  :lang(zh) .title {
+    font-size: clamp(1.65rem, 3.2vw, 2.6rem);
+    line-height: 1.35;
+  }
+
+  .lede {
+    font-size: var(--fs-lede);
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin-bottom: 24px;
+  }
+
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 22px;
+    color: var(--ink-3);
+  }
+
+  .product-pill {
+    color: var(--accent);
+  }
+
+  /* ---------- Markdown 正文排版 ---------- */
+  .prose {
+    padding: clamp(32px, 5svh, 52px) 0;
+    font-size: 1.03125rem;
+    line-height: 1.85;
+    color: var(--ink-2);
+  }
+
+  .prose :global(h2) {
+    margin: 2.3em 0 0.7em;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .prose :global(h3) {
+    margin: 1.9em 0 0.55em;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .prose :global(p) {
+    margin: 1em 0;
+  }
+
+  .prose :global(strong) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .prose :global(a) {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 65%, transparent);
+    text-underline-offset: 4px;
+    transition: color 0.25s ease, text-decoration-color 0.25s ease;
+  }
+
+  .prose :global(a:hover) {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 1em 0;
+    padding-inline-start: 1.5em;
+  }
+
+  .prose :global(ul) {
+    list-style: disc;
+  }
+
+  .prose :global(ol) {
+    list-style: decimal;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 0.45em;
+  }
+
+  .prose :global(blockquote) {
+    margin: 1.6em 0;
+    padding: 4px 0 4px 20px;
+    border-left: 2px solid var(--accent);
+    color: var(--ink-2);
+  }
+
+  .prose :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 2.4em 0;
+  }
+
+  .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    background: var(--bg-raise);
+    color: var(--ink);
+  }
+
+  .prose :global(pre) {
+    margin: 1.5em 0;
+    padding: 18px 20px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    background: var(--bg-raise);
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  .prose :global(pre code) {
+    padding: 0;
+    background: transparent;
+  }
+
+  .prose :global(table) {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+    margin: 1.5em 0;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .prose :global(th) {
+    background: var(--bg-raise);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .prose :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.6em auto;
+    border: 1px solid var(--line);
+  }
+
+  /* ---------- 文末产品卡片 ---------- */
+  .related {
+    margin-top: 12px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 18px;
+  }
+
+  .kicker {
+    color: var(--accent);
+  }
+
+  .related__box {
+    padding: clamp(20px, 3.5vw, 28px);
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg-raise) 75%, transparent);
+    display: grid;
+    gap: 20px;
+  }
+
+  .related__name {
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+    margin-bottom: 8px;
+  }
+
+  .related__desc {
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+
+  .related__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+  }
+
+  .related__faq {
+    color: var(--ink-3);
+  }
+
+  .post-foot {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+  }
+</style>
