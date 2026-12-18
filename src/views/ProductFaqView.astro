@@ -8,6 +8,7 @@ import Credits from '@/components/Credits.astro';
 import Cta from '@/components/Cta.astro';
 import StatusChip from '@/components/StatusChip.astro';
 import InkRule from '@/components/ink/InkRule.astro';
+import { productMdPath } from '@/data/feeds';
 import { legalEntries, legalPath } from '@/data/legal';
 import {
   appStoreUrl,
@@ -61,6 +62,7 @@ const specs = [
   ogImageAlt={`${product.name[lang]} — ${t.product.faqHeading}`}
   appStoreId={product.series?.appStoreId}
   jsonLd={faqJsonLd(product, lang, site)}
+  mdAlternate={productMdPath(product, lang)}
   firstScene={`01 — ${t.scenes.faq}`}
   runtime={45}
   theme={theme}

@@ -12,6 +12,7 @@ import monoWoff2 from '@fontsource/geist-mono/files/geist-mono-latin-400-normal.
 
 import Hud from '@/components/Hud.astro';
 import Snow from '@/components/season/Snow.astro';
+import { rssPath } from '@/data/feeds';
 import { themeVars, type ProductTheme } from '@/data/products';
 import { seasonWindow as season } from '@/data/season';
 import { href, htmlLang, strings, type Lang } from '@/i18n';
@@ -46,6 +47,8 @@ interface Props {
   altLangAvailable?: boolean;
   /** HUD 右上角的语言切换；404 只有一页、两种语言写在一起，就不要它 */
   langSwitch?: boolean;
+  /** 对应纯 Markdown 镜像地址（相对站点根目录，例如 `/works/yadoa.md`），供 AI 检索直读 */
+  mdAlternate?: string;
 }
 
 const {
@@ -61,6 +64,7 @@ const {
   noindex = false,
   altLangAvailable = true,
   langSwitch = true,
+  mdAlternate,
 } = Astro.props;
 const t = strings[lang];
 const title = Astro.props.title ?? t.site.title;
@@ -99,6 +103,22 @@ const themeStyle = theme ? themeVars(theme) : undefined;
             </>
           ) : (
             <link rel="alternate" hreflang={htmlLang[lang]} href={canonical} />
+          )}
+          <link rel="alternate" type="text/plain" title="LLMs.txt" href={new URL('/llms.txt', site).href} />
+          <link
+            rel="alternate"
+            type="text/plain"
+            title="LLMs Full Knowledge Base"
+            href={new URL('/llms-full.txt', site).href}
+          />
+          <link
+            rel="alternate"
+            type="application/rss+xml"
+            title={lang === 'zh' ? '芽豆系列 · 开发笔记 (RSS)' : 'Yado · Dev Notes (RSS)'}
+            href={new URL(rssPath(lang), site).href}
+          />
+          {mdAlternate && (
+            <link rel="alternate" type="text/markdown" href={new URL(mdAlternate, site).href} />
           )}
         </>
       )

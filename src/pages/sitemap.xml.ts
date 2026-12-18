@@ -1,57 +1,100 @@
 /**
  * sitemap 在构建时生成：首页、每一章、每个有产品页的产品、每篇法律文档、以及已发布的博客文章。
- * 加章节、产品页或博客文章后不用再手动维护。
+ * 每类页面使用真实内容更新日期作为 `<lastmod>`（法律文档取 frontmatter `updated`、博客取 `updated ?? published`、
+ * 产品页取 `products.ts` 的 `seo.updated`），避免每次构建全站统一刷成当天日期。
  */
 import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
 import { allBlogPosts, blogPath } from '@/data/blog';
 import { CHAPTERS, chapterPath } from '@/data/chapters';
-import { legalPaths } from '@/data/legal';
+import { legalPath, legalPaths, parseLegalId } from '@/data/legal';
 import { productFaqPath, productPath, productsWithFaq, productsWithPage } from '@/data/products';
+import { DEFAULT_SITE } from '@/data/seo';
 import { LOCALES, href, htmlLang, type Lang } from '@/i18n';
 
+/** 关于页内容的最近实质更新日期（改动 src/data/about.ts 时顺手更新） */
+const ABOUT_UPDATED = '2026-12-14';
+
+function isoDay(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+function maxDate(dates: (string | undefined)[], fallback: string): string {
+  const valid = dates.filter((d): d is string => Boolean(d)).sort();
+  return valid.at(-1) ?? fallback;
+}
+
 export const GET: APIRoute = async ({ site }) => {
-  const paths = [
-    '/',
-    ...CHAPTERS.map(chapterPath),
-    ...productsWithPage.map(productPath),
-    ...productsWithFaq.map(productFaqPath),
-    ...(await legalPaths()),
-  ];
-  const base = site ?? new URL('https://my.yado1225.top');
+  const base = site ?? DEFAULT_SITE;
   const abs = (path: string) => new URL(path, base).href;
-  const lastmod = new Date().toISOString().slice(0, 10);
 
   const buildUrl = (loc: string, mod: string, alternates: string[]) =>
     `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${mod}</lastmod>\n${alternates.join('\n')}\n  </url>`;
 
-  const urls = paths.flatMap((path) =>
-    LOCALES.map((lang) => {
-      const alternates = [
-        ...LOCALES.map(
-          (alt) => `    <xhtml:link rel="alternate" hreflang="${htmlLang[alt]}" href="${abs(href(alt, path))}" />`,
-        ),
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(href('en', path))}" />`,
-      ];
-      return buildUrl(abs(href(lang, path)), lastmod, alternates);
-    }),
+  const bilingualAlternates = (path: string) => [
+    ...LOCALES.map(
+      (alt) => `    <xhtml:link rel="alternate" hreflang="${htmlLang[alt]}" href="${abs(href(alt, path))}" />`,
+    ),
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(href('en', path))}" />`,
+  ];
+
+  // 各法律文档按 (lang, path) 记录真实 frontmatter updated 日期
+  const legalDateMap = new Map<string, string>();
+  for (const entry of await getCollection('legal')) {
+    const ref = parseLegalId(entry.id);
+    legalDateMap.set(`${ref.lang}:${legalPath(ref.app, ref.doc)}`, isoDay(entry.data.updated));
+  }
+
+  const posts = await allBlogPosts();
+  const latestProductDate = maxDate(
+    productsWithPage.map((p) => p.seo?.updated),
+    ABOUT_UPDATED,
   );
+  const latestBlogDate = maxDate(
+    posts.map(({ entry }) => isoDay(entry.data.updated ?? entry.data.published)),
+    latestProductDate,
+  );
+  const latestSiteDate = maxDate([latestProductDate, latestBlogDate, ABOUT_UPDATED], ABOUT_UPDATED);
+
+  const staticEntries: { path: string; lastmod: (lang: Lang) => string }[] = [
+    { path: '/', lastmod: () => latestSiteDate },
+    ...CHAPTERS.map((chapter) => {
+      const path = chapterPath(chapter);
+      const mod = chapter.slug === 'about' ? ABOUT_UPDATED : latestProductDate;
+      return { path, lastmod: () => mod };
+    }),
+    ...productsWithPage.map((p) => ({
+      path: productPath(p),
+      lastmod: () => p.seo?.updated ?? latestProductDate,
+    })),
+    ...productsWithFaq.map((p) => ({
+      path: productFaqPath(p),
+      lastmod: () => p.seo.updated,
+    })),
+    ...(await legalPaths()).map((path) => ({
+      path,
+      lastmod: (lang: Lang) => legalDateMap.get(`${lang}:${path}`) ?? latestSiteDate,
+    })),
+  ];
+
+  const urls = staticEntries.flatMap(({ path, lastmod }) => {
+    const alternates = bilingualAlternates(path);
+    return LOCALES.map((lang) => buildUrl(abs(href(lang, path)), lastmod(lang), alternates));
+  });
 
   // 有已发布博客文章时自动纳入列表页与文章页（支持单语或双语文章，不输出指向 404 的 hreflang）
-  const posts = await allBlogPosts();
   if (posts.length > 0) {
     const blogLangs = LOCALES.filter((lang) => posts.some(({ ref }) => ref.lang === lang));
     for (const lang of blogLangs) {
+      const langLatest = maxDate(
+        posts.filter(({ ref }) => ref.lang === lang).map(({ entry }) => isoDay(entry.data.updated ?? entry.data.published)),
+        latestBlogDate,
+      );
       const alternates =
         blogLangs.length === LOCALES.length
-          ? [
-              ...LOCALES.map(
-                (alt) =>
-                  `    <xhtml:link rel="alternate" hreflang="${htmlLang[alt]}" href="${abs(href(alt, '/blog/'))}" />`,
-              ),
-              `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(href('en', '/blog/'))}" />`,
-            ]
+          ? bilingualAlternates('/blog/')
           : [`    <xhtml:link rel="alternate" hreflang="${htmlLang[lang]}" href="${abs(href(lang, '/blog/'))}" />`];
-      urls.push(buildUrl(abs(href(lang, '/blog/')), lastmod, alternates));
+      urls.push(buildUrl(abs(href(lang, '/blog/')), langLatest, alternates));
     }
 
     const bySlug = new Map<string, Partial<Record<Lang, (typeof posts)[number]>>>();
@@ -66,16 +109,10 @@ export const GET: APIRoute = async ({ site }) => {
       const langs = LOCALES.filter((lang) => !!group[lang]);
       for (const lang of langs) {
         const entry = group[lang]!.entry;
-        const postMod = (entry.data.updated ?? entry.data.published).toISOString().slice(0, 10);
+        const postMod = isoDay(entry.data.updated ?? entry.data.published);
         const alternates =
           langs.length === LOCALES.length
-            ? [
-                ...LOCALES.map(
-                  (alt) =>
-                    `    <xhtml:link rel="alternate" hreflang="${htmlLang[alt]}" href="${abs(href(alt, path))}" />`,
-                ),
-                `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(href('en', path))}" />`,
-              ]
+            ? bilingualAlternates(path)
             : [`    <xhtml:link rel="alternate" hreflang="${htmlLang[lang]}" href="${abs(href(lang, path))}" />`];
         urls.push(buildUrl(abs(href(lang, path)), postMod, alternates));
       }

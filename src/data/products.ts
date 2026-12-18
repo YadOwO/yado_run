@@ -207,6 +207,10 @@ export interface ProductSeo {
   alternateNames: string[];
   /** 核心功能事实列表（JSON-LD featureList、FAQ 页与 llms-full.txt 共用） */
   features: Record<Lang, string[]>;
+  /** 账号、存储与同步边界（与隐私政策逐字对齐，供 llms.txt 与 Markdown 镜像明确区分各产品，避免 AI 串台） */
+  syncBoundary: L10n;
+  /** 产品事实层最近实质更新日期（YYYY-MM-DD，供 sitemap.xml 输出准确 lastmod） */
+  updated: string;
   /** 常见问题与直白回答 */
   faqs: ProductFaqItem[];
 }
@@ -471,6 +475,11 @@ export const PRODUCTS: Product[] = [
           '本机优先：基础记账不登录也能用，云端同步默认关闭；支持面容 ID / 密码锁与完整数据导出备份',
         ],
       },
+      syncBoundary: {
+        en: "On-device first. Optional cloud sync is off by default and uses Yado's own servers (not iCloud); encrypted in transit, not end-to-end encrypted.",
+        zh: '默认仅存本机。可选云端同步默认关闭，使用芽豆自有服务器（不是 iCloud）；传输中加密，服务端不是端到端加密。',
+      },
+      updated: '2026-12-18',
       faqs: [
         {
           question: {
@@ -488,8 +497,8 @@ export const PRODUCTS: Product[] = [
             zh: '不登录账号也能用吗？账本数据默认存在哪里？',
           },
           answer: {
-            en: 'Yes. Basic bookkeeping—manual entries, accounts, net worth, categories, weekly/monthly/yearly charts, reminders, and export/restore—works without signing in, and your ledger stays on your iPhone by default. Cloud sync is off by default even after you sign in; you choose whether to turn it on and can turn it off or delete cloud data at any time.',
-            zh: '可以。手动记账、账户与净资产、分类、周/月/年图表、记账提醒、数据导出与恢复都不需要登录，账本默认只存在你的 iPhone 本机。即使登录了账号，云端同步默认也是关闭的，要不要同步完全由你打开，随时可以关闭或删除云端数据。',
+            en: "Yes. Basic bookkeeping—manual entries, accounts, net worth, categories, weekly/monthly/yearly charts, reminders, and export/restore—works without signing in, and your ledger stays on your iPhone by default. Cloud sync is off by default even after you sign in; if you turn it on, it syncs through Yado's own servers (not iCloud), and you can turn it off or delete cloud data at any time.",
+            zh: '可以。手动记账、账户与净资产、分类、周/月/年图表、记账提醒、数据导出与恢复都不需要登录，账本默认只存在你的 iPhone 本机。即使登录了账号，云端同步默认也是关闭的；如主动开启，数据会同步到芽豆自有服务器（不是 iCloud），你随时可以关闭或删除云端数据。',
           },
         },
         {
@@ -645,6 +654,11 @@ export const PRODUCTS: Product[] = [
           '成就盲盒与皮肤展台；不登录即可完整使用，可选登录同步文字信息，支持本地完整备份导出',
         ],
       },
+      syncBoundary: {
+        en: "On-device first. Optional Yado account sync uses Yado's own servers for text fields only (not iCloud); item photos stay strictly on-device and are never uploaded.",
+        zh: '默认仅存本机。可选芽豆账号同步仅把文字信息同步至芽豆自有服务器（不是 iCloud），物品照片只留本机不上传。',
+      },
+      updated: '2026-12-14',
       faqs: [
         {
           question: {
@@ -827,6 +841,11 @@ export const PRODUCTS: Product[] = [
           '无论免费版还是完整版，查看、播放、导出和存回系统相册永远不收费',
         ],
       },
+      syncBoundary: {
+        en: 'No account and no Yado servers. Encrypted on-device (AES-256-GCM); optional sync uses only your own Apple iCloud private database (CloudKit), encrypted on device before upload.',
+        zh: '无账号、无芽豆服务器。本机 AES-256-GCM 加密存放；可选同步仅使用你自己的 Apple iCloud 私有数据库（CloudKit），上传前已在本机加密。',
+      },
+      updated: '2026-12-17',
       faqs: [
         {
           question: {

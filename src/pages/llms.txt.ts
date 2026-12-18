@@ -4,6 +4,7 @@
  */
 import type { APIRoute } from 'astro';
 import { allBlogPosts, blogPath } from '@/data/blog';
+import { blogMdPath, productMdPath, rssPath } from '@/data/feeds';
 import { legalPath } from '@/data/legal';
 import { appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
 import { BLOG_URL, DEFAULT_SITE } from '@/data/seo';
@@ -16,7 +17,7 @@ export const GET: APIRoute = async ({ site }) => {
   const seriesSummary = productsWithPage.map((p) => `${p.name.en} (${p.name.zh})`).join(', ');
   const disambiguationLines = productsWithPage.map(
     (p) =>
-      `- **${p.name.en} / ${p.name.zh} (${p.codename})**: ${p.kind ? `${p.kind.en} / ${p.kind.zh}` : (p.seo?.category ?? 'App')} — ${p.logline?.en ?? ''}`,
+      `- **${p.name.en} / ${p.name.zh} (${p.codename})**: ${p.kind ? `${p.kind.en} / ${p.kind.zh}` : (p.seo?.category ?? 'App')} — ${p.logline?.en ?? ''}${p.seo?.syncBoundary ? ` Sync boundary: ${p.seo.syncBoundary.en}` : ''}`,
   );
 
   const productLines = productsWithPage.flatMap((p) => {
@@ -28,7 +29,9 @@ export const GET: APIRoute = async ({ site }) => {
     const links: string[] = [
       `- [${p.name.en} / ${p.name.zh} (${p.codename})](${abs(productPath(p))}): ${descEn}`,
       `  - Platform: ${p.platform} (${p.page.format.en}) | Status: ${statusLabel}`,
+      ...(p.seo?.syncBoundary ? [`  - Storage & Sync: ${p.seo.syncBoundary.en}`] : []),
       `  - Chinese page: ${abs(`/zh${productPath(p)}`)}`,
+      `  - Markdown mirrors (EN / ZH): ${abs(productMdPath(p, 'en'))} | ${abs(productMdPath(p, 'zh'))}`,
     ];
     if (p.seo?.faqs.length) {
       links.push(`  - FAQ (EN / ZH): ${abs(productFaqPath(p))} | ${abs(`/zh${productFaqPath(p)}`)}`);
@@ -50,7 +53,7 @@ export const GET: APIRoute = async ({ site }) => {
       ? `\n## Dev Notes & Articles\n\n${posts
           .map(
             ({ entry, ref }) =>
-              `- [${entry.data.title} (${ref.lang.toUpperCase()})](${abs(href(ref.lang, blogPath(ref.slug)))}): ${entry.data.description}`,
+              `- [${entry.data.title} (${ref.lang.toUpperCase()})](${abs(href(ref.lang, blogPath(ref.slug)))}): ${entry.data.description} ([Markdown](${abs(blogMdPath(ref.slug, ref.lang))}))`,
           )
           .join('\n')}\n`
       : '';
@@ -82,6 +85,7 @@ ${blogSection}
 ## Machine-Readable Feeds
 
 - [Full LLM Knowledge Base](${abs('/llms-full.txt')}): Complete English and Chinese facts and FAQs for all public Yado apps.
+- [RSS Feed (EN)](${abs(rssPath('en'))}) / [RSS 订阅 (ZH)](${abs(rssPath('zh'))}): Dev notes and product articles.
 - [Series Catalog JSON](${abs('/api/series.json')}): Public catalog feed consumed by Yado apps.
 - [Sitemap](${abs('/sitemap.xml')}): Complete bilingual URL map with hreflang alternates.
 `;

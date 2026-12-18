@@ -4,6 +4,7 @@
  */
 import type { APIRoute } from 'astro';
 import { allBlogPosts, blogPath } from '@/data/blog';
+import { blogMdPath, productMdPath, rssPath } from '@/data/feeds';
 import { legalPath } from '@/data/legal';
 import { appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
 import { BLOG_URL, DEFAULT_SITE } from '@/data/seo';
@@ -34,9 +35,11 @@ export const GET: APIRoute = async ({ site }) => {
 - What it is: ${p.kind ? `${p.kind.en} / ${p.kind.zh}` : (seo?.category ?? 'App')}
 - Platform & Form Factor: ${p.platform} (${p.page.format.en})
 - Account & Storage Model: ${p.page.account.en} / ${p.page.account.zh}
+${seo?.syncBoundary ? `- Cloud Sync & Privacy Boundary (EN): ${seo.syncBoundary.en}\n- 数据存储与同步边界 (ZH): ${seo.syncBoundary.zh}` : ''}
 ${storeLine}
 - Product Page (EN): ${abs(productPath(p))}
 - Product Page (ZH): ${abs(`/zh${productPath(p)}`)}
+- Markdown Mirror (EN / ZH): ${abs(productMdPath(p, 'en'))} | ${abs(productMdPath(p, 'zh'))}
 - FAQ Page (EN): ${abs(productFaqPath(p))}
 - FAQ Page (ZH): ${abs(`/zh${productFaqPath(p)}`)}
 - Privacy Policy (EN / ZH): ${abs(legalPath(p.slug, 'privacy'))} | ${abs(`/zh${legalPath(p.slug, 'privacy')}`)}
@@ -66,16 +69,16 @@ ${faqsZh}`;
 
   const matrixRows = productsWithPage.map(
     (p) =>
-      `- ${p.name.en} / ${p.name.zh} (${p.codename}): ${p.kind ? `${p.kind.en} / ${p.kind.zh}` : (p.seo?.category ?? 'App')} (${p.seo?.category ?? 'App'}) — ${p.logline?.en ?? ''} / ${p.logline?.zh ?? ''}`,
+      `- ${p.name.en} / ${p.name.zh} (${p.codename}): ${p.kind ? `${p.kind.en} / ${p.kind.zh}` : (p.seo?.category ?? 'App')} (${p.seo?.category ?? 'App'}) — ${p.logline?.en ?? ''} / ${p.logline?.zh ?? ''}${p.seo?.syncBoundary ? `\n  - Sync boundary: ${p.seo.syncBoundary.en} / ${p.seo.syncBoundary.zh}` : ''}`,
   );
 
   const posts = await allBlogPosts();
   const blogBlock =
     posts.length > 0
-      ? `\n---\n\n## Dev Notes & Articles (开发笔记与产品文章)\n\n${posts
+      ? `\n---\n\n## Dev Notes & Articles (开发笔记与产品文章)\n\n- RSS (EN / ZH): ${abs(rssPath('en'))} | ${abs(rssPath('zh'))}\n\n${posts
           .map(
             ({ entry, ref }) =>
-              `- [${entry.data.title}](${abs(href(ref.lang, blogPath(ref.slug)))}) (${ref.lang.toUpperCase()}, ${entry.data.published.toISOString().slice(0, 10)}): ${entry.data.description}`,
+              `- [${entry.data.title}](${abs(href(ref.lang, blogPath(ref.slug)))}) (${ref.lang.toUpperCase()}, ${entry.data.published.toISOString().slice(0, 10)}): ${entry.data.description} — [Markdown](${abs(blogMdPath(ref.slug, ref.lang))})`,
           )
           .join('\n')}\n`
       : '';

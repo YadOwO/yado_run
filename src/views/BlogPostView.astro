@@ -8,6 +8,7 @@ import Base from '@/layouts/Base.astro';
 import Credits from '@/components/Credits.astro';
 import Cta from '@/components/Cta.astro';
 import { blogPath, hasBlogTranslation, type BlogPostItem } from '@/data/blog';
+import { blogMdPath } from '@/data/feeds';
 import {
   appStoreUrl,
   productFaqPath,
@@ -53,6 +54,7 @@ const formatDate = (date: Date) =>
   ogImageAlt={data.title}
   appStoreId={product?.series?.appStoreId}
   jsonLd={blogPostJsonLd(post, lang, site)}
+  mdAlternate={blogMdPath(ref.slug, lang)}
   firstScene={`01 — ${t.scenes.blog}`}
   runtime={60}
   altLangAvailable={altAvailable}

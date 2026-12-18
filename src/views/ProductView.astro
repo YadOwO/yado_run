@@ -20,6 +20,7 @@ import VoiceStill from '@/components/product/VoiceStill.astro';
 import InkBox from '@/components/ink/InkBox.astro';
 import InkRule from '@/components/ink/InkRule.astro';
 import { blobPath } from '@/components/ink/handDrawn';
+import { productMdPath } from '@/data/feeds';
 import { legalEntries, legalPath } from '@/data/legal';
 import {
   appStoreUrl,
@@ -95,6 +96,7 @@ const specs = [
   ogImageAlt={`${product.name[lang]} — ${product.logline?.[lang] ?? ''}`}
   appStoreId={product.series?.appStoreId}
   jsonLd={productJsonLd(product, lang, site, shotUrls)}
+  mdAlternate={productMdPath(product, lang)}
   firstScene={`01 — ${t.scenes.keyArt}`}
   theme={theme}
 >
