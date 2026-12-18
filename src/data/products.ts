@@ -720,8 +720,6 @@ export const PRODUCTS: Product[] = [
     platform: 'iOS 18+',
     year: 2026,
     series: { appStoreId: '6844404373' },
-    // 美区等地区已上架，中国大陆 App Store 还没有
-    notInChinaStore: true,
     kind: { en: 'Private photo & video vault', zh: '加密私密相册 · 隐藏照片视频' },
     logline: {
       en: "A space only you can open. Not even your phone's passcode gets in.",
