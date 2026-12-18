@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:cn": "astro build && node scripts/build-cn-legal.mjs",
+    "deploy:cn": "node scripts/deploy-cn-legal.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

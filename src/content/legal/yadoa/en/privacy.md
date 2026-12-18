@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Privacy Policy
-updated: 2026-12-14
+updated: 2026-12-17
 effective: 2026-11-17
 ---
 
@@ -12,14 +12,14 @@ Yado Asset ("the App") is a bookkeeping app developed and operated by the indepe
 ## The short version
 
 - **You can keep books without signing in, and your ledger stays on your phone by default.**
-- Your ledger is uploaded to our servers only if you turn on **Sync**. Content is sent to an AI model only when you use **AI bookkeeping** (Exception: when you're signed in and open the Subscriptions page, subscription names are sent to us to look up icons and, if needed, to the same AI provider; see "Subscription icons" in section 1.)
+- Your ledger is uploaded to our servers only if you turn on **Sync**. Content is sent to an AI model only when you use **AI bookkeeping** (Exceptions: when you're signed in and open the Subscriptions page, subscription names are sent to us to look up icons and, if needed, to the same AI provider; when you import bills from another app, the first few dozen lines of the file and merchant names may be sent to the same AI provider to read the format and pick categories. See "Subscription icons" and "Importing bills from other apps" in section 1.)
 - Speech is converted to text on your device. **We never receive or store your voice recordings.**
 - The App currently has no third-party analytics or advertising SDKs. We don't track you. **We do not sell or share your personal information.**
 - You can export or delete your data at any time, and delete your account from within the App.
 
 ## 1. What we collect and why
 
-The App has core features and optional features. Core features (manual entries, accounts, categories, charts, subscriptions, reminders) run entirely on your device, need no account, and send no ledger content to us (except the icon lookup on the Subscriptions page when signed in, described below). Below is what each optional feature handles.
+The App has core features and optional features. Core features (manual entries, accounts, categories, charts, subscriptions, reminders) run entirely on your device, need no account, and send no ledger content to us (except the icon lookup on the Subscriptions page when signed in, and the AI format check when importing bills, both described below). Below is what each optional feature handles.
 
 ### Account
 
@@ -95,6 +95,19 @@ When you're signed in and open the Subscriptions page, the App asks our server f
 
 The shared icon library only remembers service names, **never which user had them**, and names learned from users are not included in the downloadable list. Nothing is sent in offline mode.
 
+### Importing bills from other apps (membership feature)
+
+You can import bill files exported from WeChat, Alipay or other bookkeeping apps. **The file is read and converted on your device; the whole bill is never uploaded, and imported entries are stored only on your device** (and synced with your ledger if Sync is on).
+
+Only when the App doesn't recognize the file format, or needs merchant names to pick categories, and only after you've signed in and agreed to the AI bookkeeping notice, our server passes the following to an AI provider (the same as for AI bookkeeping). **Only this is sent:**
+
+- the first 30 lines of the file at most, as written (usually notes, the header and a few transactions, which may include dates, amounts, counterparties and item descriptions);
+- the values of a few category columns (for example "Dining" or "Transport");
+- merchant names that need a category (for example "Starbucks") and the item description from their first appearance;
+- your category list, ledger currency and App language.
+
+**No account ID is sent, and the whole bill is never sent.** Our AI service doesn't keep this content after processing. This feature doesn't use AI points.
+
 ### Server logs
 
 To keep our services secure and reliable, troubleshoot problems and meet legal log-retention requirements, our servers record access logs: **IP address, time, the endpoint requested, the result and duration**, and for some services your account ID and device identifier. **Logs do not contain your ledger, chat text or images.**
@@ -141,6 +154,7 @@ We provide your information to third parties only in the cases below. See the [T
 
 - **AI bookkeeping**: when you use AI bookkeeping, our server sends the related content to large language model providers so they can understand your request and produce entries: accounts in mainland China use Alibaba Cloud Model Studio (Bailian, in China; powered by Qwen, Algorithm Filing No.: **网信算备330110507206401230035号**); **accounts in all other regions use OpenRouter (United States), which forwards the request to a host that runs the model; these hosts may be in the United States or in other countries or regions.** **Your account ID is never included. We will ask for your explicit permission before you first use AI bookkeeping.** Providers process the data under their own privacy policies and terms.
 - **Subscription icons**: when you're signed in and open the Subscriptions page, our server uses the subscription **name** and the App Store region code to look up an icon; if there's no match, it searches the Apple App Store and, if needed, asks the same AI provider used for AI bookkeeping to identify the service name. No amounts, dates or other fields, and no account ID, are sent.
+- **Bill import**: when you import bills from another app and the App doesn't recognize the format or needs merchant names to pick categories, our server sends at most the first 30 lines of the file, category names and merchant names to the same AI provider used for AI bookkeeping, to work out what each column means and match your categories. The whole bill and your account ID are not sent.
 - **Apple**: Apple verifies your identity when you use Sign in with Apple, and on devices without on-device recognition, iOS sends speech to Apple for recognition. iOS handles this directly; we are not involved.
 - **In-app purchases**: when you buy points or become a member in the App, Apple handles payment through the App Store, and we never receive your payment details. We give Apple a randomly generated purchase identifier so it can tell which account a purchase belongs to; it contains none of your account information.
 

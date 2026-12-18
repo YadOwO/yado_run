@@ -15,6 +15,7 @@ yarn.lock
 
 dist
 dist-ssr
+dist-cn
 *.local
 
 # Editor directories and files

@@ -1,7 +1,7 @@
 ---
 app: Yado Vault
 title: Third-Party Sharing List
-updated: 2026-12-16
+updated: 2026-12-18
 effective: 2026-12-10
 ---
 
@@ -36,11 +36,12 @@ iCloud, the App Store and these other services are covered by [Apple's Privacy P
 
 ## 5. Services used by our website and mailbox
 
-These two have nothing to do with the App itself. They are involved only when you open the documents on our website or send us an email:
+The items below have nothing to do with the App itself. They are involved only when you open the documents on our website or send us an email:
 
 | Service | Operator | When | Information | Location |
 | --- | --- | --- | --- | --- |
-| Vercel (website hosting) | Vercel Inc. | You open the Privacy Policy, Terms of Use or this list on our website, in the App or in a browser | Your IP address, browser and system information, the time and the page requested | United States (served through a global network) |
+| Alibaba Cloud (website hosting) | Alibaba Cloud Computing Ltd. | You open the support page, Privacy Policy, Terms of Use or this list on `my.yadoapp.top`, in the App or in a browser | Your IP address, browser and system information, the time and the page requested | Mainland China |
+| Vercel (website hosting) | Vercel Inc. | Earlier versions of the App or browsers opening the corresponding pages on `my.yado1225.top` | Your IP address, browser and system information, the time and the page requested | United States (served through a global network) |
 | Gmail (our mailbox) | Google LLC | You send feedback to yado.support@gmail.com | Your email address and the content of your email | United States |
 
 These pages contain no analytics, advertising or tracking code and set no cookies. These providers only host our website and handle our email as part of their services.
