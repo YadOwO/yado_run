@@ -71,6 +71,7 @@ const en = {
     behind: 'Design',
     release: 'Download',
     faq: 'FAQ',
+    blog: 'Notes',
   },
   /** 首页的备用首屏（没有一个产品页时才用） */
   hero: {
@@ -192,9 +193,26 @@ const en = {
       { role: 'AI services', name: 'yado_ai' },
     ],
     contact: 'Contact',
+    blog: 'Notes',
+    blogLabel: 'Dev notes & articles',
     tbc: 'Thanks for stopping by.',
     /** 节日期间页脚多的一句问候（见 data/season.ts） */
     season: 'Merry Christmas & Happy New Year',
+  },
+  blog: {
+    title: 'Notes',
+    seoTitle: 'Dev Notes & Articles — Yado',
+    description:
+      'Product design notes, engineering stories, and privacy architecture behind the Yado series of iOS apps: Yado Asset, Yado Vault, and Yado Items.',
+    lede: 'Behind-the-scenes notes on designing and building the Yado series of iOS apps.',
+    empty: 'Articles are being prepared and will be published here soon.',
+    readMore: 'Read note',
+    backToList: 'All notes',
+    published: 'Published',
+    updated: 'Updated',
+    relatedProduct: 'Mentioned in this note',
+    viewProduct: 'Product page',
+    dateLocale: 'en-US',
   },
   legal: {
     updated: 'Last updated: ',
@@ -247,6 +265,7 @@ const zh: typeof en = {
     behind: '设计',
     release: '下载',
     faq: '常见问题',
+    blog: '笔记',
   },
   hero: {
     lines: ['我是 Yado，', '做 <em>iOS App</em>。'],
@@ -356,8 +375,25 @@ const zh: typeof en = {
       { role: 'AI 服务', name: 'yado_ai' },
     ],
     contact: '联系',
+    blog: '笔记',
+    blogLabel: '开发笔记与文章',
     tbc: '感谢来访。',
     season: '圣诞快乐 · 新年快乐',
+  },
+  blog: {
+    title: '开发笔记',
+    seoTitle: '开发笔记与产品文章 — 芽豆系列',
+    description:
+      '芽豆系列独立 iOS 应用（芽豆账本、芽豆空间、芽豆有物）背后的产品设计思考、隐私取舍与工程开发笔记。',
+    lede: '记录芽豆系列 iOS App 背后的产品思考、隐私取舍与开发细节。',
+    empty: '第一篇开发笔记正在整理中，很快会发布在这里。',
+    readMore: '阅读全文',
+    backToList: '全部笔记',
+    published: '发布于',
+    updated: '更新于',
+    relatedProduct: '文中提到的产品',
+    viewProduct: '查看产品页',
+    dateLocale: 'zh-CN',
   },
   legal: {
     updated: '更新日期：',

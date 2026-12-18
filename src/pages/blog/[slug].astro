@@ -1,0 +1,13 @@
+---
+import BlogPostView from '@/views/BlogPostView.astro';
+import { blogEntries } from '@/data/blog';
+
+export async function getStaticPaths() {
+  const posts = await blogEntries('en');
+  return posts.map((post) => ({ params: { slug: post.ref.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+---
+
+<BlogPostView lang="en" post={post} />

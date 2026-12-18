@@ -3,10 +3,11 @@
  * 构建时由 products.ts 与 legal 数据自动生成，只列出已公开产品，不暴露未公开片单。
  */
 import type { APIRoute } from 'astro';
+import { allBlogPosts, blogPath } from '@/data/blog';
 import { legalPath } from '@/data/legal';
 import { appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
 import { BLOG_URL, DEFAULT_SITE } from '@/data/seo';
-import { contact } from '@/i18n';
+import { contact, href } from '@/i18n';
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? DEFAULT_SITE;
@@ -43,6 +44,17 @@ export const GET: APIRoute = async ({ site }) => {
     return links;
   });
 
+  const posts = await allBlogPosts();
+  const blogSection =
+    posts.length > 0
+      ? `\n## Dev Notes & Articles\n\n${posts
+          .map(
+            ({ entry, ref }) =>
+              `- [${entry.data.title} (${ref.lang.toUpperCase()})](${abs(href(ref.lang, blogPath(ref.slug)))}): ${entry.data.description}`,
+          )
+          .join('\n')}\n`
+      : '';
+
   const body = `# Yado / 芽豆系列 (Yado Apps)
 
 > Official site for indie iOS developer Yado (GitHub: YadOwO) and the Yado series (芽豆系列 / 芽豆出品) of independent, privacy-conscious iOS apps: ${seriesSummary}.
@@ -66,7 +78,7 @@ ${disambiguationLines.join('\n')}
 ## Published & Upcoming iOS Apps
 
 ${productLines.join('\n')}
-
+${blogSection}
 ## Machine-Readable Feeds
 
 - [Full LLM Knowledge Base](${abs('/llms-full.txt')}): Complete English and Chinese facts and FAQs for all public Yado apps.

@@ -4,6 +4,7 @@
  * 所有链接均由 `site` 与 `href(lang, path)` 推导，不硬编码域名。
  */
 import { contact, href, htmlLang, strings, type Lang } from '@/i18n';
+import { blogPath, type BlogPostItem } from './blog';
 import {
   appStoreUrl,
   productFaqPath,
@@ -275,4 +276,77 @@ export function faqJsonLd(
   ]);
 
   return [faqPage, brandJsonLd(lang, site), breadcrumb];
+}
+
+/** 博客列表页：Blog + Brand + Person + BreadcrumbList */
+export function blogIndexJsonLd(lang: Lang, posts: BlogPostItem[], site: URL = DEFAULT_SITE) {
+  const t = strings[lang];
+  const indexUrl = abs(site, href(lang, '/blog/'));
+
+  const blog = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${site.origin}/blog/#blog`,
+    name: t.blog.seoTitle,
+    description: t.blog.description,
+    url: indexUrl,
+    inLanguage: htmlLang[lang],
+    author: { '@id': `${site.origin}/#person` },
+    publisher: { '@id': `${site.origin}/#person` },
+    about: { '@id': `${site.origin}/#brand` },
+    blogPost: posts.map(({ entry, ref }) => ({
+      '@type': 'BlogPosting',
+      headline: entry.data.title,
+      description: entry.data.description,
+      url: abs(site, href(lang, blogPath(ref.slug))),
+      datePublished: entry.data.published.toISOString().slice(0, 10),
+      ...(entry.data.updated && { dateModified: entry.data.updated.toISOString().slice(0, 10) }),
+      author: { '@id': `${site.origin}/#person` },
+    })),
+  };
+
+  const breadcrumb = breadcrumbJsonLd([
+    { name: 'Yado', url: abs(site, href(lang, '/')) },
+    { name: t.blog.title, url: indexUrl },
+  ]);
+
+  return [blog, brandJsonLd(lang, site), personJsonLd(site), breadcrumb];
+}
+
+/** 单篇博客文章：BlogPosting + Brand + Person + BreadcrumbList */
+export function blogPostJsonLd(post: BlogPostItem, lang: Lang, site: URL = DEFAULT_SITE) {
+  const t = strings[lang];
+  const { entry, ref } = post;
+  const { data } = entry;
+  const indexUrl = abs(site, href(lang, '/blog/'));
+  const postUrl = abs(site, href(lang, blogPath(ref.slug)));
+  const product = data.product ? productsWithPage.find((p) => p.slug === data.product) : undefined;
+  const image = product ? abs(site, productOgImage(product)) : abs(site, '/og-image.png');
+
+  const article = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${postUrl}#article`,
+    headline: data.title,
+    description: data.description,
+    url: postUrl,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+    inLanguage: htmlLang[lang],
+    datePublished: data.published.toISOString().slice(0, 10),
+    dateModified: (data.updated ?? data.published).toISOString().slice(0, 10),
+    image,
+    author: { '@id': `${site.origin}/#person` },
+    publisher: { '@id': `${site.origin}/#person` },
+    isPartOf: { '@id': `${site.origin}/blog/#blog` },
+    about: product ? { '@id': `${abs(site, productPath(product))}#app` } : { '@id': `${site.origin}/#brand` },
+    ...(data.tags.length > 0 && { keywords: data.tags.join(', ') }),
+  };
+
+  const breadcrumb = breadcrumbJsonLd([
+    { name: 'Yado', url: abs(site, href(lang, '/')) },
+    { name: t.blog.title, url: indexUrl },
+    { name: data.title, url: postUrl },
+  ]);
+
+  return [article, brandJsonLd(lang, site), personJsonLd(site), breadcrumb];
 }

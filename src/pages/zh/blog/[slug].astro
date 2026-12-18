@@ -1,0 +1,14 @@
+---
+import '@fontsource/noto-serif-sc/500.css';
+import BlogPostView from '@/views/BlogPostView.astro';
+import { blogEntries } from '@/data/blog';
+
+export async function getStaticPaths() {
+  const posts = await blogEntries('zh');
+  return posts.map((post) => ({ params: { slug: post.ref.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+---
+
+<BlogPostView lang="zh" post={post} />
