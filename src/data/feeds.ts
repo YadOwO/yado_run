@@ -49,9 +49,10 @@ export async function renderRss(lang: Lang, site: URL = DEFAULT_SITE): Promise<s
   const posts = await blogEntries(lang);
   const selfUrl = abs(rssPath(lang));
   const channelLink = abs(href(lang, '/blog/'));
-  const latestDate = posts[0]
-    ? (posts[0].entry.data.updated ?? posts[0].entry.data.published)
-    : new Date('2026-12-18T00:00:00Z');
+  const latestDate = posts.reduce<Date | undefined>((max, { entry }) => {
+    const d = entry.data.updated ?? entry.data.published;
+    return !max || d > max ? d : max;
+  }, undefined);
 
   const items = posts
     .map(({ entry, ref }) => {
@@ -79,8 +80,7 @@ export async function renderRss(lang: Lang, site: URL = DEFAULT_SITE): Promise<s
     <link>${escapeXml(channelLink)}</link>
     <description>${escapeXml(t.blog.description)}</description>
     <language>${htmlLang[lang]}</language>
-    <lastBuildDate>${latestDate.toUTCString()}</lastBuildDate>
-    <atom:link href="${escapeXml(selfUrl)}" rel="self" type="application/rss+xml" />
+${latestDate ? `    <lastBuildDate>${latestDate.toUTCString()}</lastBuildDate>\n` : ''}    <atom:link href="${escapeXml(selfUrl)}" rel="self" type="application/rss+xml" />
 ${items}
   </channel>
 </rss>

@@ -1,6 +1,6 @@
 ---
 title: "Why I Built a Ledger That Listens: Yado Asset Dev Notes"
-description: "Why I built Yado Asset, an iOS 18 voice expense tracker and net-worth ledger centered on accounts, with on-device speech recognition, local-first storage, and clear privacy boundaries."
+description: "Why I built Yado Asset, an iOS 18 voice expense tracker and net-worth ledger centered on accounts, with iOS speech recognition (audio never sent to our servers), local-first storage, and clear privacy boundaries."
 published: 2026-12-18
 product: yadoa
 tags:
@@ -29,7 +29,7 @@ I drew a few firm lines around privacy from day one:
 
 - **Works without an account**: Core manual bookkeeping, accounts, net worth, charts, and local backup export all work on-device without signing in, and your data stays on your phone by default.
 - **Cloud sync is off by default**: Even if you sign in, nothing uploads automatically—you choose whether to turn sync on.
-- **Audio never leaves your device**: Speech-to-text runs locally on iOS. Your voice recordings are never sent to or stored on our servers; only the resulting text or a receipt photo you choose is sent for AI parsing.
+- **Your recordings never reach our servers**: Speech-to-text is handled by iOS: on-device on supported iPhones, or by Apple on older devices without on-device dictation. Your voice recordings are never sent to or stored on our servers; only the resulting text or a receipt photo you choose is sent for AI parsing.
 
 ## Clear boundaries for AI & Plus
 
