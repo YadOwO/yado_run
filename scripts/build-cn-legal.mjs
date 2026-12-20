@@ -262,8 +262,6 @@ const APPS = [
   },
 ];
 
-const APP_BY_SLUG = Object.fromEntries(APPS.map((app) => [app.slug, app]));
-
 function writeOut(relPath, content) {
   const fullPath = join(OUT, relPath);
   mkdirSync(dirname(fullPath), { recursive: true });
@@ -421,6 +419,7 @@ function renderHubPage(lang) {
   const altHref = isZh ? '/en/' : '/';
   const altLang = isZh ? 'en' : 'zh-CN';
   const altLabel = isZh ? 'English' : '中文';
+  const navAppsHtml = APPS.map((app) => `<a href="${isZh ? `/zh/works/${app.slug}/` : `/works/${app.slug}/`}">${app.name[lang]}</a>`).join('\n    ');
 
   const cardsHtml = APPS.map((app) => {
     const supportHref = isZh ? `/zh/works/${app.slug}/` : `/works/${app.slug}/`;
@@ -462,9 +461,7 @@ function renderHubPage(lang) {
 <header>
   <nav aria-label="${isZh ? '芽豆系列' : 'Yado Apps'}">
     <span aria-current="page">${isZh ? '全部产品' : 'All Apps'}</span>
-    <a href="${isZh ? '/zh/works/yadoa/' : '/works/yadoa/'}">${APP_BY_SLUG.yadoa.name[lang]}</a>
-    <a href="${isZh ? '/zh/works/yadov/' : '/works/yadov/'}">${APP_BY_SLUG.yadov.name[lang]}</a>
-    <a href="${isZh ? '/zh/works/yadoi/' : '/works/yadoi/'}">${APP_BY_SLUG.yadoi.name[lang]}</a>
+    ${navAppsHtml}
     <a class="lang" href="${altHref}" hreflang="${altLang}" lang="${altLang}">${altLabel}</a>
   </nav>
   <p class="app" style="margin-top:28px">${isZh ? '芽豆系列 · Yado Apps' : 'Yado Apps · 芽豆系列'}</p>
