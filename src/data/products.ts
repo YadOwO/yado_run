@@ -456,10 +456,10 @@ export const PRODUCTS: Product[] = [
       // App Store 上的 7 张截图（英文取自美区，中文取自中国区）
       screenshots: [
         { en: 'Hold to speak: several entries in one sentence', zh: '按住说一句话，记下几笔' },
+        { en: 'Double-tap the back of your iPhone after paying to log it', zh: '付完款敲两下手机背面，就记好了' },
         { en: 'Accounts and net worth', zh: '多账户和净资产' },
         { en: 'Spending chart and categories', zh: '支出图表和分类统计' },
         { en: 'Log a receipt photo', zh: '拍小票记账' },
-        { en: 'Add, change, delete or ask in a sentence', zh: '一句话记账、改账、删账、查账' },
         { en: 'No account needed, optional sync, Face ID lock', zh: '不登录也能用，同步可选，面容 ID 上锁' },
         { en: 'Try 5 AI entries before signing in', zh: '不登录先试 5 次 AI 记账' },
       ],
