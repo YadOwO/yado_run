@@ -5,6 +5,7 @@
  */
 import { contact, href, htmlLang, strings, type Lang } from '@/i18n';
 import { blogPath, type BlogPostItem } from './blog';
+import { guidePath, type ProductGuide } from './guides';
 import {
   appStoreUrl,
   productFaqPath,
@@ -276,6 +277,60 @@ export function faqJsonLd(
   ]);
 
   return [faqPage, brandJsonLd(lang, site), breadcrumb];
+}
+
+/** 功能教程页：HowTo（带教学视频 VideoObject 和每一步）+ Brand + BreadcrumbList */
+export function guideJsonLd(
+  guide: ProductGuide,
+  product: Product & { page: ProductPage },
+  lang: Lang,
+  site: URL = DEFAULT_SITE,
+) {
+  const t = strings[lang];
+  const productUrl = abs(site, href(lang, productPath(product)));
+  const guideUrl = abs(site, href(lang, guidePath(guide)));
+  const { video } = guide;
+
+  const howTo = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: guide.title[lang],
+    description: guide.description[lang],
+    url: guideUrl,
+    inLanguage: htmlLang[lang],
+    image: abs(site, video.poster[lang]),
+    totalTime: 'PT1M',
+    about: { '@id': `${abs(site, productPath(product))}#app` },
+    publisher: { '@id': `${site.origin}/#person` },
+    video: {
+      '@type': 'VideoObject',
+      name: t.guide.videoLabel(`${product.name[lang]} ${guide.name[lang]}`),
+      description: guide.description[lang],
+      thumbnailUrl: abs(site, video.poster[lang]),
+      contentUrl: abs(site, video.src[lang]),
+      uploadDate: guide.updated,
+      duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
+      width: video.width,
+      height: video.height,
+      inLanguage: htmlLang[lang],
+    },
+    step: guide.steps.map((step, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      name: step.title[lang],
+      text: [step.body[lang], step.path && `(${step.path[lang].join(' › ')})`, step.note?.[lang]].filter(Boolean).join(' '),
+      url: `${guideUrl}#step-${i + 1}`,
+    })),
+  };
+
+  const breadcrumb = breadcrumbJsonLd([
+    { name: 'Yado', url: abs(site, href(lang, '/')) },
+    { name: t.works.title, url: abs(site, href(lang, '/works/')) },
+    { name: product.name[lang], url: productUrl },
+    { name: guide.name[lang], url: guideUrl },
+  ]);
+
+  return [howTo, brandJsonLd(lang, site), breadcrumb];
 }
 
 /** 博客列表页：Blog + Brand + Person + BreadcrumbList */

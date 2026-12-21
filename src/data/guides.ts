@@ -1,0 +1,214 @@
+import type { L10n, Lang } from '@/i18n';
+import { untilShipped } from './upcoming';
+import { YADOA_NAME, productsWithPage, type Highlight, type Product, type ProductFaqItem } from './products';
+
+/**
+ * 产品的功能教程页：单独讲一个功能怎么开、怎么用，配一段教学视频（芽豆账本的截图记账）。
+ * 地址是 /works/<产品>/<slug>/（见 guidePath()），App 里写死了链接，定下来就不能改。
+ * 文案以 App 为准：照着 App 的 Localizable.xcstrings 和设置页写，App 改了这里跟着改。
+ */
+export interface ProductGuide {
+  /** 产品的 slug（PRODUCTS 里的那个），页面挂在它的产品页下面 */
+  product: string;
+  /** 地址最后一段：/works/yadoa/screenshot/ */
+  slug: string;
+  /** 功能名：面包屑、HUD、产品页和常见问题里的入口都用它 */
+  name: L10n;
+  /** 功能还是 Beta 时标上 */
+  beta?: boolean;
+  /** 页面的 <title>（后面会接上品牌）：产品名 + 功能名 + 别人会搜的词 */
+  seoTitle: L10n;
+  /** 大标题，和 App 里这个功能页的标题一致 */
+  title: L10n;
+  /** 一段话说清这个功能：标题下面的正文，也是 meta description 和 JSON-LD 的描述（还没上架时用 untilShipped() 包一层） */
+  description: L10n;
+  /** 在 App 里从哪进 */
+  where: L10n;
+  video: GuideVideo;
+  /** 几种用法二选一（识别方式），排在步骤前面 */
+  options?: { label: L10n; items: Highlight[]; note?: L10n };
+  /** 步骤上面的标题 */
+  stepsTitle: L10n;
+  steps: GuideStep[];
+  faqs: ProductFaqItem[];
+  /** 内容最近实质更新的日期（YYYY-MM-DD），sitemap 的 lastmod 和视频的上传日期用它 */
+  updated: string;
+}
+
+/** 教学视频：中文页放中文版，英文页放英文版，文件在 public/video/ */
+export interface GuideVideo {
+  src: L10n;
+  poster: L10n;
+  width: number;
+  height: number;
+  /** 时长（秒） */
+  seconds: number;
+}
+
+export interface GuideStep {
+  title: L10n;
+  body: L10n;
+  /** 系统设置里逐级点进去的路径，画成一串小标签（和 App 里一样） */
+  path?: Record<Lang, string[]>;
+  /** 步骤下面一行小字 */
+  note?: L10n;
+}
+
+/** 截图记账在 App 里的入口：我的 › 设置 › 记账 › 截图记账（yadoA Features/Profile/SettingsView.swift） */
+const SCREENSHOT_WHERE: L10n = {
+  en: 'Profile › Settings › Bookkeeping › Screenshot Bookkeeping',
+  zh: '我的 › 设置 › 记账 › 截图记账',
+};
+
+export const GUIDES: ProductGuide[] = [
+  {
+    // 截图记账：yadoA Features/Shortcuts/ScreenshotShortcutSetupView.swift 和 Localizable.xcstrings 的 shortcut.screenshot.*
+    product: 'yadoa',
+    slug: 'screenshot',
+    name: { en: 'Screenshot Bookkeeping', zh: '截图记账' },
+    beta: true,
+    seoTitle: {
+      en: `Screenshot Bookkeeping in ${YADOA_NAME.en}: Double-Tap the Back of iPhone to Log a Payment`,
+      zh: `${YADOA_NAME.zh}截图记账教程：轻点 iPhone 背面两下自动记账`,
+    },
+    title: { en: 'Double-tap the back to log a bill', zh: '轻点背面两下，截图记账' },
+    // 还没上架时末尾自动补一句「更新到 1.5 版后可用」（data/upcoming.ts）
+    description: untilShipped({
+      en: `Screenshot Bookkeeping (beta) in ${YADOA_NAME.en}: on a payment screen, double-tap the back of your iPhone. It takes a screenshot and records the payment for you, and a notification tells you what was recorded, so you don’t have to open the app. Read it with AI or on device. Setup takes about a minute.`,
+      zh: `${YADOA_NAME.zh}的截图记账（Beta）：在付款结果页轻点 iPhone 背面两下，自动截图并记下一笔，结果用通知告诉你，不用打开 App。可以交给 AI 识别，也可以只在手机上识别。只需设置一次，约 1 分钟。`,
+    }, 'yadoa', 'screenshot'),
+    where: SCREENSHOT_WHERE,
+    video: {
+      src: { en: '/video/yadoa-screenshot-en.mp4', zh: '/video/yadoa-screenshot-zh.mp4' },
+      poster: { en: '/video/yadoa-screenshot-en-poster.jpg', zh: '/video/yadoa-screenshot-zh-poster.jpg' },
+      width: 720,
+      height: 1280,
+      seconds: 66,
+    },
+    options: {
+      label: { en: 'How to read screenshots', zh: '识别方式' },
+      items: [
+        {
+          title: { en: 'AI', zh: 'AI 识别' },
+          body: {
+            en: 'Reads almost any payment screenshot and picks categories more accurately. Needs internet and a sign-in. Every screenshot uses AI points at your Quick voice model’s rate, even when no bill is found. The app shows how many points each screenshot takes.',
+            zh: '各种付款截图都能认，分类更准。要登录、联网。每截一张扣一次 AI 点数，扣多少和「快捷语音模型」一样，没认出账单也扣；每张扣几点，App 里会写出来。',
+          },
+        },
+        {
+          title: { en: 'On device', zh: '本机识别' },
+          body: {
+            en: 'Free, uses no points and needs no sign-in. The screenshot never leaves your phone. Reads common payment result and bill detail screens only, and reuses the category you picked last time for the same merchant.',
+            zh: '免费，不用点数，也不用登录，截图不离开手机。只认常见的付款结果页和账单详情页，同一个商家按上次记的分类。',
+          },
+        },
+      ],
+      note: {
+        en: 'This is a beta and may misread now and then. You can fix any entry in the app. Switch the method on the Screenshot Bookkeeping page at any time, without adding the shortcut again.',
+        zh: '目前是 Beta 版，偶尔会认错，记好的账可以在 App 里改。识别方式随时可以在截图记账页换，不用重新添加快捷指令。',
+      },
+    },
+    stepsTitle: { en: 'Set it up once. It takes about a minute.', zh: '只需设置一次，约 1 分钟' },
+    steps: [
+      {
+        title: { en: 'Add the shortcut', zh: '添加快捷指令' },
+        body: {
+          en: 'Open the Screenshot Bookkeeping page in the app, tap Add Shortcut, then tap Add Shortcut again in Shortcuts.',
+          zh: '在 App 里打开截图记账页，点「立即添加」，再在快捷指令里点「添加快捷指令」。',
+        },
+        note: { en: `In the app: ${SCREENSHOT_WHERE.en}`, zh: `在 App 里：${SCREENSHOT_WHERE.zh}` },
+      },
+      {
+        title: { en: 'Turn on Back Tap', zh: '设置轻点背面' },
+        body: {
+          en: 'Open Settings and follow this path, then pick “Yado Asset Screenshot Bookkeeping” under Shortcuts at the bottom of the list. You can also search Settings for “Back Tap”.',
+          zh: '打开系统「设置」，按下面的路径进入，在列表最下面的「快捷指令」里选「芽豆账本截图记账」。也可以在「设置」里直接搜「轻点背面」。',
+        },
+        path: {
+          en: ['Settings', 'Accessibility', 'Touch', 'Back Tap', 'Double Tap'],
+          zh: ['设置', '无障碍', '触控', '轻点背面', '轻点两下'],
+        },
+        note: {
+          en: 'On an iPhone with the Action button, you can also assign the same shortcut in Settings › Action Button › Shortcut.',
+          zh: 'iOS 26 及以前，「无障碍」叫「辅助功能」。有操作按钮的 iPhone，也可以在「设置」›「操作按钮」里选「快捷指令」，绑定同一个快捷指令。',
+        },
+      },
+      {
+        title: { en: 'Turn on notifications', zh: '开启通知' },
+        body: {
+          en: 'Results show up only as a notification that hides after a few seconds; tap it to view the entry. Without notifications you won’t see them, and you’ll have to tap Done in a Shortcuts dialog every time. If they’re off, tap Turn On Notifications on the Screenshot Bookkeeping page.',
+          zh: '记了哪一笔，只靠通知告诉你：几秒后自动收起，点一下可以查看。没开通知就收不到，而且每记一笔，都要在快捷指令弹出的框里点「完成」关掉。没开的话，在截图记账页点「开启通知」。',
+        },
+      },
+      {
+        title: { en: 'Try it', zh: '试一试' },
+        body: {
+          en: 'Open a payment screen and double-tap the back. A few seconds later, a banner at the top shows what was recorded.',
+          zh: '打开付款结果页，轻点背面两下，几秒后屏幕上方会提示记了哪一笔。',
+        },
+        note: { en: 'If asked the first time, tap Allow.', zh: '首次运行如询问权限，请点「允许」。' },
+      },
+    ],
+    faqs: [
+      {
+        question: { en: 'I don’t get a notification. What should I check?', zh: '没收到通知怎么办？' },
+        answer: {
+          en: 'Open the Screenshot Bookkeeping page. Step 3 shows whether notifications are on. If they are off, tap Turn On Notifications: the app asks for permission, or takes you to Settings if you said no before or if banners are turned off.',
+          zh: '打开截图记账页，第 3 步会显示通知开没开。没开就点「开启通知」：没问过的会直接弹出系统询问，以前拒绝过或者横幅关着的，会带你去系统设置里打开。',
+        },
+      },
+      {
+        question: { en: 'On device didn’t read my screenshot. Why?', zh: '本机识别认不出来怎么办？' },
+        answer: {
+          en: 'On device only reads common payment result and bill detail screens. When it can’t find the payment, or can’t tell which account to use, it asks you to open the app and record it yourself. For other kinds of screenshots, switch to AI.',
+          zh: '本机识别只认常见的付款结果页和账单详情页。认不出付款信息，或者对不上该记到哪个账户时，会请你打开 App 手动记。其他截图可以换成 AI 识别。',
+        },
+      },
+      {
+        question: { en: 'Does it use AI points?', zh: '扣不扣 AI 点数？' },
+        answer: {
+          en: 'On device is free. AI uses points for every screenshot, at your Quick voice model’s rate, even when no bill is found; the Screenshot Bookkeeping page shows how many points each one takes and how many screenshots your balance covers. A screenshot that was already recorded isn’t recorded again and uses no points. No membership needed.',
+          zh: '本机识别免费，不用点数。AI 识别每截一张扣一次，扣多少和「快捷语音模型」一样，没认出账单也扣；截图记账页会写出每张扣几点、余额还能截几张。记过的截图不会重复记，也不再扣点。不需要开通会员。',
+        },
+      },
+      {
+        question: { en: 'Do I need to sign in?', zh: '要登录吗？' },
+        answer: {
+          en: 'Only for AI. If you aren’t signed in, you’ll be asked to open the app and sign in; that screenshot isn’t recorded, so take it again afterwards. The first time, you also need to agree to the AI bookkeeping notice in the app. On device needs no sign-in.',
+          zh: '只有 AI 识别要登录。没登录时会请你打开 App 登录，这一张不会记，登录后再截一次。第一次用前，还要先在 App 里同意「AI 记账说明」。本机识别不用登录。',
+        },
+      },
+      {
+        question: { en: 'Where does my screenshot go?', zh: '截图会上传吗？' },
+        answer: {
+          en: 'With AI, the screenshot is sent to AI only to read this payment. With On device, it is read on your phone and never uploaded.',
+          zh: 'AI 识别时，截图只用来识别这一笔，会发给 AI 读取。本机识别时，截图只在手机上读取，不会上传。',
+        },
+      },
+    ],
+    updated: '2026-12-20',
+  },
+];
+
+/** 教程页地址：/works/yadoa/screenshot/（App 写死了链接，不能改） */
+export function guidePath(guide: Pick<ProductGuide, 'product' | 'slug'>): string {
+  return `/works/${guide.product}/${guide.slug}/`;
+}
+
+/** 某个产品的教程页；按 slug 找一个时用 guideOf() */
+export function guidesOf(product: Pick<Product, 'slug'>): ProductGuide[] {
+  return GUIDES.filter((g) => g.product === product.slug);
+}
+
+/** 某个产品的某个教程；写错 slug 直接报错，免得入口悄悄消失 */
+export function guideOf(product: Pick<Product, 'slug'>, slug: string): ProductGuide {
+  const guide = GUIDES.find((g) => g.product === product.slug && g.slug === slug);
+  if (!guide) throw new Error(`没有这个教程页：${product.slug}/${slug}`);
+  return guide;
+}
+
+/** 要生成页面的教程：产品得有产品页，面包屑和返回才有地方去 */
+export const guidesWithProduct = GUIDES.flatMap((guide) => {
+  const product = productsWithPage.find((p) => p.slug === guide.product);
+  return product ? [{ guide, product }] : [];
+});

@@ -1,11 +1,13 @@
 /**
  * 面向 RSS 阅读器、搜索引擎与 AI 检索的纯文本 / XML 输出共用层：
  * - 双语 RSS 2.0（`/rss.xml`、`/zh/rss.xml`）
- * - 核心产品页纯 Markdown 镜像（`/works/<slug>.md`、`/zh/works/<slug>.md`）
+ * - 核心产品页纯 Markdown 镜像（`/works/<slug>.md`、`/zh/works/<slug>.md`，含功能教程页的内容）
  * - 博客文章纯 Markdown 镜像（`/blog/<slug>.md`、`/zh/blog/<slug>.md`）
  * 所有路径和事实均从 `products.ts`、`blog.ts`、`legal.ts` 派生，不重复维护文案。
  */
 import { blogEntries, blogPath, type BlogPostItem } from '@/data/blog';
+import { guidePath, guidesOf } from '@/data/guides';
+import { comingIn } from '@/data/upcoming';
 import { legalPath } from '@/data/legal';
 import {
   appStoreUrl,
@@ -87,7 +89,7 @@ ${items}
 `;
 }
 
-/** 生成单款公开产品的纯 Markdown 说明书镜像（含定位、同步与隐私边界、功能、FAQ 与官方链接） */
+/** 生成单款公开产品的纯 Markdown 说明书镜像（含定位、同步与隐私边界、功能、功能教程、FAQ 与官方链接） */
 export function renderProductMarkdown(
   product: Product & { page: ProductPage },
   lang: Lang,
@@ -99,6 +101,7 @@ export function renderProductMarkdown(
   const htmlUrl = abs(href(lang, productPath(product)));
   const faqUrl = seo?.faqs.length ? abs(href(lang, productFaqPath(product))) : undefined;
   const storeUrl = product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
+  const guides = guidesOf(product);
   const statusText = product.testFlight
     ? isZh
       ? 'TestFlight 公开测试中'
@@ -126,6 +129,7 @@ export function renderProductMarkdown(
     ...(seo?.syncBoundary ? [`- ${isZh ? '数据存储与同步边界' : 'Storage & Sync Boundary'}: ${seo.syncBoundary[lang]}`] : []),
     `- ${isZh ? '官方产品页' : 'Product Page'}: ${htmlUrl}`,
     ...(faqUrl ? [`- ${isZh ? '常见问题页' : 'FAQ Page'}: ${faqUrl}`] : []),
+    ...guides.map((g) => `- ${isZh ? `${g.name.zh}教程与视频` : `${g.name.en} Guide & Video`}: ${abs(href(lang, guidePath(g)))}`),
     ...(storeUrl
       ? [`- App Store: ${storeUrl}`]
       : product.testFlight
@@ -155,10 +159,36 @@ export function renderProductMarkdown(
     }
   }
 
+  // 功能教程页：识别方式、设置步骤和这个功能自己的问答
+  for (const g of guides) {
+    const version = comingIn(g.product, g.slug);
+    const name = `${g.name[lang]}${g.beta ? ' (Beta)' : ''}${version ? ` (${strings[lang].upcoming.label(version)})` : ''}`;
+    lines.push('', `## ${name}: ${g.title[lang]}`, '', g.description[lang], '');
+    lines.push(`- ${isZh ? '教程与视频' : 'Guide & video'}: ${abs(href(lang, guidePath(g)))}`);
+    lines.push(`- ${isZh ? '在 App 里' : 'In the app'}: ${g.where[lang]}`);
+    if (g.options) {
+      lines.push('', `### ${g.options.label[lang]}`, '');
+      for (const item of g.options.items) {
+        lines.push(`- **${item.title[lang]}**: ${item.body[lang]}`);
+      }
+      if (g.options.note) lines.push('', `> ${g.options.note[lang]}`);
+    }
+    lines.push('', `### ${isZh ? '设置步骤' : 'Setup'}`, '', g.stepsTitle[lang], '');
+    g.steps.forEach((step, i) => {
+      const extra = [step.path && `(${step.path[lang].join(' › ')})`, step.note?.[lang]].filter(Boolean).join(' ');
+      lines.push(`${i + 1}. **${step.title[lang]}**: ${step.body[lang]}${extra ? ` ${extra}` : ''}`);
+    });
+    for (const item of g.faqs) {
+      lines.push('', `### ${item.question[lang]}`, '', item.answer[lang]);
+    }
+  }
+
   if (seo?.faqs.length) {
     lines.push('', isZh ? '## 常见问题' : '## Frequently Asked Questions', '');
     for (const item of seo.faqs) {
-      lines.push(`### ${item.question[lang]}`, '', item.answer[lang], '');
+      const guide = item.guide ? guides.find((g) => g.slug === item.guide) : undefined;
+      const more = guide ? ` (${abs(href(lang, guidePath(guide)))})` : '';
+      lines.push(`### ${item.question[lang]}`, '', `${item.answer[lang]}${more}`, '');
     }
   }
 

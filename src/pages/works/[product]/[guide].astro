@@ -1,0 +1,15 @@
+---
+import ProductGuideView from '@/views/ProductGuideView.astro';
+import { guidesWithProduct } from '@/data/guides';
+
+export function getStaticPaths() {
+  return guidesWithProduct.map(({ guide, product }) => ({
+    params: { product: product.slug, guide: guide.slug },
+    props: { guide, product },
+  }));
+}
+
+const { guide, product } = Astro.props;
+---
+
+<ProductGuideView lang="en" guide={guide} product={product} />

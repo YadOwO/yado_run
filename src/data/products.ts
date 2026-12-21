@@ -1,4 +1,5 @@
 import type { L10n, Lang } from '@/i18n';
+import { sinceLabel, untilShipped } from './upcoming';
 
 /**
  * 芽豆系列的全部产品。
@@ -22,6 +23,8 @@ export function isPublicStatus(status: Status): status is PublicStatus {
 export interface Highlight {
   title: L10n;
   body: L10n;
+  /** 有教程页的功能：填教程的 slug（见 data/guides.ts），产品页的功能列表下面给出入口 */
+  guide?: string;
 }
 
 /**
@@ -186,6 +189,8 @@ export interface ProductPage {
 export interface ProductFaqItem {
   question: L10n;
   answer: L10n;
+  /** 回答后面链到教程页：填教程的 slug（见 data/guides.ts） */
+  guide?: string;
 }
 
 /**
@@ -269,6 +274,12 @@ export const SLATE_PUBLIC = false;
  */
 export const YADOA_NAME = { en: 'Yado Asset', zh: '芽豆账本', zhHant: '芽豆帳本' } as const;
 
+/** 截图记账还没上架时，功能清单里括号中带上「1.5 版起」；上架后（data/upcoming.ts 删掉那一行）自动为空 */
+const screenshotSince: L10n = {
+  en: sinceLabel('yadoa', 'screenshot', 'en') ? `, ${sinceLabel('yadoa', 'screenshot', 'en')}` : '',
+  zh: sinceLabel('yadoa', 'screenshot', 'zh') ? `，${sinceLabel('yadoa', 'screenshot', 'zh')}` : '',
+};
+
 export const PRODUCTS: Product[] = [
   {
     slug: 'yadoa',
@@ -323,6 +334,15 @@ export const PRODUCTS: Product[] = [
             en: 'Cash, debit and credit cards, investments and debts each get their own account. The Accounts tab adds them up into your net worth, and every balance change can be traced to an entry.',
             zh: '现金、储蓄卡、信用卡、投资、负债分开记，账户页自动汇总净资产。每个账户还剩多少、余额为什么变了，都查得到。',
           },
+        },
+        // 截图记账（Beta）：教程页在 /works/yadoa/screenshot/（data/guides.ts），这里只说一句、给入口
+        {
+          title: { en: 'Screenshot Bookkeeping (beta)', zh: '截图记账（Beta）' },
+          body: {
+            en: 'On a payment screen, double-tap the back of your iPhone: it takes a screenshot and records the payment, and a notification tells you what was recorded, without opening the app. Read it with AI, or for free on device.',
+            zh: '在付款结果页轻点手机背面两下，截图自动记一笔，结果用通知告诉你，不用打开 App。可以交给 AI 识别，也可以免费在手机上识别。',
+          },
+          guide: 'screenshot',
         },
       ],
       // 订阅管理（yadoA docs/rules/subscription-rules.md）：基础的列表、合计、提醒、自动记账人人都有，
@@ -464,6 +484,7 @@ export const PRODUCTS: Product[] = [
           'Weekly, monthly, and yearly income/expense charts and on-device monthly spending reports; category breakdowns, asset analytics, and annual reports (Yado Asset Plus)',
           'Ledger currency selection and foreign-currency entries automatically converted to your main currency (Yado Asset Plus)',
           'On-device first: basic bookkeeping works without signing in; cloud sync is off by default; full data export/restore and Face ID / Passcode Lock',
+          `Screenshot Bookkeeping (beta${screenshotSince.en}): double-tap the back of your iPhone on a payment screen to record it from a screenshot, with the result shown as a notification; read by AI (uses AI points per screenshot) or on device (free, the screenshot never leaves your phone)`,
         ],
         zh: [
           '语音记账、打字与拍小票记账（芽豆助手）：一句话自动拆成多笔、分好类并匹配账户，也支持语音修改、删除和查询',
@@ -473,13 +494,14 @@ export const PRODUCTS: Product[] = [
           '按周、月、年查看收支图表与本机生成的月度报告；分类统计、资产分析与年度报告（会员）支持趋势、负债率与全年消费复盘',
           '自定义账本主币种；外币记账（会员）自动按汇率折算成主币种',
           '本机优先：基础记账不登录也能用，云端同步默认关闭；支持面容 ID / 密码锁与完整数据导出备份',
+          `截图记账（Beta${screenshotSince.zh}）：在付款结果页轻点 iPhone 背面两下，截图自动记一笔，结果用通知提示；可选 AI 识别（每张扣 AI 点数）或本机识别（免费，截图不离开手机）`,
         ],
       },
       syncBoundary: {
         en: "On-device first. Optional cloud sync is off by default and uses Yado's own servers (not iCloud); encrypted in transit, not end-to-end encrypted.",
         zh: '默认仅存本机。可选云端同步默认关闭，使用芽豆自有服务器（不是 iCloud）；传输中加密，服务端不是端到端加密。',
       },
-      updated: '2026-12-18',
+      updated: '2026-12-20',
       faqs: [
         {
           question: {
@@ -530,6 +552,18 @@ export const PRODUCTS: Product[] = [
             en: 'Yes. You can set your ledger currency in settings without membership. With Yado Asset Plus, you can log entries, recurring items, and subscriptions in foreign currencies and have them converted to your main currency automatically. Subscription tracking keeps streaming, cloud, and AI tool renewals in one list with advance renewal reminders.',
             zh: '支持。你可以随时在设置中更改账本主币种（不需要会员）；开通会员后，记账、周期记账和订阅都可以直接记外币并自动折算为主币种。订阅管理可以把影音、云存储、AI 工具等周期扣费集中管理，看清每月总支出，并在扣费前提前提醒。',
           },
+        },
+        {
+          question: {
+            en: 'How does Screenshot Bookkeeping work?',
+            zh: '截图记账怎么用？',
+          },
+          // 还没上架时末尾自动补一句「更新到 1.5 版后可用」（data/upcoming.ts）
+          answer: untilShipped({
+            en: 'Screenshot Bookkeeping (beta): on a payment screen, double-tap the back of your iPhone. It takes a screenshot and records the payment, and a notification tells you what was recorded, without opening the app. Choose AI (reads almost any payment screenshot, uses AI points per screenshot) or On device (free, reads common payment screens only, the screenshot never leaves your phone). Setup takes about a minute: add the shortcut, assign it to Back Tap, and turn on notifications.',
+            zh: '截图记账（Beta）：在付款结果页轻点 iPhone 背面两下，自动截图并记一笔，结果用通知告诉你，不用打开 App。识别方式二选一：AI 识别（各种付款截图都能认，每张扣 AI 点数）或本机识别（免费，只认常见的付款页，截图不离开手机）。设置一次约 1 分钟：添加快捷指令、绑定轻点背面、开启通知。',
+          }, 'yadoa', 'screenshot'),
+          guide: 'screenshot',
         },
         {
           question: {

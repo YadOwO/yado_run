@@ -1,0 +1,704 @@
+---
+/**
+ * 功能教程页（/works/<产品>/<功能>/，芽豆账本的截图记账）：一个功能怎么开、怎么用，配一段教学视频。
+ * 结构：标题、一段说明和视频 → 几种用法（识别方式）→ 设置步骤 → 常见问题 → 下载。
+ * 沿用产品自己的深色世界（theme、手绘线、系统衬线），和常见问题页一样克制，不加新颜色。
+ * 视频不自动播放（有配乐），竖屏视频按屏幕高度限住大小：手机上不撑满一屏，桌面上放在标题旁边。
+ */
+import Base from '@/layouts/Base.astro';
+import Credits from '@/components/Credits.astro';
+import ComingTag from '@/components/ComingTag.astro';
+import Cta from '@/components/Cta.astro';
+import StatusChip from '@/components/StatusChip.astro';
+import InkBox from '@/components/ink/InkBox.astro';
+import InkRule from '@/components/ink/InkRule.astro';
+import { blobPath } from '@/components/ink/handDrawn';
+import { productMdPath } from '@/data/feeds';
+import { guidePath, type ProductGuide } from '@/data/guides';
+import {
+  appStoreUrl,
+  productFaqPath,
+  productOgImage,
+  productPath,
+  type Product,
+  type ProductPage,
+} from '@/data/products';
+import { guideJsonLd } from '@/data/seo';
+import { href, otherLang, strings, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  guide: ProductGuide;
+  product: Product & { page: ProductPage };
+}
+
+const { lang, guide, product } = Astro.props;
+const { page } = product;
+const t = strings[lang];
+const other = otherLang(lang);
+const { theme } = page;
+const hand = theme?.lines === 'hand';
+const pad = (n: number) => String(n).padStart(2, '0');
+const site = Astro.site ?? new URL('https://my.yado1225.top');
+
+const productHref = href(lang, productPath(product));
+const faqHref = product.seo?.faqs.length ? href(lang, productFaqPath(product)) : undefined;
+const storeHref = product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
+const { video } = guide;
+const videoLength = `${Math.floor(video.seconds / 60)}:${pad(video.seconds % 60)}`;
+const name = guide.name[lang];
+
+/** 场景编号：没有「几种用法」的教程少一节，后面的往前挪 */
+let sceneNo = 1;
+const nextScene = () => pad(++sceneNo);
+const scenes = {
+  options: guide.options ? nextScene() : '',
+  steps: nextScene(),
+  faq: nextScene(),
+  release: nextScene(),
+  credits: nextScene(),
+};
+---
+
+<Base
+  lang={lang}
+  path={guidePath(guide)}
+  title={`${guide.seoTitle[lang]} | ${t.site.title}`}
+  description={guide.description[lang]}
+  ogImage={productOgImage(product)}
+  ogImageAlt={`${product.name[lang]} — ${name}`}
+  appStoreId={product.series?.appStoreId}
+  jsonLd={guideJsonLd(guide, product, lang, site)}
+  mdAlternate={productMdPath(product, lang)}
+  firstScene={`01 — ${name}`}
+  runtime={60}
+  theme={theme}
+>
+  <div class:list={['guide', { 'guide--app': !!theme, 'guide--hand': hand }]} style={`--accent:${product.accent}`}>
+    <!-- 01 标题、一段说明和教学视频 -->
+    <section class="head" data-scene="01" data-scene-label={name} data-scene-accent={product.accent}>
+      <nav class="crumbs meta" aria-label="Breadcrumb" data-enter>
+        <a class="link" href={href(lang, '/works/')}>{t.works.title}</a>
+        <span aria-hidden="true">/</span>
+        <a class="link" href={productHref}>{product.name[lang]}</a>
+        <span aria-hidden="true">/</span>
+        <span>{name}</span>
+      </nav>
+
+      <div class="head__main">
+        <div class="head__text">
+          <div class="tags" data-enter>
+            <StatusChip status={product.status} lang={lang} />
+            <ComingTag lang={lang} product={guide.product} feature={guide.slug} />
+            {
+              guide.beta && (
+                <span class="beta meta">
+                  {hand && <InkBox width={64} height={26} radius={7} seed={`${guide.slug}-beta`} />}
+                  Beta
+                </span>
+              )
+            }
+          </div>
+          <h1 class="display title" data-enter-lines>
+            <span class="mask-line"><span style="--i:1">{guide.title[lang]}</span></span>
+          </h1>
+          {hand && <InkRule hand heavy seed={`${guide.slug}-title`} class="title-rule" />}
+          <p class="meta case" data-enter style="--i:2">
+            {name} // {product.name[lang]} · {guide.name[other]}
+          </p>
+          <p class="lede about" data-enter style="--i:3">{guide.description[lang]}</p>
+          <p class="where" data-enter style="--i:3">
+            <span class="meta">{t.guide.where}</span>
+            <span>{guide.where[lang]}</span>
+          </p>
+          <div class="actions" data-enter style="--i:4">
+            {
+              storeHref && (
+                <Cta href={storeHref} rel="noopener">
+                  {t.product.appStore}
+                </Cta>
+              )
+            }
+            <Cta href={productHref} quiet={!!storeHref}>
+              {t.guide.back}
+            </Cta>
+          </div>
+        </div>
+
+        <figure class="film" data-enter style="--i:3">
+          <div class="film__frame">
+            {hand && <InkBox width={360} height={640} radius={26} seed={`${guide.slug}-video`} />}
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster={video.poster[lang]}
+              width={video.width}
+              height={video.height}
+              aria-label={t.guide.videoLabel(`${product.name[lang]} ${name}`)}
+            >
+              <source src={video.src[lang]} type="video/mp4" />
+              <a class="link" href={video.src[lang]}>{t.guide.noVideo}</a>
+            </video>
+          </div>
+          <figcaption class="meta film__note">{t.guide.video} · {t.guide.videoNote(videoLength)}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 几种用法（识别方式） -->
+    {
+      guide.options && (
+        <section class="options" data-scene={scenes.options} data-scene-label={guide.options.label[lang]} data-scene-accent={product.accent}>
+          <h2 class="meta kicker" data-reveal>// {guide.options.label[lang]}</h2>
+          <ul class="option-list">
+            {guide.options.items.map((item, i) => (
+              <li class="option" data-reveal style={`--i:${i}`}>
+                {hand && <InkBox width={520} height={200} radius={22} seed={`${guide.slug}-option-${i}`} />}
+                <h3 class="display option__title">{item.title[lang]}</h3>
+                <p class="option__body">{item.body[lang]}</p>
+              </li>
+            ))}
+          </ul>
+          {guide.options.note && <p class="note" data-reveal>{guide.options.note[lang]}</p>}
+        </section>
+      )
+    }
+
+    <!-- 03 设置步骤 -->
+    <section class="steps" data-scene={scenes.steps} data-scene-label={t.guide.steps} data-scene-accent={product.accent}>
+      <p class="meta kicker" data-reveal>// {t.guide.steps}</p>
+      <h2 class="display steps__title" data-reveal>{guide.stepsTitle[lang]}</h2>
+      <InkRule hand={hand} heavy seed={`${guide.slug}-steps`} class="steps__rule" />
+      <ol>
+        {
+          guide.steps.map((step, i) => (
+            <li class="step" id={`step-${i + 1}`} data-reveal>
+              <span class="meta no">
+                {hand && (
+                  <svg class="blob" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d={blobPath(40, 40, `${guide.slug}-step-${i}`)} />
+                  </svg>
+                )}
+                <span>{pad(i + 1)}</span>
+              </span>
+              <h3 class="display step__title">{step.title[lang]}</h3>
+              <div class="step__body">
+                <p>{step.body[lang]}</p>
+                {step.path && (
+                  <p class="path" aria-label={step.path[lang].join(' › ')}>
+                    {step.path[lang].map((part, j) => (
+                      <>
+                        {j > 0 && (
+                          <span class="path__sep" aria-hidden="true">
+                            ›
+                          </span>
+                        )}
+                        <span class="path__part" aria-hidden="true">
+                          {part}
+                        </span>
+                      </>
+                    ))}
+                  </p>
+                )}
+                {step.note && <p class="note">{step.note[lang]}</p>}
+              </div>
+              <InkRule hand={hand} seed={`${guide.slug}-step-rule-${i}`} class="step__rule" />
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- 04 常见问题 -->
+    <section class="qa" data-scene={scenes.faq} data-scene-label={t.guide.faq} data-scene-accent={product.accent}>
+      <h2 class="meta kicker" data-reveal>// {t.guide.faq}</h2>
+      <ol class="qa-list">
+        {
+          guide.faqs.map((item, i) => (
+            <li class="qa-item" data-reveal>
+              <article>
+                <span class="meta qa-no">{pad(i + 1)}</span>
+                <h3 class="display qa-q">{item.question[lang]}</h3>
+                <p class="qa-a">{item.answer[lang]}</p>
+              </article>
+              <InkRule hand={hand} seed={`${guide.slug}-faq-${i}`} class="qa-rule" />
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- 05 下载 -->
+    <section class="release" data-scene={scenes.release} data-scene-label={t.guide.download} data-scene-accent={product.accent}>
+      <InkRule hand={hand} heavy seed={`${guide.slug}-release`} class="release__rule" />
+      <div data-reveal><StatusChip status={product.status} lang={lang} /></div>
+      <h2 class="display release__title" data-reveal style="--i:1">{t.product.releaseHeading[product.status]}</h2>
+      {
+        storeHref && (
+          <div class="store" data-reveal style="--i:2">
+            <Cta href={storeHref} rel="noopener">
+              {t.product.appStore}
+            </Cta>
+            {product.notInChinaStore && <p class="store__note">{t.product.notInChina}</p>}
+          </div>
+        )
+      }
+      <ul class="links" data-reveal style="--i:3">
+        <li>
+          <a class="links__a" href={productHref}>
+            <span>{t.guide.back}</span>
+            <span class="meta arrow" aria-hidden="true">↗</span>
+          </a>
+          <InkRule hand={hand} seed={`${guide.slug}-back`} class="links__rule" />
+        </li>
+        {
+          faqHref && (
+            <li>
+              <a class="links__a" href={faqHref}>
+                <span>{t.guide.moreFaq}</span>
+                <span class="meta arrow" aria-hidden="true">↗</span>
+              </a>
+              <InkRule hand={hand} seed={`${guide.slug}-faq-link`} class="links__rule" />
+            </li>
+          )
+        }
+      </ul>
+    </section>
+  </div>
+
+  <Credits lang={lang} scene={scenes.credits} slot="footer" />
+</Base>
+
+<style>
+  /* ---------- 01 标题和视频 ---------- */
+  .head {
+    padding: calc(var(--hud-inset) + 84px) var(--gutter) clamp(48px, 9svh, 96px);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: clamp(28px, 5svh, 48px);
+    color: var(--ink-3);
+  }
+
+  .head__main {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+    row-gap: 40px;
+    align-items: center;
+  }
+
+  .head__text {
+    grid-column: 1 / span 7;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* 和 App 里标题上方的「Beta」小标签一个样子：手绘细框、灰字 */
+  .beta {
+    position: relative;
+    padding: 5px 10px;
+    color: var(--ink-2);
+  }
+
+  .guide:not(.guide--hand) .beta {
+    border: 1px solid var(--line-strong);
+  }
+
+  .beta > :global(.box) {
+    stroke: var(--ink-3);
+    stroke-width: 1;
+  }
+
+  /* 标题比产品名小一档，放得下一行半；中文只在标点处换行，不把一个词拆开 */
+  .title {
+    font-size: clamp(2.25rem, 4.6vw, 4.75rem);
+    line-height: 1.08;
+    text-wrap: balance;
+    word-break: keep-all;
+  }
+
+  :lang(zh) .title {
+    line-height: 1.2;
+  }
+
+  .head__text > :global(.title-rule) {
+    width: min(26rem, 100%);
+    margin-top: -6px;
+  }
+
+  .case {
+    color: var(--ink-3);
+  }
+
+  .about {
+    max-width: 36em;
+    color: var(--ink-2);
+  }
+
+  .where {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .where .meta {
+    color: var(--accent);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+    margin-top: 6px;
+  }
+
+  /* 竖屏视频：宽不超过 360，高不超过屏幕的七成，手机上留得出上下文 */
+  .film {
+    grid-column: 8 / span 5;
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: min(100%, 360px, calc(72svh * 9 / 16));
+  }
+
+  .film__frame {
+    position: relative;
+    width: 100%;
+    padding: 8px;
+  }
+
+  .guide:not(.guide--hand) .film__frame {
+    border: 1px solid var(--line);
+  }
+
+  .guide--app .film__frame {
+    border-radius: 26px;
+  }
+
+  .film video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 18px;
+    background: var(--bg-raise);
+    object-fit: cover;
+  }
+
+  .film__note {
+    color: var(--ink-3);
+  }
+
+  /* ---------- 共用 ---------- */
+  .kicker {
+    color: var(--accent);
+  }
+
+  .note {
+    max-width: 44em;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--ink-3);
+  }
+
+  /* ---------- 02 识别方式 ---------- */
+  .options {
+    display: grid;
+    gap: 28px;
+    padding: clamp(40px, 8svh, 88px) var(--gutter);
+  }
+
+  .option-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px var(--gutter);
+  }
+
+  .option {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: clamp(22px, 3vw, 32px);
+  }
+
+  .guide:not(.guide--hand) .option {
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg-raise) 75%, transparent);
+  }
+
+  .guide--app .option {
+    border-radius: 22px;
+  }
+
+  .option__title {
+    font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+    line-height: 1.2;
+  }
+
+  .option__body {
+    color: var(--ink-2);
+    line-height: 1.75;
+  }
+
+  /* ---------- 03 步骤 ---------- */
+  .steps {
+    padding: clamp(48px, 9svh, 104px) var(--gutter) clamp(40px, 8svh, 88px);
+  }
+
+  .steps__title {
+    margin: 16px 0 clamp(28px, 5svh, 48px);
+    font-size: var(--fs-h2);
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+    row-gap: 14px;
+    align-items: start;
+    padding: clamp(28px, 4.5svh, 44px) 0;
+    scroll-margin-top: calc(var(--hud-inset) + 72px);
+  }
+
+  .step > :global(.step__rule) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+  }
+
+  .no {
+    grid-column: 1 / span 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    justify-self: start;
+    width: 40px;
+    height: 40px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+
+  .no > * {
+    grid-area: 1 / 1;
+  }
+
+  .guide:not(.guide--hand) .no {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line-strong);
+  }
+
+  /* 编号写在一块随手涂出的墨色底上，和产品页的功能列表一样 */
+  .blob {
+    width: 100%;
+    height: 100%;
+    fill: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  .step__title {
+    grid-column: 2 / span 5;
+    font-size: clamp(1.375rem, 2.2vw, 2rem);
+    line-height: 1.25;
+    padding-top: 4px;
+  }
+
+  .step__body {
+    grid-column: 7 / span 6;
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+    color: var(--ink-2);
+    line-height: 1.75;
+  }
+
+  /* 系统设置里的路径：一串小标签，和 App 里一样空间不够就换行 */
+  .path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 6px;
+  }
+
+  .path__part {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 9%, transparent);
+    color: var(--ink);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .path__sep {
+    color: var(--ink-3);
+  }
+
+  /* ---------- 04 常见问题 ---------- */
+  .qa {
+    padding: clamp(40px, 8svh, 88px) var(--gutter) clamp(32px, 6svh, 64px);
+  }
+
+  .qa-item {
+    position: relative;
+    padding: clamp(26px, 4svh, 40px) 0;
+  }
+
+  .qa-item article {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+    row-gap: 12px;
+    align-items: baseline;
+  }
+
+  .qa-no {
+    grid-column: 1 / span 1;
+    color: var(--accent);
+  }
+
+  .qa-q {
+    grid-column: 2 / span 5;
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.3;
+  }
+
+  :lang(zh) .qa-q {
+    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+    line-height: 1.45;
+  }
+
+  .qa-a {
+    grid-column: 7 / span 6;
+    font-size: 0.96875rem;
+    line-height: 1.78;
+    color: var(--ink-2);
+  }
+
+  .qa-item > :global(.qa-rule) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+  }
+
+  /* ---------- 05 下载 ---------- */
+  .release {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin: clamp(32px, 6svh, 64px) var(--gutter) 0;
+    padding: clamp(56px, 10svh, 120px) 0 0;
+  }
+
+  .release > :global(.release__rule) {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+  }
+
+  .release__title {
+    font-size: var(--fs-h2);
+  }
+
+  .store {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .store__note {
+    max-width: 30rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .links {
+    width: 100%;
+    max-width: 30rem;
+  }
+
+  .links li {
+    position: relative;
+    padding: 16px 0;
+    color: var(--ink-2);
+  }
+
+  .links__a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    transition: color 0.35s var(--ease-film);
+  }
+
+  .links__a:hover {
+    color: var(--ink);
+  }
+
+  .links__a:hover .arrow {
+    color: var(--accent);
+  }
+
+  .links li > :global(.links__rule) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+  }
+
+  /* ---------- 窄屏 ---------- */
+  @media (max-width: 900px) {
+    .head__text,
+    .film,
+    .no,
+    .step__title,
+    .step__body,
+    .qa-no,
+    .qa-q,
+    .qa-a {
+      grid-column: 1 / -1;
+    }
+
+    .film {
+      width: min(100%, 340px, calc(70svh * 9 / 16));
+    }
+
+    .option-list {
+      grid-template-columns: 1fr;
+    }
+
+    .qa-item article {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
