@@ -335,12 +335,12 @@ export const PRODUCTS: Product[] = [
             zh: '现金、储蓄卡、信用卡、投资、负债分开记，账户页自动汇总净资产。每个账户还剩多少、余额为什么变了，都查得到。',
           },
         },
-        // 截屏记账 / 截图记账（Beta）：教程页在 /works/yadoa/screenshot/（data/guides.ts），这里只说一句、给入口
+        // 截屏记账 / 截图记账（Beta，会员）：教程页在 /works/yadoa/screenshot/（data/guides.ts），这里只说一句、给入口
         {
-          title: { en: 'Double-tap Screenshot Bookkeeping (beta)', zh: '敲两下截屏记账（Beta）' },
+          title: { en: 'Double-tap Screenshot Bookkeeping (beta, Plus)', zh: '敲两下截屏记账（Beta，会员）' },
           body: {
-            en: 'On a payment screen, double-tap the back of your iPhone (or press the Action button): a Shortcut captures the screen and logs the payment in the background without saving to Photos or opening the app, then shows a notification. Read it with AI, or offline for free on device.',
-            zh: '在付款结果页敲手机背面两下（轻点背面两下，或按操作按钮），快捷指令后台自动截屏并记一笔，不存相册也不用打开 App，结果用通知告诉你。可选 AI 识别，或免费本机离线识别。',
+            en: 'On a payment screen, double-tap the back of your iPhone (or press the Action button): a Shortcut captures the screen and logs the payment in the background without saving to Photos or opening the app, then shows a notification. Read it with AI, or offline on device without using AI points.',
+            zh: '在付款结果页敲手机背面两下（轻点背面两下，或按操作按钮），快捷指令后台自动截屏并记一笔，不存相册也不用打开 App，结果用通知告诉你。可选 AI 识别，或本机离线识别（不用点数）。',
           },
           guide: 'screenshot',
         },
@@ -484,7 +484,7 @@ export const PRODUCTS: Product[] = [
           'Weekly, monthly, and yearly income/expense charts and on-device monthly spending reports; category breakdowns, asset analytics, and annual reports (Yado Asset Plus)',
           'Ledger currency selection and foreign-currency entries automatically converted to your main currency (Yado Asset Plus)',
           'On-device first: basic bookkeeping works without signing in; cloud sync is off by default; full data export/restore and Face ID / Passcode Lock',
-          `Double-tap Screenshot Bookkeeping (beta${screenshotSince.en}): double-tap the back of your iPhone (or press the Action button) on a payment screen to log in the background via Shortcuts without saving to Photos; locked on the lock screen with 24-hour duplicate protection; choose AI (uses AI points) or On device (free, offline, the screenshot never leaves your phone)`,
+          `Double-tap Screenshot Bookkeeping (beta, Yado Asset Plus${screenshotSince.en}): double-tap the back of your iPhone (or press the Action button) on a payment screen to log in the background via Shortcuts without saving to Photos; locked on the lock screen with 24-hour duplicate protection; choose AI (uses AI points) or On device (offline, uses no AI points, the screenshot never leaves your phone)`,
         ],
         zh: [
           '语音记账、打字与拍小票记账（芽豆助手）：一句话自动拆成多笔、分好类并匹配账户，也支持语音修改、删除和查询',
@@ -494,7 +494,7 @@ export const PRODUCTS: Product[] = [
           '按周、月、年查看收支图表与本机生成的月度报告；分类统计、资产分析与年度报告（会员）支持趋势、负债率与全年消费复盘',
           '自定义账本主币种；外币记账（会员）自动按汇率折算成主币种',
           '本机优先：基础记账不登录也能用，云端同步默认关闭；支持面容 ID / 密码锁与完整数据导出备份',
-          `敲两下截屏记账 / 截图记账（Beta${screenshotSince.zh}）：在付款结果页轻点 iPhone 背面两下（或按操作按钮），通过快捷指令后台自动截屏记账，不存相册、锁屏防误触、24 小时内不重复记；可选 AI 识别（每张扣 AI 点数）或本机离线识别（免费，截图不离开手机）`,
+          `敲两下截屏记账 / 截图记账（Beta，会员${screenshotSince.zh}）：在付款结果页轻点 iPhone 背面两下（或按操作按钮），通过快捷指令后台自动截屏记账，不存相册、锁屏防误触、24 小时内不重复记；可选 AI 识别（每张扣 AI 点数）或本机离线识别（不用点数，截图不离开手机）`,
         ],
       },
       syncBoundary: {
@@ -539,8 +539,8 @@ export const PRODUCTS: Product[] = [
             zh: `AI 点数和「${YADOA_NAME.zh}会员」是怎么算的？哪些功能不需要会员？`,
           },
           answer: {
-            en: 'Without signing in, each device can try AI bookkeeping 5 times (voice, text, or receipt photo). Continuing requires signing in and uses AI Points—earned via welcome grants, daily check-ins, in-app point packs (purchased points never expire), or monthly grants with Yado Asset Plus (300 points/month, valid for that month). Yado Asset Plus (monthly or yearly auto-renewing subscription) unlocks category statistics, asset analytics, annual reports, foreign-currency entries, and unlimited subscriptions and recurring rules. Basic bookkeeping, accounts, net worth, weekly/monthly/yearly charts, monthly reports, daily check-ins, and data export/backup do not require membership.',
-            zh: `不登录时，每台设备可试用 5 次 AI 记账（语音、打字、拍小票）；用完后登录即可继续，AI 记账会消耗 AI 点数。点数可通过新账号赠送、每日签到免费领取、App 内购买（购买的点数永不过期）或开通会员获得。${YADOA_NAME.zh}会员（月付/年付自动续期订阅）包含每月 300 点当月有效 AI 点数，并解锁分类统计、资产分析、年度报告、外币记账，以及不限个数的订阅管理和周期记账（未开通会员时各至多 3 个）。其余基础记账、账户与净资产、周/月/年图表、月度报告、每日签到和数据导出备份都不需要会员。`,
+            en: 'Without signing in, each device can try AI bookkeeping 5 times (voice, text, or receipt photo). Continuing requires signing in and uses AI Points—earned via welcome grants, daily check-ins, in-app point packs (purchased points never expire), or monthly grants with Yado Asset Plus (300 points/month, valid for that month). Yado Asset Plus (monthly or yearly auto-renewing subscription) unlocks Screenshot Bookkeeping (beta), category statistics, asset analytics, annual reports, foreign-currency entries, and unlimited subscriptions and recurring rules. Basic bookkeeping, accounts, net worth, weekly/monthly/yearly charts, monthly reports, daily check-ins, and data export/backup do not require membership.',
+            zh: `不登录时，每台设备可试用 5 次 AI 记账（语音、打字、拍小票）；用完后登录即可继续，AI 记账会消耗 AI 点数。点数可通过新账号赠送、每日签到免费领取、App 内购买（购买的点数永不过期）或开通会员获得。${YADOA_NAME.zh}会员（月付/年付自动续期订阅）包含每月 300 点当月有效 AI 点数，并解锁截屏记账（Beta）、分类统计、资产分析、年度报告、外币记账，以及不限个数的订阅管理和周期记账（未开通会员时各至多 3 个）。其余基础记账、账户与净资产、周/月/年图表、月度报告、每日签到和数据导出备份都不需要会员。`,
           },
         },
         {
@@ -560,8 +560,8 @@ export const PRODUCTS: Product[] = [
           },
           // 还没上架时末尾自动补一句「更新到 1.5 版后可用」（data/upcoming.ts）
           answer: untilShipped({
-            en: 'Screenshot Bookkeeping (beta): on a payment screen, double-tap the back of your iPhone (or press the Action button). A 2-action Shortcut captures the screen without saving it to Photos and records the payment in the background, then shows a banner notification. Choose AI (reads almost any payment screenshot, uses AI points per screenshot) or On device (free, offline, reads common payment screens only, matches accounts by card last 4 digits, and never uploads the screenshot). Setup takes about a minute in Profile › Settings › Bookkeeping › Screenshot Bookkeeping.',
-            zh: '截屏记账（App 内入口叫「截图记账」，Beta）：在付款结果页敲 iPhone 背面两下（轻点背面两下，或按操作按钮），2 步快捷指令自动截屏并在后台记一笔，不存相册也不用打开 App，结果用通知横幅告诉你。识别方式二选一：AI 识别（大多数付款截图和外币账单都能认，每张扣 AI 点数）或本机识别（免费、不联网、不登录，只认常见付款页，按尾号匹配账户、沿用同商家上次分类，截图不离开手机）。在「我的 › 设置 › 记账 › 截图记账」约 1 分钟配好。',
+            en: 'Screenshot Bookkeeping (beta, Yado Asset Plus): on a payment screen, double-tap the back of your iPhone (or press the Action button). A 2-action Shortcut captures the screen without saving it to Photos and records the payment in the background, then shows a banner notification. Choose AI (reads almost any payment screenshot, uses AI points per screenshot) or On device (offline, uses no AI points, reads common payment screens only, matches accounts by card last 4 digits, and never uploads the screenshot). Setup takes about a minute in Profile › Settings › Bookkeeping › Screenshot Bookkeeping.',
+            zh: '截屏记账（App 内入口叫「截图记账」，Beta，会员功能）：在付款结果页敲 iPhone 背面两下（轻点背面两下，或按操作按钮），2 步快捷指令自动截屏并在后台记一笔，不存相册也不用打开 App，结果用通知横幅告诉你。识别方式二选一：AI 识别（大多数付款截图和外币账单都能认，每张扣 AI 点数）或本机识别（不联网、不用登录、不用点数，只认常见付款页，按尾号匹配账户、沿用同商家上次分类，截图不离开手机）。在「我的 › 设置 › 记账 › 截图记账」约 1 分钟配好。',
           }, 'yadoa', 'screenshot'),
           guide: 'screenshot',
         },

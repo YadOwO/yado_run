@@ -21,13 +21,13 @@ In practice, though, homemade screenshot shortcuts tend to run into the same fou
 
 ## On-device recognition vs. AI: which mode to pick
 
-You can switch recognition modes anytime inside **Profile › Settings › Bookkeeping › Screenshot Bookkeeping** without re-importing the shortcut. **Neither mode requires a membership.**
+Screenshot Bookkeeping is included with **Yado Asset Plus**, and you can switch recognition modes anytime inside **Profile › Settings › Bookkeeping › Screenshot Bookkeeping** without re-importing the shortcut:
 
 | Aspect | On device | AI |
 | --- | --- | --- |
 | How it reads | Apple Vision text recognition + parsing rules | AI reads merchant, amount, account, and category |
 | Internet & sign-in | **Offline, no sign-in needed** | Requires internet and sign-in (plus one-time AI notice consent) |
-| Cost / AI Points | **Uses no AI points** | Uses AI points per screenshot at your Quick voice model rate (even if no bill is found) |
+| AI Points | **Uses no AI points** | Uses AI points per screenshot at your Quick voice model rate (Plus includes 300 points/month; charged even if no bill is found) |
 | Where the screenshot goes | Stays on your iPhone; never uploaded | Sent only to read this payment; the server does not retain the image |
 | Supported screens | Common payment result and bill detail screens (CNY screens; auto-converts using cached rates if your ledger uses another currency) | Broad payment screens, digital receipts, and foreign-currency bills |
 | Account & category matching | Matches by payment method or card last 4 digits; reuses the last category you picked for the same merchant | Matches against your accounts and categories; logged in local AI chat history |

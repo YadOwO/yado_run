@@ -74,8 +74,8 @@ export const GUIDES: ProductGuide[] = [
     title: { en: 'Double-tap the back to log a bill', zh: '敲背面两下，截屏自动记账' },
     // 还没上架时末尾自动补一句「更新到 1.5 版后可用」（data/upcoming.ts）
     description: untilShipped({
-      en: `Screenshot Bookkeeping (beta) in ${YADOA_NAME.en}: on a payment screen, double-tap the back of your iPhone (or press the Action button). A 2-action Shortcut captures the screen and logs the payment in the background without saving to Photos or opening the app, then shows a banner notification. Read it with AI or offline on device. Setup takes about a minute.`,
-      zh: `${YADOA_NAME.zh}的截屏记账（App 内入口为「截图记账」，Beta）：在付款结果页敲两下 iPhone 背面（轻点背面两下，或按操作按钮），通过快捷指令后台自动截屏并记账，不存相册也不用打开 App，结果用通知横幅告诉你。支持 AI 识别或免费本机离线识别，只需设置一次，约 1 分钟。`,
+      en: `Screenshot Bookkeeping (beta, Yado Asset Plus) in ${YADOA_NAME.en}: on a payment screen, double-tap the back of your iPhone (or press the Action button). A 2-action Shortcut captures the screen and logs the payment in the background without saving to Photos or opening the app, then shows a banner notification. Read it with AI or offline on device. Setup takes about a minute.`,
+      zh: `${YADOA_NAME.zh}的截屏记账（App 内入口为「截图记账」，Beta，会员功能）：在付款结果页敲两下 iPhone 背面（轻点背面两下，或按操作按钮），通过快捷指令后台自动截屏并记账，不存相册也不用打开 App，结果用通知横幅告诉你。支持 AI 识别或本机离线识别，只需设置一次，约 1 分钟。`,
     }, 'yadoa', 'screenshot'),
     where: SCREENSHOT_WHERE,
     video: {
@@ -98,8 +98,8 @@ export const GUIDES: ProductGuide[] = [
         {
           title: { en: 'On device', zh: '本机识别' },
           body: {
-            en: 'Free, offline, uses no points and needs no sign-in. Uses Apple on-device text recognition plus rules so the screenshot never leaves your phone. Reads common payment result and bill detail screens, matches accounts by payment method or card last 4 digits, and reuses the category you picked last time for the same merchant.',
-            zh: '免费、不联网、不用点数，也不用登录，截图只在手机上通过系统文字识别读取，不会上传。支持常见的付款结果页和账单详情页，按付款方式或银行卡尾号自动匹配账户，同一个商家沿用你上次记的分类。',
+            en: 'Offline, uses no AI points and needs no sign-in. Uses Apple on-device text recognition plus rules so the screenshot never leaves your phone. Reads common payment result and bill detail screens, matches accounts by payment method or card last 4 digits, and reuses the category you picked last time for the same merchant.',
+            zh: '不联网、不用点数，也不用登录，截图只在手机上通过系统文字识别读取，不会上传。支持常见的付款结果页和账单详情页，按付款方式或银行卡尾号自动匹配账户，同一个商家沿用你上次记的分类。',
           },
         },
       ],
@@ -165,10 +165,10 @@ export const GUIDES: ProductGuide[] = [
         },
       },
       {
-        question: { en: 'Does it use AI points?', zh: '扣不扣 AI 点数？' },
+        question: { en: 'Does it require membership or use AI points?', zh: '需要开通会员吗？扣不扣 AI 点数？' },
         answer: {
-          en: 'On device is free. AI uses points for every screenshot, at your Quick voice model’s rate, even when no bill is found; the Screenshot Bookkeeping page shows how many points each one takes and how many screenshots your balance covers. A screenshot that was already recorded isn’t recorded again and uses no points. No membership needed.',
-          zh: '本机识别免费，不用点数。AI 识别每截一张扣一次，扣多少和「快捷语音模型」一样，没认出账单也扣；截图记账页会写出每张扣几点、余额还能截几张。记过的截图不会重复记，也不再扣点。不需要开通会员。',
+          en: 'Screenshot Bookkeeping (both On device and AI) requires Yado Asset Plus. On device uses no AI points and works offline without signing in. AI uses points for every screenshot, at your Quick voice model’s rate, even when no bill is found (Plus includes 300 AI points every month); the Screenshot Bookkeeping page shows how many points each one takes and how many screenshots your balance covers. A screenshot that was already recorded isn’t recorded again and uses no points.',
+          zh: '截图记账（本机识别和 AI 识别）属于芽豆账本会员功能。本机识别不联网、不用登录、不用点数；AI 识别每截一张扣一次 AI 点数，扣多少和「快捷语音模型」一样，没认出账单也扣（会员每月含 300 点），截图记账页会写出每张扣几点、余额还能截几张。记过的截图不会重复记，也不再扣点。',
         },
       },
       {
