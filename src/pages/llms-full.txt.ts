@@ -5,6 +5,8 @@
 import type { APIRoute } from 'astro';
 import { allBlogPosts, blogPath } from '@/data/blog';
 import { blogMdPath, productMdPath, rssPath } from '@/data/feeds';
+import { guidePath, guidesOf } from '@/data/guides';
+import { comingIn } from '@/data/upcoming';
 import { legalPath } from '@/data/legal';
 import { appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
 import { BLOG_URL, DEFAULT_SITE } from '@/data/seo';
@@ -26,6 +28,15 @@ export const GET: APIRoute = async ({ site }) => {
     const featuresEn = seo?.features.en.map((f) => `- ${f}`).join('\n') ?? '';
     const featuresZh = seo?.features.zh.map((f) => `- ${f}`).join('\n') ?? '';
 
+    const guideLines = guidesOf(p)
+      .map((g) => {
+        const version = comingIn(g.product, g.slug);
+        const soonEn = version ? ` (coming in app version ${version})` : '';
+        const soonZh = version ? `（${version} 版推出）` : '';
+        return `\n- ${g.name.en} Guide & Video (EN)${soonEn}: ${abs(guidePath(g))}\n- ${g.name.zh}教程与视频 (ZH)${soonZh}: ${abs(`/zh${guidePath(g)}`)}`;
+      })
+      .join('');
+
     const faqsEn = seo?.faqs.map((item) => `#### ${item.question.en}\n\n${item.answer.en}`).join('\n\n') ?? '';
     const faqsZh = seo?.faqs.map((item) => `#### ${item.question.zh}\n\n${item.answer.zh}`).join('\n\n') ?? '';
 
@@ -41,7 +52,7 @@ ${storeLine}
 - Product Page (ZH): ${abs(`/zh${productPath(p)}`)}
 - Markdown Mirror (EN / ZH): ${abs(productMdPath(p, 'en'))} | ${abs(productMdPath(p, 'zh'))}
 - FAQ Page (EN): ${abs(productFaqPath(p))}
-- FAQ Page (ZH): ${abs(`/zh${productFaqPath(p)}`)}
+- FAQ Page (ZH): ${abs(`/zh${productFaqPath(p)}`)}${guideLines}
 - Privacy Policy (EN / ZH): ${abs(legalPath(p.slug, 'privacy'))} | ${abs(`/zh${legalPath(p.slug, 'privacy')}`)}
 - Terms of Use (EN / ZH): ${abs(legalPath(p.slug, 'terms'))} | ${abs(`/zh${legalPath(p.slug, 'terms')}`)}
 

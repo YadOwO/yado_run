@@ -5,6 +5,8 @@
 import type { APIRoute } from 'astro';
 import { allBlogPosts, blogPath } from '@/data/blog';
 import { blogMdPath, productMdPath, rssPath } from '@/data/feeds';
+import { guidePath, guidesOf } from '@/data/guides';
+import { comingIn } from '@/data/upcoming';
 import { legalPath } from '@/data/legal';
 import { appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
 import { BLOG_URL, DEFAULT_SITE } from '@/data/seo';
@@ -35,6 +37,11 @@ export const GET: APIRoute = async ({ site }) => {
     ];
     if (p.seo?.faqs.length) {
       links.push(`  - FAQ (EN / ZH): ${abs(productFaqPath(p))} | ${abs(`/zh${productFaqPath(p)}`)}`);
+    }
+    for (const guide of guidesOf(p)) {
+      const version = comingIn(guide.product, guide.slug);
+      const soon = version ? ` (coming in app version ${version}; not in the current App Store version yet)` : '';
+      links.push(`  - ${guide.name.en} guide & video (EN / ZH)${soon}: ${abs(guidePath(guide))} | ${abs(`/zh${guidePath(guide)}`)}`);
     }
     if (p.series?.appStoreId) {
       links.push(`  - App Store: ${appStoreUrl(p.series.appStoreId)}`);

@@ -5,10 +5,12 @@
  */
 import Base from '@/layouts/Base.astro';
 import Credits from '@/components/Credits.astro';
+import ComingTag from '@/components/ComingTag.astro';
 import Cta from '@/components/Cta.astro';
 import StatusChip from '@/components/StatusChip.astro';
 import InkRule from '@/components/ink/InkRule.astro';
 import { productMdPath } from '@/data/feeds';
+import { guideOf, guidePath } from '@/data/guides';
 import { legalEntries, legalPath } from '@/data/legal';
 import {
   appStoreUrl,
@@ -148,7 +150,15 @@ const specs = [
               <article>
                 <span class="meta qa-no">{pad(i + 1)}</span>
                 <h2 class="display qa-q">{item.question[lang]}</h2>
-                <p class="qa-a">{item.answer[lang]}</p>
+                <div class="qa-a">
+                  <p>{item.answer[lang]}</p>
+                  {item.guide && <ComingTag lang={lang} product={product.slug} feature={item.guide} class="qa-coming" />}
+                  {item.guide && (
+                    <a class="link qa-guide" href={href(lang, guidePath(guideOf(product, item.guide)))}>
+                      {guideOf(product, item.guide).name[lang]} · {t.guide.open} ↗
+                    </a>
+                  )}
+                </div>
               </article>
               <InkRule hand={hand} seed={`${product.slug}-faq-item-${i}`} class="qa-rule" />
             </li>
@@ -380,6 +390,18 @@ const specs = [
     font-size: 0.96875rem;
     line-height: 1.78;
     color: var(--ink-2);
+  }
+
+  .qa-a > :global(.qa-coming) {
+    display: flex;
+    width: fit-content;
+    margin-top: 14px;
+  }
+
+  .qa-guide {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--ink);
   }
 
   .qa-item > :global(.qa-rule) {

@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Privacy Policy
-updated: 2026-12-17
+updated: 2026-12-18
 effective: 2026-11-17
 ---
 
@@ -141,7 +141,7 @@ If we add ads in the future (for example, a launch-screen ad), we will first upd
 **Account balances, card digits and transaction history are financial information**, and receipts or bill images you send to the AI may contain it too.
 
 - By default this information stays on your device;
-- It leaves your device only if you **turn on Sync** or **use AI bookkeeping**, and we explain this and ask for your consent first;
+- It leaves your device only if you **turn on Sync**, **use AI bookkeeping**, or **import bills from another app** and the App needs AI to read the format or pick categories (only the first 30 lines of the file and similar, see "Importing bills from other apps" in section 1), and we explain this and ask for your consent first;
 - If it were exposed, others could learn about your finances. We protect it as described below and keep processing to a minimum.
 
 **The App is not directed to children under 14.**
@@ -198,7 +198,7 @@ One exception: **accounts created before December 3, 2026** (there are very few)
 
 **Cross-border transfers:**
 
-- When you use AI bookkeeping: for accounts in mainland China, the related content is sent to model providers in China; for accounts in all other regions, it is sent from our servers in the United States to OpenRouter (United States), which forwards it to a host that runs the model; these hosts may be in the United States or in other countries or regions (see section 3);
+- When you use AI bookkeeping, or when importing bills needs AI to read the format or pick categories: for accounts in mainland China, the related content is sent to model providers in China; for accounts in all other regions, it is sent from our servers in the United States to OpenRouter (United States), which forwards it to a host that runs the model; these hosts may be in the United States or in other countries or regions (see section 3);
 - When an account in mainland China buys points, starts or renews a membership in the App, or gets a refund: Apple can send purchase notifications to only one address, so they first reach our servers in the United States, which pass them on unchanged to our servers in Guangzhou. A notification contains the transaction ID, product, time, price and purchase identifier, **but none of your account information**; the US servers don't store notifications in their database; their server logs record only the notification type, transaction ID, product, the outcome and whether it was passed on, and these logs are kept for 6 months like other server logs;
 - Whichever servers hold your account, verification-code emails for signing in, signing up and resetting your password are sent through Alibaba Cloud DirectMail in China, so your email address is transferred to China.
 
