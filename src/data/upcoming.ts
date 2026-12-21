@@ -11,7 +11,8 @@ import { strings, type L10n, type Lang } from '@/i18n';
  * 这个版本在 App Store 上架后，删掉对应的那一行即可：所有标注和说法一起消失，其余文案不用改。
  */
 export const UPCOMING: Record<string, string> = {
-  // 截图记账（/works/yadoa/screenshot/）：1.5 上架后删掉这一行
+  // 截图记账（/works/yadoa/screenshot/）：1.5 上架后删掉这一行，
+  // 同时删掉博客 iphone-back-tap-screenshot-bookkeeping（zh.md、en.md）开头那句「1.5 还在审核」的提示
   'yadoa/screenshot': '1.5',
 };
 

@@ -181,8 +181,8 @@ export const GUIDES: ProductGuide[] = [
       {
         question: { en: 'Where does my screenshot go? Does it save to Photos or trigger when locked?', zh: '截屏会存到相册吗？锁屏误敲或连敲两次会怎样？' },
         answer: {
-          en: 'The Shortcut passes the screenshot straight to the app—it is never saved to your Photos library or clipboard. The action requires your iPhone to be unlocked, so bumping the back while locked will not log anything or spend points. A pixel fingerprint (excluding the status bar) prevents the same screenshot from being logged twice within 24 hours (deleting that entry lets you capture it again). With AI, the image is sent only to read this payment; with On device, it stays on your phone and is never uploaded.',
-          zh: '快捷指令把截屏直接传给 App，不会存到系统相册，也不占剪贴板。运行前要求手机已解锁，锁屏时误敲背面不会触发记账或扣点；跳过顶部状态栏计算的指纹会在 24 小时内防重，同一张付款页连敲两次不会重复记账也不再扣点（删掉那笔流水后可重新记）。隐私方面，AI 识别时图片只用来读取这一笔；本机识别时截屏只在手机上处理，不会上传。',
+          en: 'The Shortcut passes the screenshot straight to the app—it is never saved to your Photos library or clipboard. The action requires your iPhone to be unlocked, so a bump in your pocket logs nothing; if the phone is locked, you need to unlock it first. A pixel fingerprint (excluding the status bar) prevents the same screenshot from being logged twice within 24 hours (deleting that entry lets you capture it again). With AI, the image is sent only to read this payment; with On device, it stays on your phone and is never uploaded.',
+          zh: '快捷指令把截屏直接传给 App，不会存到系统相册，也不占剪贴板。运行前要求手机已解锁，放在兜里误敲到背面不会记账；手机锁着时要先解锁才会记；跳过顶部状态栏计算的指纹会在 24 小时内防重，同一张付款页连敲两次不会重复记账也不再扣点（删掉那笔流水后可重新记）。隐私方面，AI 识别时图片只用来读取这一笔；本机识别时截屏只在手机上处理，不会上传。',
         },
       },
     ],
