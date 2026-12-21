@@ -335,12 +335,12 @@ export const PRODUCTS: Product[] = [
             zh: '现金、储蓄卡、信用卡、投资、负债分开记，账户页自动汇总净资产。每个账户还剩多少、余额为什么变了，都查得到。',
           },
         },
-        // 截图记账（Beta）：教程页在 /works/yadoa/screenshot/（data/guides.ts），这里只说一句、给入口
+        // 截屏记账 / 截图记账（Beta）：教程页在 /works/yadoa/screenshot/（data/guides.ts），这里只说一句、给入口
         {
-          title: { en: 'Screenshot Bookkeeping (beta)', zh: '截图记账（Beta）' },
+          title: { en: 'Double-tap Screenshot Bookkeeping (beta)', zh: '敲两下截屏记账（Beta）' },
           body: {
-            en: 'On a payment screen, double-tap the back of your iPhone: it takes a screenshot and records the payment, and a notification tells you what was recorded, without opening the app. Read it with AI, or for free on device.',
-            zh: '在付款结果页轻点手机背面两下，截图自动记一笔，结果用通知告诉你，不用打开 App。可以交给 AI 识别，也可以免费在手机上识别。',
+            en: 'On a payment screen, double-tap the back of your iPhone (or press the Action button): a Shortcut captures the screen and logs the payment in the background without saving to Photos or opening the app, then shows a notification. Read it with AI, or offline for free on device.',
+            zh: '在付款结果页敲手机背面两下（轻点背面两下，或按操作按钮），快捷指令后台自动截屏并记一笔，不存相册也不用打开 App，结果用通知告诉你。可选 AI 识别，或免费本机离线识别。',
           },
           guide: 'screenshot',
         },
@@ -470,8 +470,8 @@ export const PRODUCTS: Product[] = [
         zh: `${YADOA_NAME.zh} - AI 语音记账 App，多账户净资产管理`,
       },
       description: {
-        en: 'Yado Asset is an iPhone ledger and net-worth tracker (iOS 18+). Record multiple entries in one sentence by voice, text, or receipt photos, manage accounts, subscriptions, recurring entries, and foreign currencies, with on-device storage first and optional cloud sync.',
-        zh: `${YADOA_NAME.zh}（${YADOA_NAME.en}）是一款面向 iPhone（iOS 18+）的账户资产管理与 AI 语音记账 App。说一句话就能记成多笔账，支持拍照识小票、多账户净资产汇总、订阅管理、周期记账与外币记账；基础记账不登录也能用，数据默认存在本机，云同步默认关闭。`,
+        en: 'Yado Asset is an iPhone ledger and net-worth tracker (iOS 18+). Record multiple entries in one sentence by voice, text, receipt photos, or double-tapping the back of your iPhone for Shortcuts screenshot bookkeeping, manage accounts, subscriptions, recurring entries, and foreign currencies, with on-device storage first and optional cloud sync.',
+        zh: `${YADOA_NAME.zh}（${YADOA_NAME.en}）是一款面向 iPhone（iOS 18+）的账户资产管理与 AI 语音记账 App。说一句话就能记多笔，也支持敲背面两下快捷指令截屏自动记账、拍小票、多账户净资产汇总、订阅管理、周期记账与外币记账；基础记账不登录也能用，数据默认存在本机，云同步默认关闭。`,
       },
       category: 'FinanceApplication',
       alternateNames: [YADOA_NAME.en, YADOA_NAME.zh, YADOA_NAME.zhHant, '芽豆资产', '芽豆資產', 'yadoA'],
@@ -484,7 +484,7 @@ export const PRODUCTS: Product[] = [
           'Weekly, monthly, and yearly income/expense charts and on-device monthly spending reports; category breakdowns, asset analytics, and annual reports (Yado Asset Plus)',
           'Ledger currency selection and foreign-currency entries automatically converted to your main currency (Yado Asset Plus)',
           'On-device first: basic bookkeeping works without signing in; cloud sync is off by default; full data export/restore and Face ID / Passcode Lock',
-          `Screenshot Bookkeeping (beta${screenshotSince.en}): double-tap the back of your iPhone on a payment screen to record it from a screenshot, with the result shown as a notification; read by AI (uses AI points per screenshot) or on device (free, the screenshot never leaves your phone)`,
+          `Double-tap Screenshot Bookkeeping (beta${screenshotSince.en}): double-tap the back of your iPhone (or press the Action button) on a payment screen to log in the background via Shortcuts without saving to Photos; locked on the lock screen with 24-hour duplicate protection; choose AI (uses AI points) or On device (free, offline, the screenshot never leaves your phone)`,
         ],
         zh: [
           '语音记账、打字与拍小票记账（芽豆助手）：一句话自动拆成多笔、分好类并匹配账户，也支持语音修改、删除和查询',
@@ -494,7 +494,7 @@ export const PRODUCTS: Product[] = [
           '按周、月、年查看收支图表与本机生成的月度报告；分类统计、资产分析与年度报告（会员）支持趋势、负债率与全年消费复盘',
           '自定义账本主币种；外币记账（会员）自动按汇率折算成主币种',
           '本机优先：基础记账不登录也能用，云端同步默认关闭；支持面容 ID / 密码锁与完整数据导出备份',
-          `截图记账（Beta${screenshotSince.zh}）：在付款结果页轻点 iPhone 背面两下，截图自动记一笔，结果用通知提示；可选 AI 识别（每张扣 AI 点数）或本机识别（免费，截图不离开手机）`,
+          `敲两下截屏记账 / 截图记账（Beta${screenshotSince.zh}）：在付款结果页轻点 iPhone 背面两下（或按操作按钮），通过快捷指令后台自动截屏记账，不存相册、锁屏防误触、24 小时内不重复记；可选 AI 识别（每张扣 AI 点数）或本机离线识别（免费，截图不离开手机）`,
         ],
       },
       syncBoundary: {
@@ -555,13 +555,13 @@ export const PRODUCTS: Product[] = [
         },
         {
           question: {
-            en: 'How does Screenshot Bookkeeping work?',
-            zh: '截图记账怎么用？',
+            en: 'How does double-tap Screenshot Bookkeeping work?',
+            zh: '敲两下背面截屏记账（截图记账）怎么用？',
           },
           // 还没上架时末尾自动补一句「更新到 1.5 版后可用」（data/upcoming.ts）
           answer: untilShipped({
-            en: 'Screenshot Bookkeeping (beta): on a payment screen, double-tap the back of your iPhone. It takes a screenshot and records the payment, and a notification tells you what was recorded, without opening the app. Choose AI (reads almost any payment screenshot, uses AI points per screenshot) or On device (free, reads common payment screens only, the screenshot never leaves your phone). Setup takes about a minute: add the shortcut, assign it to Back Tap, and turn on notifications.',
-            zh: '截图记账（Beta）：在付款结果页轻点 iPhone 背面两下，自动截图并记一笔，结果用通知告诉你，不用打开 App。识别方式二选一：AI 识别（大多数付款截图都能认，每张扣 AI 点数）或本机识别（免费，只认常见的付款页，截图不离开手机）。设置一次约 1 分钟：添加快捷指令、绑定轻点背面、开启通知。',
+            en: 'Screenshot Bookkeeping (beta): on a payment screen, double-tap the back of your iPhone (or press the Action button). A 2-action Shortcut captures the screen without saving it to Photos and records the payment in the background, then shows a banner notification. Choose AI (reads almost any payment screenshot, uses AI points per screenshot) or On device (free, offline, reads common payment screens only, matches accounts by card last 4 digits, and never uploads the screenshot). Setup takes about a minute in Profile › Settings › Bookkeeping › Screenshot Bookkeeping.',
+            zh: '截屏记账（App 内入口叫「截图记账」，Beta）：在付款结果页敲 iPhone 背面两下（轻点背面两下，或按操作按钮），2 步快捷指令自动截屏并在后台记一笔，不存相册也不用打开 App，结果用通知横幅告诉你。识别方式二选一：AI 识别（大多数付款截图和外币账单都能认，每张扣 AI 点数）或本机识别（免费、不联网、不登录，只认常见付款页，按尾号匹配账户、沿用同商家上次分类，截图不离开手机）。在「我的 › 设置 › 记账 › 截图记账」约 1 分钟配好。',
           }, 'yadoa', 'screenshot'),
           guide: 'screenshot',
         },

@@ -330,7 +330,29 @@ export function guideJsonLd(
     { name: guide.name[lang], url: guideUrl },
   ]);
 
-  return [howTo, brandJsonLd(lang, site), breadcrumb];
+  const entities: Record<string, unknown>[] = [howTo];
+
+  if (guide.faqs.length > 0) {
+    entities.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      url: guideUrl,
+      inLanguage: htmlLang[lang],
+      about: { '@id': `${abs(site, productPath(product))}#app` },
+      publisher: { '@id': `${site.origin}/#person` },
+      mainEntity: guide.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question[lang],
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer[lang],
+        },
+      })),
+    });
+  }
+
+  entities.push(brandJsonLd(lang, site), breadcrumb);
+  return entities;
 }
 
 /** 博客列表页：Blog + Brand + Person + BreadcrumbList */

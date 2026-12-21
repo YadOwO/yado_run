@@ -28,7 +28,8 @@ export const GET: APIRoute = async ({ site }) => {
     const featuresEn = seo?.features.en.map((f) => `- ${f}`).join('\n') ?? '';
     const featuresZh = seo?.features.zh.map((f) => `- ${f}`).join('\n') ?? '';
 
-    const guideLines = guidesOf(p)
+    const guides = guidesOf(p);
+    const guideLines = guides
       .map((g) => {
         const version = comingIn(g.product, g.slug);
         const soonEn = version ? ` (coming in app version ${version})` : '';
@@ -36,6 +37,36 @@ export const GET: APIRoute = async ({ site }) => {
         return `\n- ${g.name.en} Guide & Video (EN)${soonEn}: ${abs(guidePath(g))}\n- ${g.name.zh}教程与视频 (ZH)${soonZh}: ${abs(`/zh${guidePath(g)}`)}`;
       })
       .join('');
+
+    const guideDetails =
+      guides.length > 0
+        ? `\n\n### Feature Guides & Setup Facts\n\n${guides
+            .map((g) => {
+              const version = comingIn(g.product, g.slug);
+              const tag = [g.beta ? 'Beta' : '', version ? `coming in v${version}` : ''].filter(Boolean).join(', ');
+              const optEn = g.options?.items.map((item) => `- ${item.title.en}: ${item.body.en}`).join('\n') ?? '';
+              const optZh = g.options?.items.map((item) => `- ${item.title.zh}：${item.body.zh}`).join('\n') ?? '';
+              const stepsEn = g.steps
+                .map((s, i) => `${i + 1}. ${s.title.en}: ${s.body.en}${s.path ? ` (${s.path.en.join(' › ')})` : ''}${s.note ? ` ${s.note.en}` : ''}`)
+                .join('\n');
+              const gFaqsEn = g.faqs.map((item) => `##### ${item.question.en}\n\n${item.answer.en}`).join('\n\n');
+              const gFaqsZh = g.faqs.map((item) => `##### ${item.question.zh}\n\n${item.answer.zh}`).join('\n\n');
+              return `#### ${g.name.en} / ${g.name.zh}${tag ? ` (${tag})` : ''}
+
+- Guide URL (EN / ZH): ${abs(guidePath(g))} | ${abs(`/zh${guidePath(g)}`)}
+- In-app entry: ${g.where.en} / ${g.where.zh}
+- Summary (EN): ${g.description.en}
+- 简介 (ZH): ${g.description.zh}
+${optEn ? `\n**Recognition Modes (EN)**\n${optEn}\n\n**识别方式 (ZH)**\n${optZh}\n` : ''}
+**Setup Steps (EN)**
+${stepsEn}
+
+${gFaqsEn}
+
+${gFaqsZh}`;
+            })
+            .join('\n\n')}`
+        : '';
 
     const faqsEn = seo?.faqs.map((item) => `#### ${item.question.en}\n\n${item.answer.en}`).join('\n\n') ?? '';
     const faqsZh = seo?.faqs.map((item) => `#### ${item.question.zh}\n\n${item.answer.zh}`).join('\n\n') ?? '';
@@ -67,7 +98,7 @@ ${featuresEn}
 
 ### 主要功能 (ZH)
 
-${featuresZh}
+${featuresZh}${guideDetails}
 
 ### FAQ (EN)
 
