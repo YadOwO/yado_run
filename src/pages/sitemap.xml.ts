@@ -1,12 +1,13 @@
 /**
- * sitemap 在构建时生成：首页、每一章、每个有产品页的产品、每篇法律文档、以及已发布的博客文章。
+ * sitemap 在构建时生成：首页、每一章、每个有产品页的产品（含常见问题页和功能教程页）、每篇法律文档、以及已发布的博客文章。
  * 每类页面使用真实内容更新日期作为 `<lastmod>`（法律文档取 frontmatter `updated`、博客取 `updated ?? published`、
- * 产品页取 `products.ts` 的 `seo.updated`），避免每次构建全站统一刷成当天日期。
+ * 产品页取 `products.ts` 的 `seo.updated`，教程页取 `guides.ts` 的 `updated`），避免每次构建全站统一刷成当天日期。
  */
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { allBlogPosts, blogPath } from '@/data/blog';
 import { CHAPTERS, chapterPath } from '@/data/chapters';
+import { guidePath, guidesWithProduct } from '@/data/guides';
 import { legalPath, legalPaths, parseLegalId } from '@/data/legal';
 import { productFaqPath, productPath, productsWithFaq, productsWithPage } from '@/data/products';
 import { DEFAULT_SITE } from '@/data/seo';
@@ -70,6 +71,10 @@ export const GET: APIRoute = async ({ site }) => {
     ...productsWithFaq.map((p) => ({
       path: productFaqPath(p),
       lastmod: () => p.seo.updated,
+    })),
+    ...guidesWithProduct.map(({ guide }) => ({
+      path: guidePath(guide),
+      lastmod: () => guide.updated,
     })),
     ...(await legalPaths()).map((path) => ({
       path,

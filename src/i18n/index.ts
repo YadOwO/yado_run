@@ -165,6 +165,28 @@ const en = {
     iconLabel: (name: string) => `${name} app icon`,
     nextTba: 'More apps in development',
   },
+  /** 还没上架的功能（data/upcoming.ts）：标注、说明末尾的一句、括号里的短说法 */
+  upcoming: {
+    label: (version: string) => `Coming in version ${version}`,
+    availableAfter: (version: string) => `Available after updating to version ${version}.`,
+    since: (version: string) => `from version ${version}`,
+  },
+  /** 功能教程页（/works/<产品>/<功能>/，见 data/guides.ts）：区块名、入口和视频说明 */
+  guide: {
+    /** 产品页功能列表、常见问题里通往教程页的入口 */
+    open: 'Setup guide & video',
+    video: 'Video',
+    /** 视频下面一行：`1:06 · with music` */
+    videoNote: (length: string) => `${length} · with music`,
+    videoLabel: (name: string) => `${name} tutorial video`,
+    noVideo: 'Your browser can’t play this video.',
+    where: 'In the app',
+    steps: 'Set up',
+    faq: 'FAQ',
+    download: 'Download',
+    back: 'Back to product',
+    moreFaq: 'More questions',
+  },
   /** 产品页演示「示例物品」（芽豆有物）里的字，和 App 里的说法一致 */
   itemsStill: {
     days: (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`,
@@ -350,6 +372,24 @@ const zh: typeof en = {
     next: '下一个 App',
     iconLabel: (name: string) => `${name} App 图标`,
     nextTba: '更多 App 开发中',
+  },
+  upcoming: {
+    label: (version: string) => `${version} 版推出`,
+    availableAfter: (version: string) => `更新到 ${version} 版后可用。`,
+    since: (version: string) => `${version} 版起`,
+  },
+  guide: {
+    open: '看设置教程和视频',
+    video: '教学视频',
+    videoNote: (length: string) => `${length} · 有配乐`,
+    videoLabel: (name: string) => `${name}教学视频`,
+    noVideo: '这个浏览器播放不了视频。',
+    where: '在 App 里',
+    steps: '设置步骤',
+    faq: '常见问题',
+    download: '下载',
+    back: '返回产品页',
+    moreFaq: '更多常见问题',
   },
   itemsStill: {
     days: (n: number) => `持有 ${n} 天`,

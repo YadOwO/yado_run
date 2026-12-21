@@ -1,0 +1,32 @@
+---
+/**
+ * 「1.5 版推出」标注：功能已经写在官网上，但 App Store 上的版本还没有它（data/upcoming.ts）。
+ * 用产品强调色的细框，和状态标签同一个样子，不加新颜色；功能上架后 UPCOMING 里删掉那一行，这里就什么都不输出。
+ */
+import { comingIn } from '@/data/upcoming';
+import { strings, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  product: string;
+  feature: string;
+  class?: string;
+}
+
+const { lang, product, feature, class: className } = Astro.props;
+const version = comingIn(product, feature);
+---
+
+{version && <span class:list={['coming meta case', className]}>{strings[lang].upcoming.label(version)}</span>}
+
+<style>
+  .coming {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+    color: var(--accent);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+</style>
