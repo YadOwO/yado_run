@@ -12,7 +12,7 @@ import { strings, type L10n, type Lang } from '@/i18n';
  */
 export const UPCOMING: Record<string, string> = {
   // 截图记账（/works/yadoa/screenshot/）：1.5 上架后删掉这一行，
-  // 同时删掉博客 iphone-back-tap-screenshot-bookkeeping（zh.md、en.md）开头那句「1.5 还在审核」的提示
+  // 同时删掉博客 iphone-back-tap-screenshot-bookkeeping（zh.md、en.md）开头那句「1.5 还没上架」的提示
   'yadoa/screenshot': '1.5',
 };
 

@@ -13,7 +13,7 @@ tags:
   - iOS
 ---
 
-> Screenshot Bookkeeping ships with Yado Asset 1.5, which is in review. Until 1.5 is on the App Store, the current version doesn't include it.
+> Screenshot Bookkeeping ships with Yado Asset 1.5, coming soon. Until 1.5 is on the App Store, the current version doesn't include it.
 
 Most people stop tracking expenses not because their app lacks charts, but because switching apps, tapping a plus button, and filling out a form right after paying feels like friction.
 
