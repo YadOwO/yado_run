@@ -561,7 +561,7 @@ export const PRODUCTS: Product[] = [
           // 还没上架时末尾自动补一句「更新到 1.5 版后可用」（data/upcoming.ts）
           answer: untilShipped({
             en: 'Screenshot Bookkeeping (beta): on a payment screen, double-tap the back of your iPhone. It takes a screenshot and records the payment, and a notification tells you what was recorded, without opening the app. Choose AI (reads almost any payment screenshot, uses AI points per screenshot) or On device (free, reads common payment screens only, the screenshot never leaves your phone). Setup takes about a minute: add the shortcut, assign it to Back Tap, and turn on notifications.',
-            zh: '截图记账（Beta）：在付款结果页轻点 iPhone 背面两下，自动截图并记一笔，结果用通知告诉你，不用打开 App。识别方式二选一：AI 识别（各种付款截图都能认，每张扣 AI 点数）或本机识别（免费，只认常见的付款页，截图不离开手机）。设置一次约 1 分钟：添加快捷指令、绑定轻点背面、开启通知。',
+            zh: '截图记账（Beta）：在付款结果页轻点 iPhone 背面两下，自动截图并记一笔，结果用通知告诉你，不用打开 App。识别方式二选一：AI 识别（大多数付款截图都能认，每张扣 AI 点数）或本机识别（免费，只认常见的付款页，截图不离开手机）。设置一次约 1 分钟：添加快捷指令、绑定轻点背面、开启通知。',
           }, 'yadoa', 'screenshot'),
           guide: 'screenshot',
         },

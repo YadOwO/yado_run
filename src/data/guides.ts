@@ -92,7 +92,7 @@ export const GUIDES: ProductGuide[] = [
           title: { en: 'AI', zh: 'AI 识别' },
           body: {
             en: 'Reads almost any payment screenshot and picks categories more accurately. Needs internet and a sign-in. Every screenshot uses AI points at your Quick voice model’s rate, even when no bill is found. The app shows how many points each screenshot takes.',
-            zh: '各种付款截图都能认，分类更准。要登录、联网。每截一张扣一次 AI 点数，扣多少和「快捷语音模型」一样，没认出账单也扣；每张扣几点，App 里会写出来。',
+            zh: '大多数付款截图都能认，分类更准。要登录、联网。每截一张扣一次 AI 点数，扣多少和「快捷语音模型」一样，没认出账单也扣；每张扣几点，App 里会写出来。',
           },
         },
         {
