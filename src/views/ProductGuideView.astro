@@ -15,6 +15,7 @@ import InkRule from '@/components/ink/InkRule.astro';
 import { blobPath } from '@/components/ink/handDrawn';
 import { productMdPath } from '@/data/feeds';
 import { guidePath, type ProductGuide } from '@/data/guides';
+import { comingIn } from '@/data/upcoming';
 import {
   appStoreUrl,
   productFaqPath,
@@ -47,6 +48,8 @@ const storeHref = product.series?.appStoreId ? appStoreUrl(product.series.appSto
 const { video } = guide;
 const videoLength = `${Math.floor(video.seconds / 60)}:${pad(video.seconds % 60)}`;
 const name = guide.name[lang];
+/** 推出这个功能的 App 版本；已经上架时为 undefined */
+const upcoming = comingIn(guide.product, guide.slug);
 
 /** 场景编号：没有「几种用法」的教程少一节，后面的往前挪 */
 let sceneNo = 1;
@@ -88,7 +91,8 @@ const scenes = {
       <div class="head__main">
         <div class="head__text">
           <div class="tags" data-enter>
-            <StatusChip status={product.status} lang={lang} />
+            {/* 功能还没上架（data/upcoming.ts 里有这一行）时不显示「已上架」，只留「1.5 版推出」；删掉那一行后自动回来 */}
+            {!upcoming && <StatusChip status={product.status} lang={lang} />}
             <ComingTag lang={lang} product={guide.product} feature={guide.slug} />
             {
               guide.beta && (
