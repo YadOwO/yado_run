@@ -298,7 +298,7 @@ export const PRODUCTS: Product[] = [
     },
     page: {
       theme: { paper: '#101112', surface: '#1B1C1E', ink: '#F2EFE7', lines: 'hand' },
-      format: { en: 'iPhone', zh: 'iPhone' },
+      format: { en: 'iPhone · iPad', zh: 'iPhone · iPad' },
       account: {
         en: 'On-device first · one Yado account across the series',
         zh: '先在本机用 · 芽豆系列共用一个账号',
@@ -470,8 +470,8 @@ export const PRODUCTS: Product[] = [
         zh: `${YADOA_NAME.zh} - 极简 AI 语音与截屏记账 App，多账户净资产与订阅管理`,
       },
       description: {
-        en: 'Yado Asset is an iPhone ledger and net-worth tracker (iOS 18+). Record multiple entries in one sentence by voice, text, receipt photos, or double-tapping the back of your iPhone for Shortcuts screenshot bookkeeping, manage accounts, subscriptions, recurring entries, and foreign currencies, with on-device storage first and optional cloud sync.',
-        zh: `${YADOA_NAME.zh}（${YADOA_NAME.en}）是一款面向 iPhone（iOS 18+）的账户资产管理与 AI 语音记账 App。说一句话就能记多笔，也支持敲背面两下快捷指令截屏自动记账、拍小票、多账户净资产汇总、订阅管理、周期记账与外币记账；基础记账不登录也能用，数据默认存在本机，云同步默认关闭。`,
+        en: 'Yado Asset is a ledger and net-worth tracker for iPhone and iPad (iOS 18+). Record multiple entries in one sentence by voice, text, receipt photos, or double-tapping the back of your iPhone for Shortcuts screenshot bookkeeping, manage accounts, subscriptions, recurring entries, and foreign currencies, with on-device storage first and optional cloud sync.',
+        zh: `${YADOA_NAME.zh}（${YADOA_NAME.en}）是一款面向 iPhone 和 iPad（iOS 18+）的账户资产管理与 AI 语音记账 App。说一句话就能记多笔，也支持敲背面两下快捷指令截屏自动记账、拍小票、多账户净资产汇总、订阅管理、周期记账与外币记账；基础记账不登录也能用，数据默认存在本机，云同步默认关闭。`,
       },
       category: 'FinanceApplication',
       alternateNames: [YADOA_NAME.en, YADOA_NAME.zh, YADOA_NAME.zhHant, '芽豆资产', '芽豆資產', 'yadoA'],
@@ -509,8 +509,8 @@ export const PRODUCTS: Product[] = [
             zh: `${YADOA_NAME.zh}（${YADOA_NAME.en}）是什么？和普通记账 App 有什么不同？`,
           },
           answer: {
-            en: 'Yado Asset is an account-centered personal ledger and net-worth tracker for iPhone (iOS 18+). Instead of burying balances under forms, the home screen is the ledger itself: you can hold to speak a sentence like "Lunch 32, taxi 28" to log multiple categorized entries at once, and always see what is left in every account and your overall net worth.',
-            zh: `${YADOA_NAME.zh}是一款面向 iPhone（iOS 18+）的账户资产管理与 AI 语音记账 App。它以账户和净资产为核心，首页就是账本，打开就能记；按住说一句「午饭 32，打车 28」就能自动拆成两笔、分好类并关联账户，让钱去了哪、每个账户还剩多少都心里有数。`,
+            en: 'Yado Asset is an account-centered personal ledger and net-worth tracker for iPhone and iPad (iOS 18+). Instead of burying balances under forms, the home screen is the ledger itself: you can hold to speak a sentence like "Lunch 32, taxi 28" to log multiple categorized entries at once, and always see what is left in every account and your overall net worth.',
+            zh: `${YADOA_NAME.zh}是一款面向 iPhone 和 iPad（iOS 18+）的账户资产管理与 AI 语音记账 App。它以账户和净资产为核心，首页就是账本，打开就能记；按住说一句「午饭 32，打车 28」就能自动拆成两笔、分好类并关联账户，让钱去了哪、每个账户还剩多少都心里有数。`,
           },
         },
         {
@@ -581,8 +581,8 @@ export const PRODUCTS: Product[] = [
             zh: '支持哪些设备和系统版本？',
           },
           answer: {
-            en: 'Yado Asset is designed for iPhone in portrait mode and requires iOS 18 or later.',
-            zh: `${YADOA_NAME.zh}面向 iPhone 竖屏体验设计，需要 iOS 18 或更高版本。`,
+            en: 'Yado Asset supports both iPhone and iPad (with a two-column layout on iPad) and requires iOS / iPadOS 18 or later.',
+            zh: `${YADOA_NAME.zh}支持 iPhone 和 iPad（iPad 上是宽屏两栏布局），需要 iOS / iPadOS 18 或更高版本。`,
           },
         },
       ],
