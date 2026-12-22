@@ -10,11 +10,7 @@ import { strings, type L10n, type Lang } from '@/i18n';
  *   都写成「更新到 1.5 版后可用 / 1.5 版起」，不说成现在就能用。
  * 这个版本在 App Store 上架后，删掉对应的那一行即可：所有标注和说法一起消失，其余文案不用改。
  */
-export const UPCOMING: Record<string, string> = {
-  // 截图记账（/works/yadoa/screenshot/）：1.5 上架后删掉这一行，
-  // 同时删掉博客 iphone-back-tap-screenshot-bookkeeping（zh.md、en.md）开头那句「1.5 还没上架」的提示
-  'yadoa/screenshot': '1.5',
-};
+export const UPCOMING: Record<string, string> = {};
 
 /** 这个功能在哪个版本推出；已经上架（不在 UPCOMING 里）时为 undefined */
 export function comingIn(product: string, feature: string): string | undefined {

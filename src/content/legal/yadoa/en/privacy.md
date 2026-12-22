@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Privacy Policy
-updated: 2026-12-18
+updated: 2026-12-21
 effective: 2026-11-17
 ---
 
@@ -54,7 +54,7 @@ You can turn Sync off or "Delete cloud data" in Settings at any time.
 You can speak, type or send a picture (from your photo library, the camera or the clipboard) and the AI will record, edit or look up entries for you. To do this, the App sends the following to our AI service, which then passes it to a third-party large language model provider for processing:
 
 - The **text** of what you said or typed;
-- **Images** you send (e.g. receipts, bill screenshots);
+- **Images** you send (e.g. receipts, bill screenshots), and the screenshot taken for Screenshot Bookkeeping in AI mode (in On device mode, the screenshot is read on your phone and never uploaded);
 - Your **account list** (name, type, balance, whether inactive) and **category list**, so the AI picks the right ones;
 - The context of the conversation, including **transactions**, **recurring rules** and **subscriptions** the AI looked up to answer you;
 - The current time, time zone and App language, so the AI understands phrases like "yesterday".
@@ -95,7 +95,7 @@ When you're signed in and open the Subscriptions page, the App asks our server f
 
 The shared icon library only remembers service names, **never which user had them**, and names learned from users are not included in the downloadable list. Nothing is sent in offline mode.
 
-### Importing bills from other apps (membership feature)
+### Importing bills from other apps
 
 You can import bill files exported from WeChat, Alipay or other bookkeeping apps. **The file is read and converted on your device; the whole bill is never uploaded, and imported entries are stored only on your device** (and synced with your ledger if Sync is on).
 

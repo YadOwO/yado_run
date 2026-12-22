@@ -13,8 +13,6 @@ tags:
   - iOS
 ---
 
-> Screenshot Bookkeeping ships with Yado Asset 1.5, coming soon. Until 1.5 is on the App Store, the current version doesn't include it.
-
 Most people stop tracking expenses not because their app lacks charts, but because switching apps, tapping a plus button, and filling out a form right after paying feels like friction.
 
 On iPhone, wiring **Back Tap (Double Tap)**—or the **Action button**—to a 2-action Shortcut is one of the lowest-friction ways to record payments without bank-linking: stay on the payment confirmation screen, double-tap the back of your phone, and a banner notification confirms what was logged a few seconds later without opening the app.
