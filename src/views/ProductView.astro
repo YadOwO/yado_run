@@ -21,6 +21,7 @@ import VoiceStill from '@/components/product/VoiceStill.astro';
 import InkBox from '@/components/ink/InkBox.astro';
 import InkRule from '@/components/ink/InkRule.astro';
 import { blobPath } from '@/components/ink/handDrawn';
+import { blogEntriesByProduct, blogPath } from '@/data/blog';
 import { productMdPath } from '@/data/feeds';
 import { guideOf, guidePath } from '@/data/guides';
 import { legalEntries, legalPath } from '@/data/legal';
@@ -73,12 +74,19 @@ const shots = screenshotsOf(product, lang);
 const shotUrls = await Promise.all(
   shots.map(async (shot) => new URL((await getImage({ src: shot.src, width: 880, format: 'jpg' })).src, site).href),
 );
+const relatedPosts = await blogEntriesByProduct(product.slug, lang);
 
-/** 场景编号：功能专题有几节占几个号，没有截图的产品页少一节，后面的往前挪 */
+/** 场景编号：功能专题有几节占几个号，没有截图或相关文章的产品页少对应一节，后面的往前挪 */
 let sceneNo = 3;
 const nextScene = () => pad(++sceneNo);
 const spotlights = (page.spotlights ?? []).map((spotlight) => ({ spotlight, scene: nextScene() }));
-const scenes = { screens: shots.length ? nextScene() : '', behind: nextScene(), release: nextScene(), credits: nextScene() };
+const scenes = {
+  screens: shots.length ? nextScene() : '',
+  behind: nextScene(),
+  notes: relatedPosts.length ? nextScene() : '',
+  release: nextScene(),
+  credits: nextScene(),
+};
 
 const specs = [
   { label: t.product.specs.platform, value: product.platform, mono: true },
@@ -229,6 +237,34 @@ const specs = [
       </h2>
       <p class="lede behind__body" data-reveal style="--i:2">{page.behind.body[lang]}</p>
     </section>
+
+    <!-- 相关开发笔记与长尾文章（有才出现，打通产品页到博客的站内权重） -->
+    {
+      relatedPosts.length > 0 && (
+        <section class="notes" data-scene={scenes.notes} data-scene-label={t.scenes.blog} data-scene-accent={product.accent}>
+          <div class="notes__head">
+            <p class="meta notes__kicker" data-reveal>// {t.product.relatedNotes}</p>
+            <a class="meta notes__all link" href={href(lang, '/blog/')} data-reveal style="--i:1">
+              {t.product.allNotes} ↗
+            </a>
+          </div>
+          <ol class="notes__list">
+            {relatedPosts.map(({ entry, ref }, i) => (
+              <li class="notes__item" data-reveal style={`--i:${Math.min(i, 4)}`}>
+                <a class="notes__link" href={href(lang, blogPath(ref.slug))}>
+                  <span class="meta notes__date">
+                    {entry.data.published.toISOString().slice(0, 10)}
+                  </span>
+                  <span class="display notes__title">{entry.data.title}</span>
+                  <span class="meta notes__arrow" aria-hidden="true">↗</span>
+                </a>
+                <InkRule hand={hand} seed={`${product.slug}-note-${i}`} class="notes__rule" />
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
 
     <!-- 下载与支持 + 下一个 App -->
     <section class="release" data-scene={scenes.release} data-scene-label={t.scenes.release} data-scene-accent={product.accent}>
@@ -634,6 +670,82 @@ const specs = [
     align-self: end;
   }
 
+  /* ---------- 相关笔记 ---------- */
+  .notes {
+    margin: 0 var(--gutter);
+    padding: clamp(56px, 10svh, 112px) 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 28px;
+  }
+
+  .notes__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px 24px;
+  }
+
+  .notes__kicker {
+    color: var(--accent);
+  }
+
+  .notes__all {
+    color: var(--ink-3);
+  }
+
+  .notes__item {
+    position: relative;
+  }
+
+  .notes__link {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr auto;
+    column-gap: var(--gutter);
+    row-gap: 8px;
+    align-items: baseline;
+    padding: 20px 0;
+    color: var(--ink-2);
+    transition: color 0.35s var(--ease-film);
+  }
+
+  .notes__link:hover {
+    color: var(--ink);
+  }
+
+  .notes__link:hover .notes__arrow {
+    color: var(--accent);
+  }
+
+  .notes__date {
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .notes__title {
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  :lang(zh) .notes__title {
+    font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+    line-height: 1.5;
+  }
+
+  .notes__arrow {
+    color: var(--ink-3);
+    transition: color 0.35s var(--ease-film);
+  }
+
+  .notes__item > :global(.notes__rule) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+  }
+
   /* ---------- 下载 ---------- */
   .release {
     position: relative;
@@ -797,6 +909,14 @@ const specs = [
     .spec:nth-child(odd) {
       padding-left: 0;
       border-left: 0;
+    }
+
+    .notes__link {
+      grid-template-columns: 1fr auto;
+    }
+
+    .notes__date {
+      grid-column: 1 / -1;
     }
 
     .spec:nth-child(n + 3) {

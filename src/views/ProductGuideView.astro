@@ -13,6 +13,7 @@ import StatusChip from '@/components/StatusChip.astro';
 import InkBox from '@/components/ink/InkBox.astro';
 import InkRule from '@/components/ink/InkRule.astro';
 import { blobPath } from '@/components/ink/handDrawn';
+import { blogEntriesByProduct, blogPath } from '@/data/blog';
 import { productMdPath } from '@/data/feeds';
 import { guidePath, type ProductGuide } from '@/data/guides';
 import { comingIn } from '@/data/upcoming';
@@ -45,6 +46,7 @@ const site = Astro.site ?? new URL('https://my.yado1225.top');
 const productHref = href(lang, productPath(product));
 const faqHref = product.seo?.faqs.length ? href(lang, productFaqPath(product)) : undefined;
 const storeHref = product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
+const relatedPosts = await blogEntriesByProduct(product.slug, lang);
 const { video } = guide;
 const videoLength = `${Math.floor(video.seconds / 60)}:${pad(video.seconds % 60)}`;
 const name = guide.name[lang];
@@ -266,6 +268,17 @@ const scenes = {
               <InkRule hand={hand} seed={`${guide.slug}-faq-link`} class="links__rule" />
             </li>
           )
+        }
+        {
+          relatedPosts.map(({ entry, ref }, i) => (
+            <li>
+              <a class="links__a" href={href(lang, blogPath(ref.slug))}>
+                <span>{entry.data.title}</span>
+                <span class="meta arrow" aria-hidden="true">↗</span>
+              </a>
+              <InkRule hand={hand} seed={`${guide.slug}-note-${i}`} class="links__rule" />
+            </li>
+          ))
         }
       </ul>
     </section>

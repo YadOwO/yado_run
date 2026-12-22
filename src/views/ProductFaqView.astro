@@ -9,8 +9,9 @@ import ComingTag from '@/components/ComingTag.astro';
 import Cta from '@/components/Cta.astro';
 import StatusChip from '@/components/StatusChip.astro';
 import InkRule from '@/components/ink/InkRule.astro';
+import { blogEntriesByProduct, blogPath } from '@/data/blog';
 import { productMdPath } from '@/data/feeds';
-import { guideOf, guidePath } from '@/data/guides';
+import { guideOf, guidePath, guidesOf } from '@/data/guides';
 import { legalEntries, legalPath } from '@/data/legal';
 import {
   appStoreUrl,
@@ -46,6 +47,8 @@ const hasPrivacy = entries.some(({ ref }) => ref.app === product.slug && ref.doc
 const hasTerms = entries.some(({ ref }) => ref.app === product.slug && ref.doc === 'terms');
 const privacyHref = hasPrivacy ? href(lang, legalPath(product.slug, 'privacy')) : undefined;
 const termsHref = hasTerms ? href(lang, legalPath(product.slug, 'terms')) : undefined;
+const guides = guidesOf(product);
+const relatedPosts = await blogEntriesByProduct(product.slug, lang);
 
 const specs = [
   { label: t.product.specs.platform, value: product.platform, mono: true },
@@ -178,6 +181,28 @@ const specs = [
           </a>
           <InkRule hand={hand} seed={`${product.slug}-faq-back`} class="doc-rule" />
         </li>
+        {
+          guides.map((guide, i) => (
+            <li>
+              <a class="doc-link" href={href(lang, guidePath(guide))}>
+                <span>{guide.name[lang]} · {t.guide.open}</span>
+                <span class="meta arrow" aria-hidden="true">↗</span>
+              </a>
+              <InkRule hand={hand} seed={`${product.slug}-faq-guide-${i}`} class="doc-rule" />
+            </li>
+          ))
+        }
+        {
+          relatedPosts.map(({ entry, ref }, i) => (
+            <li>
+              <a class="doc-link" href={href(lang, blogPath(ref.slug))}>
+                <span>{entry.data.title}</span>
+                <span class="meta arrow" aria-hidden="true">↗</span>
+              </a>
+              <InkRule hand={hand} seed={`${product.slug}-faq-note-${i}`} class="doc-rule" />
+            </li>
+          ))
+        }
         {
           privacyHref && (
             <li>

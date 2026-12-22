@@ -466,8 +466,8 @@ export const PRODUCTS: Product[] = [
     },
     seo: {
       title: {
-        en: 'Yado Asset: AI Voice Expense Tracker for iPhone',
-        zh: `${YADOA_NAME.zh} - AI 语音记账 App，多账户净资产管理`,
+        en: 'Yado Asset: Minimal AI Voice & Screenshot Expense Tracker for iPhone',
+        zh: `${YADOA_NAME.zh} - 极简 AI 语音与截屏记账 App，多账户净资产与订阅管理`,
       },
       description: {
         en: 'Yado Asset is an iPhone ledger and net-worth tracker (iOS 18+). Record multiple entries in one sentence by voice, text, receipt photos, or double-tapping the back of your iPhone for Shortcuts screenshot bookkeeping, manage accounts, subscriptions, recurring entries, and foreign currencies, with on-device storage first and optional cloud sync.',
@@ -501,7 +501,7 @@ export const PRODUCTS: Product[] = [
         en: "On-device first. Optional cloud sync is off by default and uses Yado's own servers (not iCloud); encrypted in transit, not end-to-end encrypted.",
         zh: '默认仅存本机。可选云端同步默认关闭，使用芽豆自有服务器（不是 iCloud）；传输中加密，服务端不是端到端加密。',
       },
-      updated: '2026-12-20',
+      updated: '2026-12-22',
       faqs: [
         {
           question: {

@@ -150,6 +150,8 @@ const en = {
     faqSpecs: 'At a glance',
     faqFeatures: 'Core capabilities',
     faqLinks: 'More information',
+    relatedNotes: 'Related notes',
+    allNotes: 'All notes',
     appStore: 'Download on the App Store',
     /** 已上架但中国大陆 App Store 还没有（产品的 notInChinaStore） */
     notInChina: 'Not yet available on the China mainland App Store.',
@@ -361,6 +363,8 @@ const zh: typeof en = {
     faqSpecs: '概览',
     faqFeatures: '主要功能',
     faqLinks: '相关文档',
+    relatedNotes: '相关文章与笔记',
+    allNotes: '全部笔记',
     appStore: '前往 App Store 下载',
     notInChina: '中国大陆 App Store 暂未上架。',
     screensTitle: (name: string) => `${name}截图`,
