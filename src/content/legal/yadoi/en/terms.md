@@ -1,7 +1,7 @@
 ---
 app: Yado Items
 title: Terms of Use
-updated: 2026-12-02
+updated: 2026-12-22
 effective: 2026-11-26
 ---
 
@@ -22,9 +22,9 @@ We may add, change or remove features. We will tell you in the App in advance ab
 
 ## 2. Your account
 
-1. The App uses a Yado account on our servers in the United States, which is the same account as a Yado Asset account on our US servers (Yado Asset accounts registered in mainland China can't sign in to the App; see the Privacy Policy). You can sign in with Apple, with a username and password, or with your email. Please provide true and lawful information and don't impersonate anyone.
+1. The App uses a Yado account, the same account as in Yado Asset. Depending on your App Store region when you sign in or sign up, your account is kept on our servers in mainland China or in the United States. The two are separate; see the Privacy Policy. You can sign in with Apple, with a username and password, or with your email. Please provide true and lawful information and don't impersonate anyone.
 2. **Keep your account and password safe. Anything done through your account is treated as done by you.** If you notice someone else using your account, contact us promptly.
-3. You can contact us to delete your account. See the Privacy Policy for what happens when you do.
+3. You can delete your account in the App's Settings at any time. See the Privacy Policy for what happens when you do.
 4. If you seriously breach these Terms (see section 3), we may restrict or stop your account's access to some or all features, telling you in advance and explaining why where possible. You can still export the data on your device.
 
 ## 3. Acceptable use

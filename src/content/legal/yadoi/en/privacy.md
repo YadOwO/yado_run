@@ -1,7 +1,7 @@
 ---
 app: Yado Items
 title: Privacy Policy
-updated: 2026-12-14
+updated: 2026-12-22
 effective: 2026-11-26
 ---
 
@@ -15,21 +15,21 @@ Yado Items ("the App") is an app for keeping a record of the things you own, dev
 - Your items and categories are synced to our servers only if you sign in with a Yado account.
 - **Item photos stay on your device and are never uploaded to our servers.** Photo cutout and recognition happen on your device.
 - The App has no third-party analytics, crash-reporting or advertising SDKs. We don't track you. **We do not sell or share your personal information.**
-- You can export a backup or delete items at any time, and contact us to delete your account.
+- You can export a backup, delete items or delete your account in the App at any time.
 
 ## 1. What we collect and why
 
-Every feature of the App (items, categories, statistics, timeline, achievements, themes, warranty reminders and backup export) works without signing in. Your data then stays on your device and **we receive nothing**. Below is what is processed when you sign in or use specific features.
+Every feature of the App (items, categories, statistics, timeline, achievements, themes, warranty reminders and backup export) works without signing in. Your data then stays on your device and **we receive nothing**. If your device region is mainland China, the App asks whether to go online the first time you open it and **does not connect to the internet until you agree**; all of these features still work if you stay offline. Below is what is processed when you sign in or use specific features.
 
 ### Account (optional)
 
-Signing in lets you sync your items across devices and restore them on a new one. The App uses a **Yado account** on our servers in the United States, which is the same account as a Yado Asset account that is also on our US servers. A Yado Asset account whose App Store region was mainland China when you signed in or signed up is kept on a separate set of servers in Guangzhou; it can't sign in to the App and can't use Data Linking. You can choose:
+Signing in lets you sync your items across devices, restore them on a new one, and send us feedback. The App uses a **Yado account**, the same account as in our other app, Yado Asset. Which servers hold your account depends on your App Store region when you sign in or sign up (see section 4): Guangzhou for mainland China, and the United States for all other regions. You can choose:
 
 - **Sign in with Apple**: our sign-in service receives an account identifier from Apple and, if you agree on Apple's screen, your name and email address (if you choose "Hide My Email", we receive an Apple relay address instead).
 - **Username and password**: you set them on our sign-in page. The password is stored only as a one-way hash in the sign-in service; the App itself never sees it.
 - **Email**: you can sign up with your email, sign in with a code sent to your email, or reset your password by email. We collect your email address and send verification-code emails to it.
 
-When you sign in, a random account ID is created, which our services use to tell users apart. You can also set a **nickname**. Your profile page also shows the **profile photo** set in Yado Asset for the same account: it is kept in our object storage (Tencent Cloud, United States), and the App reads its address through the sign-in service to display it; the App does not upload profile photos. We run our own sign-in service and don't use another company's account system (when you use Sign in with Apple, Apple verifies your identity; verification-code emails are sent for us by Alibaba Cloud DirectMail, see section 3).
+When you sign in, a random account ID is created, which our services use to tell users apart. You can also set a **nickname**. **For accounts in mainland China, your nickname is checked by Alibaba Cloud Content Moderation for illegal content before it is saved (see section 3)**; if it doesn't pass, it isn't saved. We record the result of each check (time, whether it passed and the risk category), but not the nickname itself. Accounts in other regions are not checked. Your profile page also shows the **profile photo** set in Yado Asset for the same account: it is kept in our object storage (Alibaba Cloud in Guangzhou for accounts in mainland China, Tencent Cloud in the United States for accounts in other regions), and the App reads its address through the sign-in service to display it; the App does not upload profile photos. We run our own sign-in service and don't use another company's account system (when you use Sign in with Apple, Apple verifies your identity; verification-code emails are sent for us by Alibaba Cloud DirectMail, see section 3).
 
 **The App's server stores only your account ID** and doesn't store your nickname, profile photo or email address. Your nickname, profile photo address and email address are kept in the Yado account sign-in service.
 
@@ -44,7 +44,7 @@ When you are signed in, the App syncs your items and categories to our servers. 
 
 **This data is encrypted in transit but not end-to-end encrypted on our servers, which means we are technically able to access it.** We use it only to provide sync and will not view, analyze or use it for anything else, except to investigate a problem you report or as required by law.
 
-When you delete an item or category in the App, it disappears from all your devices and the server record is marked as deleted; **it is erased completely when you delete your account**. When you sign out, the items on your device are cleared, but your cloud data stays in your account and comes back when you sign in again.
+When you delete an item or category in the App, it disappears from all your devices and the server record is marked as deleted; **it is erased completely when you delete your account**. When you sign out, the items and photos on your device are cleared. Your items and categories stay in your account and come back when you sign in again, but **photos are not uploaded and can't be recovered, so export a backup first**.
 
 ### Photos and on-device recognition
 
@@ -66,6 +66,10 @@ If you also use our app Yado Asset, you can authorize it under Profile → Data 
 - **It does not read item names, photos, categories, notes or other details**;
 - Our servers don't store these totals. They keep only the authorization record (when you authorized and revoked) until you delete your account;
 - You can revoke the authorization at any time under Profile → Data Linking in Yado Asset, after which nothing more is read.
+
+### Feedback
+
+When you are signed in and send us feedback in the App, we receive what you write, along with the App version, iOS version, device model and App language, so we can look into the problem and reply. **Your item data is not included.**
 
 ### Server logs
 
@@ -109,9 +113,14 @@ We provide your information to third parties only in the cases below. See the [T
 
 ### Service providers
 
-Our servers, database and sign-in service run on **Tencent Cloud** in Santa Clara (Silicon Valley), California, and your data is stored in the United States. **Tencent Cloud, which provides these servers, is a Chinese company** (our contract is with Tencent Cloud Computing (Beijing) Co., Ltd., and the service in the US region is provided by its overseas affiliates). The profile photo you set in Yado Asset is stored in Tencent Cloud object storage (Silicon Valley, California, United States).
+We use two separate sets of servers, depending on your App Store region when you sign in or sign up:
 
-In addition, verification-code emails for signing in, signing up and resetting your password are sent for us by **Alibaba Cloud DirectMail** in China, so your email address is transferred to China.
+- **Mainland China**: our servers, database and sign-in service run on **Alibaba Cloud** in Guangzhou, Guangdong, China;
+- **All other regions**: our servers, database and sign-in service run on **Tencent Cloud** in Santa Clara (Silicon Valley), California, and your data is stored in the United States. **Tencent Cloud, which provides these servers, is a Chinese company** (our contract is with Tencent Cloud Computing (Beijing) Co., Ltd., and the service in the US region is provided by its overseas affiliates).
+
+In addition, for all regions, verification-code emails for signing in, signing up and resetting your password are sent for us by **Alibaba Cloud DirectMail** in China, so your email address is transferred to China.
+
+The profile photo you set in Yado Asset is stored in object storage: on **Alibaba Cloud** in Guangzhou, Guangdong, China for accounts in mainland China, and on **Tencent Cloud** in California (Silicon Valley), United States for accounts in other regions. When an account in mainland China changes its nickname, we use **Alibaba Cloud Content Moderation** (in China) to check it for illegal content. We send the nickname text, without your account ID.
 
 These cloud providers supply infrastructure on our instructions and do not use your information for their own purposes.
 
@@ -127,17 +136,28 @@ We will not disclose your personal information publicly unless you give separate
 
 ## 4. Where and how long we store data
 
-**Location**: your account and data are stored in **the United States** (Tencent Cloud, Santa Clara, California). Daily backups are kept on the server itself in the United States and on our own devices in the United States.
+**Location**: your account and data are kept on one of two separate sets of servers, depending on **your App Store region when you sign in or sign up**:
 
-**Cross-border transfers**: verification-code emails for signing in, signing up and resetting your password are sent through Alibaba Cloud DirectMail in China, so your email address is transferred to China. If you are outside the United States (including mainland China), your information is transferred to the United States for storage and processing, and data protection laws in the United States may differ from those where you live.
+| Your App Store region | Servers, database and sign-in service | Daily backups |
+| --- | --- | --- |
+| Mainland China | Alibaba Cloud, Guangzhou, Guangdong, **stored in the People's Republic of China** | Alibaba Cloud's servers and object storage in Guangzhou |
+| All other regions | Tencent Cloud, Santa Clara (Silicon Valley), California, **stored in the United States** | The server itself in the United States and our own devices in the United States |
+
+Accounts and data are not shared between the two: an account registered on one can't sign in on the other, and we don't currently offer migration between regions.
+
+Exception: **Yado accounts registered before December 3, 2026** (very few) temporarily have a copy of the account and data on both sets of servers. The two copies change separately from then on and are no longer synced. **We will later delete the copy you don't use.**
+
+**Cross-border transfers**: whichever servers hold your account, verification-code emails for signing in, signing up and resetting your password are sent through Alibaba Cloud DirectMail in China, so your email address is transferred to China. If your account is on our US servers and you are outside the United States, your information is transferred to the United States for storage and processing, and data protection laws in the United States may differ from those where you live.
 
 **Retention**: we keep your information only as long as needed:
 
 | Information | How long |
 | --- | --- |
-| Items, categories, photos, achievements and settings on your device | On your device, under your control; items and categories on the device are cleared when you sign out |
+| Items, categories, photos, achievements and settings on your device | On your device, under your control; items, categories and photos on the device are cleared when you sign out |
 | Items and categories synced to our servers (including deleted records) | Until you delete your account |
 | Account information, nickname and profile photo | Until you delete your account |
+| Content checks on nicknames (mainland China accounts only) | 180 days; deleted with your account |
+| Feedback | Until you delete your account |
 | Data Linking authorization record | Until you delete your account |
 | Server logs | 6 months |
 
@@ -158,8 +178,8 @@ No system is perfectly secure, and **sync data is not currently end-to-end encry
 - **Access and copy**: your items are always visible in the App, and you can **export a backup file** from the Profile tab for a complete copy.
 - **Correct**: edit items, categories and your nickname directly in the App.
 - **Delete**: delete any item or category in the App.
-- **Withdraw consent**: sign out, revoke Data Linking in Yado Asset, or revoke permissions in iOS Settings, at any time. This doesn't affect processing done before.
-- **Delete your account**: email us at the address below. We then delete, or anonymize, your account information, all items and categories synced to our servers (including deleted records), and your Data Linking authorization record. **If you use the same Yado account in Yado Asset (an account on our US servers), deleting it also deletes that account's data in Yado Asset. This cannot be undone, so export anything you want to keep first.** The data on your device is not affected; you can delete it yourself.
+- **Withdraw consent**: sign out (the App then stops sending us your data), revoke Data Linking in Yado Asset, or revoke permissions in iOS Settings, at any time. This doesn't affect processing done before.
+- **Delete your account**: delete your Yado account in the App's Settings. You sign in once more first so we can confirm it's you. We then delete, or anonymize, your account information (including your nickname and profile photo), all items and categories synced to our servers (including deleted records), your feedback, your Data Linking authorization record and content check records. **All Yado apps share one Yado account: once deleted, it can't be used to sign in to any Yado app, and its cloud data and AI points in Yado Asset are deleted too. This cannot be undone, so export anything you want to keep first.** For the items and photos on your device, you choose whether to keep or erase them when you delete your account.
 - **Ask and complain**: contact us for an explanation of this policy or how we handle your data.
 
 For anything you can't do in the App, contact us using the details below. We will respond within **15 business days** after verifying your identity.
@@ -172,11 +192,11 @@ If we learn that we have collected personal information from a child under 14 wi
 
 ## 8. Additional information for users in the United States
 
-- **Categories of personal information** we collect are described in section 1: identifiers (account ID, IP address), personal information you provide (name, email, username, nickname), the item records you sync (including purchase and sale prices and notes) and, if you turn on Data Linking in Yado Asset, item purchase-price totals and item counts.
+- **Categories of personal information** we collect are described in section 1: identifiers (account ID, IP address), personal information you provide (name, email, username, nickname, feedback messages), device information sent with feedback (device model, iOS and App version, App language), the item records you sync (including purchase and sale prices and notes) and, if you turn on Data Linking in Yado Asset, item purchase-price totals and item counts.
 - **We do not sell or "share" personal information** for cross-context behavioral advertising, and we have not done so in the past 12 months. We do not use sensitive personal information to infer characteristics about you.
 - **Your rights**: depending on your state, you may have the right to know, access, correct and delete your personal information, and to obtain a portable copy. You can exercise most of these in the App, or by emailing us. You may use an authorized agent; we may ask you to verify your identity. **We will not discriminate against you for exercising your rights.**
 - **Do Not Track**: the App does not track you across third-party websites or apps, so Do Not Track signals don't change how it works.
-- **Data location**: your information is stored in the United States; the email address used for verification codes is processed in China, as described in section 4.
+- **Data location**: if your App Store region is not mainland China, your information is stored in the United States; the email address used for verification codes is processed in China, as described in section 4.
 
 ## 9. Changes to this policy
 

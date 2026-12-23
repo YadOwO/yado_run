@@ -1,7 +1,7 @@
 ---
 app: Yado Items
 title: Third-Party Sharing List
-updated: 2026-12-18
+updated: 2026-12-22
 effective: 2026-11-26
 ---
 
@@ -23,11 +23,14 @@ Photo cutout, framing and recognition in the App use the image recognition built
 
 | Provider | Operator | Purpose | Information | Location |
 | --- | --- | --- | --- | --- |
-| Tencent Cloud (servers) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | Running our servers, database and sign-in service | Account information, synced items and categories, Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
-| Tencent Cloud Object Storage (profile photos) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | Stores the profile photo you set in Yado Asset for the same Yado account; this App only reads it to display it | Profile photo | California (Silicon Valley), United States |
-| Alibaba Cloud DirectMail | Alibaba Cloud Computing Co., Ltd. | Sending verification-code emails for signing in, signing up and resetting your password | Your email address, the verification code | China |
+| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: runs our servers, database and sign-in service, and holds daily backups | Account information, synced items and categories, feedback, Data Linking authorization records, content check records for nicknames, server logs | Guangzhou, Guangdong, China |
+| Tencent Cloud (servers) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: runs our servers, database and sign-in service | Account information, synced items and categories, feedback, Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
+| Alibaba Cloud Object Storage (profile photos) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: stores the profile photo you set in Yado Asset for the same Yado account; this App only reads it to display it | Profile photo | Guangzhou, Guangdong, China |
+| Tencent Cloud Object Storage (profile photos) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: stores the profile photo you set in Yado Asset for the same Yado account; this App only reads it to display it | Profile photo | California (Silicon Valley), United States |
+| Alibaba Cloud Content Moderation | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: checks nicknames for illegal content when you change them | Nickname text (without your account ID) | China |
+| Alibaba Cloud DirectMail | Alibaba Cloud Computing Co., Ltd. | All regions: sending verification-code emails for signing in, signing up and resetting your password | Your email address, the verification code | China |
 
-Daily backups are kept on the server itself in the United States and on our own devices in the United States, and are not given to any other third party. These cloud providers supply infrastructure on our instructions and do not use your information for their own purposes. Item photos are not uploaded, so they are not included.
+Daily backups for mainland China accounts are kept on Alibaba Cloud's servers and object storage in Guangzhou; daily backups for accounts in other regions are kept on the server itself in the United States and on our own devices in the United States, and are not given to any other third party. These cloud providers supply infrastructure on our instructions and do not use your information for their own purposes. Item photos are not uploaded, so they are not included.
 
 ## 3. Third-party libraries (SDKs) in the App
 
@@ -44,7 +47,7 @@ The App has **no** analytics, crash-reporting, advertising or push notification 
 
 ## 4. Between Yado apps
 
-Yado Items and Yado Asset are developed and operated by the same developer, and a Yado Asset account on our US servers is the same Yado account as in the App, so data moving between them is **not provided to a third party**. We still list it here so you know what moves between the two apps.
+Yado Items and Yado Asset are developed and operated by the same developer and use the same Yado account, so data moving between them is **not provided to a third party**. We still list it here so you know what moves between the two apps.
 
 | Read by | Information read | Purpose | How to stop it |
 | --- | --- | --- | --- |
@@ -53,7 +56,6 @@ Yado Items and Yado Asset are developed and operated by the same developer, and 
 - Yado Asset reads these totals through the Yado shared service only after you **authorize it** under Profile → Data Linking in Yado Asset; without authorization, nothing is read;
 - It **does not read** item names, photos, categories, notes or other details;
 - You can revoke the authorization at any time in the same place, after which nothing more is read;
-- Yado Asset accounts on our Guangzhou servers (App Store region mainland China when you signed in or signed up) can't use Data Linking for now;
 - The two apps share one Yado account, so the nickname and profile photo you set in Yado Asset appear on the profile pages of both apps; this is not Data Linking and needs no authorization.
 
 ## 5. Services used by our website
