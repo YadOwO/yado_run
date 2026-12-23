@@ -243,12 +243,12 @@ const APPS = [
       zh: [
         ['物品照片会上传到服务器吗？', '不会。照片的抠图、取景和识别都在你的 iPhone 本地完成；即使登录账号开启云同步，也只同步物品名称、价格、日期、状态和分类等文字信息，照片不上传。'],
         ['不登录可以用吗？', '可以。记录物品、统计、时间轴、成就皮肤、保修提醒与导出备份都不需要登录，没有广告或第三方追踪 SDK。'],
-        ['如何备份或删除数据？', '可在「我的」随时导出完整备份文件；如需注销账号或协助处理数据，可发邮件联系我们。'],
+        ['如何备份或删除数据？', '可在「我的」随时导出完整备份文件。注销账号可在 App 的「设置」中直接操作，云端数据会一并删除；芽豆系列共用一个账号，注销后芽豆账本里的云端数据和 AI 点数也会删除。如有需要也可发邮件联系我们处理。'],
       ],
       en: [
         ['Are my item photos uploaded to a server?', 'No. Photo cutout, framing, and recognition run strictly on your iPhone. Even if you sign in for sync, only text fields (names, prices, dates, statuses, categories) sync—photos are never uploaded.'],
         ['Do I need an account to use Yado Items?', 'No. Every feature works without signing in, with no ads and no third-party analytics or tracking SDKs.'],
-        ['How do backups and data deletion work?', 'You can export a full backup file anytime from Profile. For account deletion or privacy requests, contact us by email.'],
+        ['How do backups and data deletion work?', 'You can export a full backup file anytime from Profile. You can delete your account and its cloud data directly in App Settings. All Yado apps share one account, so your cloud data and AI points in Yado Asset are deleted too. You can also contact us by email for assistance.'],
       ],
     },
     contact: {

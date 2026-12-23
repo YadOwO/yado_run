@@ -31,7 +31,7 @@ Signing in lets you sync your items across devices, restore them on a new one, a
 
 When you sign in, a random account ID is created, which our services use to tell users apart. You can also set a **nickname**. **For accounts in mainland China, your nickname is checked by Alibaba Cloud Content Moderation for illegal content before it is saved (see section 3)**; if it doesn't pass, it isn't saved. We record the result of each check (time, whether it passed and the risk category), but not the nickname itself. Accounts in other regions are not checked. Your profile page also shows the **profile photo** set in Yado Asset for the same account: it is kept in our object storage (Alibaba Cloud in Guangzhou for accounts in mainland China, Tencent Cloud in the United States for accounts in other regions), and the App reads its address through the sign-in service to display it; the App does not upload profile photos. We run our own sign-in service and don't use another company's account system (when you use Sign in with Apple, Apple verifies your identity; verification-code emails are sent for us by Alibaba Cloud DirectMail, see section 3).
 
-**The App's server stores only your account ID** and doesn't store your nickname, profile photo or email address. Your nickname, profile photo address and email address are kept in the Yado account sign-in service.
+**Your nickname, profile photo address and email address are kept in the Yado account sign-in service; the App's server doesn't store them.** Our servers use your account ID to tell which account your synced items and categories, feedback and other content belong to. See section 4 for how long each type of information is kept.
 
 ### Sync (on automatically when signed in)
 

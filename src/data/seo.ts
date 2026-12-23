@@ -3,7 +3,7 @@
  * 全站通过统一 @id（#website / #brand / #person / #app）建立「芽豆系列（Yado）→ 旗下独立 iOS 应用」知识图谱，
  * 所有链接均由 `site` 与 `href(lang, path)` 推导，不硬编码域名。
  */
-import { contact, href, htmlLang, strings, type Lang } from '@/i18n';
+import { contact, href, htmlLang, strings, type L10n, type Lang } from '@/i18n';
 import { blogPath, type BlogPostItem } from './blog';
 import { guidePath, type ProductGuide } from './guides';
 import {
@@ -242,6 +242,32 @@ export function productJsonLd(
   return [app, brandJsonLd(lang, site), personJsonLd(site), breadcrumb];
 }
 
+/** FAQPage 实体：产品 FAQ 页和功能教程页共用，只有问题列表和页面地址不同 */
+function faqPageEntity(
+  faqs: ReadonlyArray<{ question: L10n; answer: L10n }>,
+  url: string,
+  product: Product,
+  lang: Lang,
+  site: URL,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url,
+    inLanguage: htmlLang[lang],
+    about: { '@id': `${abs(site, productPath(product))}#app` },
+    publisher: { '@id': `${site.origin}/#person` },
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question[lang],
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer[lang],
+      },
+    })),
+  };
+}
+
 /** 产品 FAQ 页：FAQPage + Brand + BreadcrumbList */
 export function faqJsonLd(
   product: Product & { page: ProductPage; seo: ProductSeo },
@@ -252,22 +278,7 @@ export function faqJsonLd(
   const productUrl = abs(site, href(lang, productPath(product)));
   const faqUrl = abs(site, href(lang, productFaqPath(product)));
 
-  const faqPage = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    url: faqUrl,
-    inLanguage: htmlLang[lang],
-    about: { '@id': `${abs(site, productPath(product))}#app` },
-    publisher: { '@id': `${site.origin}/#person` },
-    mainEntity: product.seo.faqs.map((item) => ({
-      '@type': 'Question',
-      name: item.question[lang],
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer[lang],
-      },
-    })),
-  };
+  const faqPage = faqPageEntity(product.seo.faqs, faqUrl, product, lang, site);
 
   const breadcrumb = breadcrumbJsonLd([
     { name: 'Yado', url: abs(site, href(lang, '/')) },
@@ -333,22 +344,7 @@ export function guideJsonLd(
   const entities: Record<string, unknown>[] = [howTo];
 
   if (guide.faqs.length > 0) {
-    entities.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      url: guideUrl,
-      inLanguage: htmlLang[lang],
-      about: { '@id': `${abs(site, productPath(product))}#app` },
-      publisher: { '@id': `${site.origin}/#person` },
-      mainEntity: guide.faqs.map((item) => ({
-        '@type': 'Question',
-        name: item.question[lang],
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer[lang],
-        },
-      })),
-    });
+    entities.push(faqPageEntity(guide.faqs, guideUrl, product, lang, site));
   }
 
   entities.push(brandJsonLd(lang, site), breadcrumb);
