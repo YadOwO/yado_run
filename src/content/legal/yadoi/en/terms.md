@@ -18,6 +18,15 @@ The App helps you keep a record of the things you own:
 - **Core features**: items (photos, categories, purchase and sale details, status, notes, warranty dates), category management, statistics, timeline, achievements, themes, warranty reminders, and backup export and restore. Core features don't require an account, and your data stays on your device;
 - **Optional features**: when you sign in with a Yado account, your items and categories sync across your devices, and you can let Yado Asset read the value of your items.
 
+### Full Version
+
+The App can be used for free, and also offers a paid Full Version:
+
+1. **The free version holds up to 10 items.** Items in use and retired count; sold items don't. The Full Version removes this limit and includes two more statistics, Holding period and Recovery analysis. What is included is as shown in the App before you buy.
+2. **The Full Version is a one-time purchase, not a subscription, and does not renew.** Payment is charged to your Apple Account when you confirm the purchase. If the App shows a new-user price during the 72 hours after you first reach the Home screen, you can buy at that price. Both prices unlock exactly the same features, and after that period only the standard price is offered. Prices are as shown in the App before you buy, and we may change prices for future purchases.
+3. **Payments and refunds are handled by Apple.** To request a refund, follow Apple's process; we cannot issue refunds directly. The Full Version is tied to your Apple Account, not your Yado account. On a new phone or after reinstalling, use "Restore Purchases" in the App. The Full Version does not currently support Family Sharing.
+4. **If you don't buy the Full Version, or it is refunded, the items you have added are not affected:** all of them stay, including any beyond 10, and you can always view, edit, delete and export them. You just can't add more.
+
 We may add, change or remove features. We will tell you in the App in advance about changes that significantly affect you.
 
 ## 2. Your account
@@ -74,7 +83,7 @@ Some features depend on third-party services, such as Sign in with Apple. These 
 These Terms are between you and us, not Apple:
 
 1. We, not Apple, are responsible for the App and its content. Apple has no obligation to provide any maintenance or support for the App.
-2. If the App fails to conform to any applicable warranty, you may notify Apple, and Apple will refund the purchase price (if any). To the extent permitted by law, Apple has no other warranty obligation for the App.
+2. If the App fails to conform to any applicable warranty, you may notify Apple, and Apple will refund the purchase price (if any, including in-app purchases). To the extent permitted by law, Apple has no other warranty obligation for the App.
 3. We, not Apple, are responsible for any claims relating to the App, including product liability claims, claims that the App fails to meet legal or regulatory requirements, and consumer protection claims.
 4. If a third party claims the App infringes their intellectual property, we, not Apple, are responsible for the investigation, defense, settlement and discharge of that claim.
 5. You represent that you are not located in a country subject to a U.S. Government embargo or designated as "terrorist supporting", and that you are not on any U.S. Government list of prohibited or restricted parties.

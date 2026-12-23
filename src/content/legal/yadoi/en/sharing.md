@@ -9,13 +9,14 @@ This list is part of our [Privacy Policy](/legal/yadoi/privacy/). It covers ever
 
 When the list changes, we update this page and the date at the top. **If we add a new recipient, we will ask for your permission again before you next use the related feature.**
 
-## 1. Sign-in
+## 1. Sign-in and in-app purchases
 
 | Third party | Operator | When | Information | Notes |
 | --- | --- | --- | --- | --- |
 | Sign in with Apple | Apple Inc. | When you choose Sign in with Apple | Apple account identifier; the name and email address you agree to share (which may be an Apple relay address) | Apple verifies your identity and provides this information to our sign-in service |
+| App Store (in-app purchases) | Apple Inc. | When you view prices, buy or restore the Full Version | Payment details and purchase records, handled directly by Apple; we never receive your payment details or Apple Account | Purchases, payment and refunds are handled by Apple; the App only verifies Apple-signed purchase records on your device |
 
-This service is covered by [Apple's Privacy Policy](https://www.apple.com/legal/privacy/).
+These services are covered by [Apple's Privacy Policy](https://www.apple.com/legal/privacy/).
 
 Photo cutout, framing and recognition in the App use the image recognition built into iOS. **They run entirely on your device and nothing is sent to Apple or any third party.**
 

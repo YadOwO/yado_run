@@ -19,7 +19,7 @@ Yado Items ("the App") is an app for keeping a record of the things you own, dev
 
 ## 1. What we collect and why
 
-Every feature of the App (items, categories, statistics, timeline, achievements, themes, warranty reminders and backup export) works without signing in. Your data then stays on your device and **we receive nothing**. If your device region is mainland China, the App asks whether to go online the first time you open it and **does not connect to the internet until you agree**; all of these features still work if you stay offline. Below is what is processed when you sign in or use specific features.
+Every feature of the App (items, categories, statistics, timeline, achievements, themes, warranty reminders and backup export) works without signing in. Your data then stays on your device and **we receive nothing**. If your device region is mainland China, the App asks whether to go online the first time you open it and **does not connect to the internet until you agree**; all of these features still work if you stay offline. Seeing prices, buying and restoring the Full Version need the internet, so the App asks again at that point. Below is what is processed when you sign in or use specific features.
 
 ### Account (optional)
 
@@ -86,12 +86,23 @@ The App asks for a permission only when you use the related feature, and you can
 
 **About your photo library**: the App uses the iOS photo picker, which only gives the App the photos you choose. It can't see the rest of your library, so it doesn't need photo library permission.
 
+### In-app purchases
+
+The App can be used for free, and also offers a Full Version as a one-time purchase.
+
+- **Purchases, payment and refunds are all handled by Apple through the App Store.** We never receive your payment method, Apple Account or contact details;
+- The App uses Apple's StoreKit to get prices from the App Store, make purchases and check whether you have bought the Full Version. Purchase records are signed by Apple and verified on your device, **without going through our servers**, and are not linked to your Yado account;
+- The App records on your device when you first reach the Home screen, only to work out how long the new-user price remains available. This is not sent to anyone;
+- Apple gives us sales reports (for example, how many were sold and the proceeds in each country or region). These reports contain nothing that identifies you.
+
+Purchase information is handled by Apple under [its privacy policy](https://www.apple.com/legal/privacy/).
+
 ### What we don't do
 
 - We don't collect your contacts, location, health data, clipboard or advertising identifier (IDFA);
 - We don't upload your item photos;
 - We don't track you across apps or websites, build profiles or show personalized ads;
-- The App has no third-party analytics, crash-reporting or advertising SDKs, and no in-app purchases;
+- The App has no third-party analytics, crash-reporting or advertising SDKs;
 - **We do not sell your personal information.**
 
 ## 2. Sensitive information
@@ -154,6 +165,7 @@ Exception: **Yado accounts registered before December 3, 2026** (very few) tempo
 | Information | How long |
 | --- | --- |
 | Items, categories, photos, achievements and settings on your device | On your device, under your control; items, categories and photos on the device are cleared when you sign out |
+| Full Version purchase records | Kept by Apple, with a copy kept on your device by iOS, under Apple's rules |
 | Items and categories synced to our servers (including deleted records) | Until you delete your account |
 | Account information, nickname and profile photo | Until you delete your account |
 | Content checks on nicknames (mainland China accounts only) | 180 days; deleted with your account |

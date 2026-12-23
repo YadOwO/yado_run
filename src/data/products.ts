@@ -692,7 +692,7 @@ export const PRODUCTS: Product[] = [
         en: "On-device first. Optional Yado account sync uses Yado's own servers for text fields only (not iCloud); item photos stay strictly on-device and are never uploaded.",
         zh: '默认仅存本机。可选芽豆账号同步仅把文字信息同步至芽豆自有服务器（不是 iCloud），物品照片只留本机不上传。',
       },
-      updated: '2026-12-14',
+      updated: '2026-12-22',
       faqs: [
         {
           question: {
@@ -730,8 +730,18 @@ export const PRODUCTS: Product[] = [
             zh: '需要注册登录账号吗？有没有广告或追踪？',
           },
           answer: {
-            en: 'No. Every feature—recording items, categories, statistics, timeline, achievements, skins, warranty reminders, and full backup export—works without signing in. Signing in with a Yado account is optional and only needed to sync item records across devices. Yado Items includes no ads, no third-party analytics, no crash-reporting SDKs, and no in-app purchases.',
-            zh: '不需要。记录物品、分类、统计、时间轴、成就皮肤、保修提醒和导出备份全部可以不登录直接使用。登录芽豆账号只是为了在多台设备间同步物品文字记录。芽豆有物没有广告、没有第三方统计或追踪 SDK，目前也没有 App 内购买。',
+            en: 'No. Every feature—recording items, categories, statistics, timeline, achievements, skins, warranty reminders, and full backup export—works without signing in. Signing in with a Yado account is optional and only needed to sync item records across devices. Yado Items includes no ads, no third-party analytics, and no crash-reporting SDKs.',
+            zh: '不需要。记录物品、分类、统计、时间轴、成就皮肤、保修提醒和导出备份全部可以不登录直接使用。登录芽豆账号只是为了在多台设备间同步物品文字记录。芽豆有物没有广告，也没有第三方统计或追踪 SDK。',
+          },
+        },
+        {
+          question: {
+            en: 'Is Yado Items free?',
+            zh: '芽豆有物收费吗？',
+          },
+          answer: {
+            en: 'It is free for up to 10 items; sold items don\'t count. The Full Version is a one-time in-app purchase, not a subscription. It removes the limit and adds two statistics: Holding period and Recovery analysis. Whether or not you buy it, you can always view, edit, delete, and export what you have added, and syncing, warranty reminders, achievements, and skins stay free.',
+            zh: '免费版最多记 10 件物品，已售出的不算。完整版是一次性的 App 内购买，不是订阅：物品不限件数，再加「持有周期」和「回收分析」两项统计。不管买没买，已经记下的物品永远能看、改、删和导出，同步、保修提醒、成就和皮肤也不收费。',
           },
         },
         {
