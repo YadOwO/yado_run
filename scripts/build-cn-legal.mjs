@@ -222,32 +222,34 @@ const APPS = [
       en: 'Everything you own, in one place.',
     },
     lead: {
-      zh: '芽豆有物是一款面向 iPhone（iOS 18 及以上）的个人物品记录与日均成本管理工具。拍照在本机自动抠图成贴纸，自动计算每件物品每天花多少，记录使用中、已退役与已售出全过程，不登录也能完整使用。',
-      en: 'Yado Items is a personal belongings and cost-per-day tracker for iPhone (iOS 18+). Turn item photos into clean stickers on device, track daily cost, follow items from purchase to retirement or resale, and use every feature without signing in.',
+      zh: '芽豆有物是一款面向 iPhone（iOS 18 及以上）的个人物品记录与日均成本管理工具。拍照在本机自动抠图成贴纸，自动计算每件物品每天花多少，记录使用中、已退役与已售出全过程，不用登录账号就能用。',
+      en: 'Yado Items is a personal belongings and cost-per-day tracker for iPhone (iOS 18+). Turn item photos into clean stickers on device, track daily cost, follow items from purchase to retirement or resale, and do it all without signing in.',
     },
     features: {
       zh: [
         ['先记下，以后再补', '拍照、选表情或内置图标就能快速记录物品，价格和日期可以之后补齐；照片只在手机上抠图，不上传服务器。'],
         ['自动算出每天花多少', '购入价除以持有天数，就是每天的使用成本；已售出物品先扣掉售价再算，自动汇总持有购入总值。'],
         ['完整生命周期与时间轴', '每件物品可标记使用中、已退役或已售出，按购入日期排成时间轴，保修到期前本地通知提醒。'],
-        ['本机优先与可选同步', '不登录即可完整使用与导出全部备份；登录芽豆账号后仅同步文字记录，物品照片始终留在手机上。'],
+        ['本机优先与可选同步', '不登录也能记录物品、导出全部备份；登录芽豆账号后仅同步文字记录，物品照片始终留在手机上。'],
       ],
       en: [
         ['Add now, fill in later', 'Capture an item with a photo, emoji, or built-in icon and add prices or dates anytime. Subject cutout runs on device—photos never leave your iPhone.'],
         ['Automatic cost per day', 'Divides purchase price by days owned (subtracting sale price for sold items) and totals the value of everything you still hold.'],
         ['Lifecycle, timeline & warranty alerts', 'Track in-use, retired, and sold items along a purchase timeline with local iOS warranty expiration reminders.'],
-        ['Local-first with optional sync', 'Use every feature offline and export full backups anytime. Optional Yado account sync transfers text records only—photos stay on your device.'],
+        ['Local-first with optional sync', 'Record items offline without an account and export full backups anytime. Optional Yado account sync transfers text records only—photos stay on your device.'],
       ],
     },
     faqs: {
       zh: [
         ['物品照片会上传到服务器吗？', '不会。照片的抠图、取景和识别都在你的 iPhone 本地完成；即使登录账号开启云同步，也只同步物品名称、价格、日期、状态和分类等文字信息，照片不上传。'],
         ['不登录可以用吗？', '可以。记录物品、统计、时间轴、成就皮肤、保修提醒与导出备份都不需要登录，没有广告或第三方追踪 SDK。'],
+        ['芽豆有物收费吗？', '免费版最多记 10 件物品，已售出的不算。完整版是一次性的 App 内购买，不是订阅：物品不限件数，再加「持有周期」和「回收分析」两项统计。不管买没买，已经记下的物品永远能看、改、删和导出，同步、保修提醒、成就和皮肤也不收费。'],
         ['如何备份或删除数据？', '可在「我的」随时导出完整备份文件。注销账号可在 App 的「设置」中直接操作，云端数据会一并删除；芽豆系列共用一个账号，注销后芽豆账本里的云端数据和 AI 点数也会删除。如有需要也可发邮件联系我们处理。'],
       ],
       en: [
         ['Are my item photos uploaded to a server?', 'No. Photo cutout, framing, and recognition run strictly on your iPhone. Even if you sign in for sync, only text fields (names, prices, dates, statuses, categories) sync—photos are never uploaded.'],
         ['Do I need an account to use Yado Items?', 'No. Every feature works without signing in, with no ads and no third-party analytics or tracking SDKs.'],
+        ['Is Yado Items free?', 'It is free for up to 10 items; sold items do not count. The Full Version is a one-time in-app purchase, not a subscription. It removes the limit and adds two statistics: Holding period and Recovery analysis. Whether or not you buy it, you can always view, edit, delete, and export what you have added, and syncing, warranty reminders, achievements, and skins stay free.'],
         ['How do backups and data deletion work?', 'You can export a full backup file anytime from Profile. You can delete your account and its cloud data directly in App Settings. All Yado apps share one account, so your cloud data and AI points in Yado Asset are deleted too. You can also contact us by email for assistance.'],
       ],
     },

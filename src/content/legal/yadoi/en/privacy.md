@@ -117,7 +117,7 @@ The App doesn't ask you for sensitive personal information. Note that notes you 
 
 We provide your information to third parties only in the cases below. See the [Third-Party Sharing List](/legal/yadoi/sharing/) for each recipient, what it receives and why.
 
-- **Apple**: when you use Sign in with Apple, Apple verifies your identity and provides the information you agree to share to our sign-in service.
+- **Apple**: when you use Sign in with Apple, Apple verifies your identity and provides the information you agree to share to our sign-in service. When you view prices, buy or restore the Full Version, Apple handles your payment details and purchase records directly; we never receive your payment details or Apple Account.
 - Other than this, the App does not provide your personal information to any third party.
 
 **If we add a new recipient, we will update the list and ask for your permission again before you next use the related feature.**

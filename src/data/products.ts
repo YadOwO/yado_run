@@ -666,7 +666,7 @@ export const PRODUCTS: Product[] = [
       },
       description: {
         en: 'Yado Items is an iPhone personal inventory and cost-per-day tracker (iOS 18+). Catalog what you own with on-device photo cutout stickers, track cost per day, lifecycle statuses (in use, retired, sold), purchase timelines, and warranty reminders without signing in.',
-        zh: '芽豆有物（Yado Items）是一款面向 iPhone（iOS 18+）的个人物品管理与日均成本计算 App。拍张照在本机自动抠图成贴纸，自动计算每件物品每天花多少，记录使用中、已退役、已售出全生命周期，并提供时间轴与保修到期提醒；不登录也能完整使用。',
+        zh: '芽豆有物（Yado Items）是一款面向 iPhone（iOS 18+）的个人物品管理与日均成本计算 App。拍张照在本机自动抠图成贴纸，自动计算每件物品每天花多少，记录使用中、已退役、已售出全生命周期，并提供时间轴与保修到期提醒；不用登录账号就能用。',
       },
       category: 'LifestyleApplication',
       alternateNames: ['Yado Items', 'yado Items', '芽豆有物', 'yadoI'],
@@ -685,7 +685,7 @@ export const PRODUCTS: Product[] = [
           '自动计算每天花多少（买价除以持有天数；已售出先扣掉卖出价），并统计购入总额与在用件数',
           '完整物品生命周期：使用中、已退役、已售出三种状态，按购入日期生成时间轴',
           '保修到期提醒：填写保修截止日期后由 iOS 本地通知提前提醒',
-          '成就盲盒与皮肤展台；不登录即可完整使用，可选登录同步文字信息，支持本地完整备份导出',
+          '成就盲盒与皮肤展台；不用登录账号就能用，可选登录同步文字信息，支持本地完整备份导出',
         ],
       },
       syncBoundary: {
