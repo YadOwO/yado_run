@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Third-Party Sharing List
-updated: 2026-12-18
+updated: 2026-12-23
 effective: 2026-11-09
 ---
 
@@ -22,14 +22,15 @@ AI bookkeeping needs a large language model to understand what you say and the i
 
 **Never sent:** your account ID, nickname, email, device identifier or IP address. Our server sends the information over an encrypted connection; the provider uses it to produce the result and processes it under its own terms and privacy policy.
 
-Which providers we use depends on the region of your App Store account when you signed in or signed up (or, when trying it without an account, its current region): **accounts in mainland China use only the providers in China; accounts in all other regions use OpenRouter (United States).** OpenRouter forwards each request to a host that runs the model. We only allow hosts that don't keep request content beyond processing it and don't use it to train models; these hosts may be in the United States or in other countries or regions.
+Which providers we use depends on the region of your App Store account when you signed in or signed up (or, when trying it without an account, its current region): **accounts in mainland China use only the providers in China: Alibaba Cloud Model Studio by default, and the DeepSeek Open Platform when a member chooses the DeepSeek model; accounts in all other regions use OpenRouter (United States), including when the DeepSeek model is chosen.** OpenRouter forwards each request to a host that runs the model. We only allow hosts that don't keep request content beyond processing it and don't use it to train models; these hosts may be in the United States or in other countries or regions.
 
 | Provider | Operated by | Location | Used for users in | Website |
 | --- | --- | --- | --- | --- |
 | Alibaba Cloud Model Studio (Bailian) | Alibaba Cloud Computing Co., Ltd. | China | Mainland China | [aliyun.com](https://www.aliyun.com) |
+| DeepSeek Open Platform | Hangzhou DeepSeek Artificial Intelligence Basic Technology Research Co., Ltd. | China | Mainland China (only when a member chooses the DeepSeek model) | [deepseek.com](https://www.deepseek.com) |
 | OpenRouter | OpenRouter, Inc. | United States | Outside mainland China | [openrouter.ai](https://openrouter.ai) |
 
-In mainland China, AI services are powered by Qwen (Algorithm Filing No.: **网信算备330110507206401230035号**).
+In mainland China, AI services are powered by Qwen (Algorithm Filing No.: **网信算备330110507206401230035号**), or by DeepSeek when a member chooses the DeepSeek model (Algorithm Filing No.: **网信算备110108970550101240011号**).
 
 ### Subscription icon lookup
 
