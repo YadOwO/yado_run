@@ -80,7 +80,7 @@ When you send feedback in the App, we receive your message plus the App version,
 
 You can attach images to your feedback (up to 4 per message). We only receive the ones you pick. They are compressed on your device before upload, which also removes extra information such as where a photo was taken. Images are stored in our database with no public link; only you and we can view them, and we use them only to look into the problem you reported. **Screenshots may show balances or transactions, so please cover anything you don't want us to see before sending.**
 
-If you turn on "Attach recent diagnostics" when sending (off by default, chosen for each message), the message also includes up to 5 recent crash, hang or disk-write reports recorded on your device: call stacks, OS version and App version, **with no ledger data**. iOS provides these reports and they stay on your device until you turn this on and send them with your feedback.
+If your device has diagnostic reports that haven't been sent yet, an "Attach recent diagnostics" switch appears when you send feedback. **It is on by default, and you can turn it off at any time; if it is off, we don't receive them.** When it is on, the message also includes up to 5 recent crash, hang or disk-write reports recorded on your device: call stacks, OS version and App version, **with no ledger data**. iOS provides these reports and they stay on your device unless you send feedback with this switch on. The same report is not sent twice.
 
 ### Yado Items item value (requires an account, off by default)
 
