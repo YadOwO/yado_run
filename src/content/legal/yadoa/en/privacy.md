@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Privacy Policy
-updated: 2026-12-23
+updated: 2026-12-24
 effective: 2026-11-17
 ---
 
@@ -77,6 +77,8 @@ You can also become a member (an auto-renewable subscription). As with points, A
 ### Feedback
 
 When you send feedback in the App, we receive your message plus the App version, OS version, device model and App language, so we can find the problem and reply.
+
+You can attach images to your feedback (up to 4 per message). We only receive the ones you pick. They are compressed on your device before upload, which also removes extra information such as where a photo was taken. Images are stored in our database with no public link; only you and we can view them, and we use them only to look into the problem you reported. **Screenshots may show balances or transactions, so please cover anything you don't want us to see before sending.**
 
 If you turn on "Attach recent diagnostics" when sending (off by default, chosen for each message), the message also includes up to 5 recent crash, hang or disk-write reports recorded on your device: call stacks, OS version and App version, **with no ledger data**. iOS provides these reports and they stay on your device until you turn this on and send them with your feedback.
 
@@ -215,7 +217,7 @@ If you are outside China, data protection laws in China may differ from those wh
 | Content checks on nicknames and photos (mainland China accounts only) | 180 days; deleted with your account |
 | AI points, check-ins, Logging Gifts, purchases and membership | Until you delete your account |
 | Free trial records without an account (random device identifier, tries used) | Not linked to any account; kept until the free trial is discontinued, to prevent repeat trials |
-| Feedback | Until you delete your account |
+| Feedback | Text: until you delete your account. Images: 180 days, or until you delete your account if sooner |
 | Data Linking authorization record (when you last granted and revoked it) | Until you delete your account; after you revoke, only these two times are kept |
 | Server logs | 6 months |
 
@@ -237,7 +239,7 @@ No system is perfectly secure, and **Sync data is not currently end-to-end encry
 - **Correct**: edit entries, accounts, nickname and profile photo directly in the App.
 - **Delete**: delete any entry, or erase device data or cloud data in Settings. After erasing device data, the App keeps an undo copy on the device for 7 days, then deletes it automatically.
 - **Withdraw consent**: turn off Sync, stop using AI bookkeeping, or revoke permissions in iOS Settings, at any time. This doesn't affect processing done before.
-- **Delete your account**: in the App's Settings. We then delete, or anonymize, your account information (including nickname and profile photo), sync data, AI points, check-ins and Logging Gifts, feedback, Data Linking authorization record and content check records. **This cannot be undone, so export anything you want to keep first.** The ledger on your device is not affected unless you choose to erase it too.
+- **Delete your account**: in the App's Settings. We then delete, or anonymize, your account information (including nickname and profile photo), sync data, AI points, check-ins and Logging Gifts, feedback (including images), Data Linking authorization record and content check records. **This cannot be undone, so export anything you want to keep first.** The ledger on your device is not affected unless you choose to erase it too.
 - **Ask and complain**: contact us for an explanation of this policy or how we handle your data.
 
 For anything you can't do in the App, contact us using the details below. We will respond within **15 business days** after verifying your identity.
@@ -248,7 +250,7 @@ For anything you can't do in the App, contact us using the details below. We wil
 
 ## 8. Additional information for users in the United States
 
-- **Categories of personal information** we collect are described in section 1: identifiers (account ID, device identifier, IP address), personal information you provide (name, email, username), financial information (your ledger, if you use Sync or AI, and the item purchase-price totals and item counts from Yado Items, if you turn on Data Linking), photos you send to the AI and your profile photo, feedback content, device information and diagnostic reports you choose to attach.
+- **Categories of personal information** we collect are described in section 1: identifiers (account ID, device identifier, IP address), personal information you provide (name, email, username), financial information (your ledger, if you use Sync or AI, and the item purchase-price totals and item counts from Yado Items, if you turn on Data Linking), photos you send to the AI and your profile photo, feedback content (including images you attach), device information and diagnostic reports you choose to attach.
 - **We do not sell or "share" personal information** for cross-context behavioral advertising, and we have not done so in the past 12 months. We do not use sensitive personal information to infer characteristics about you.
 - **Your rights**: depending on your state, you may have the right to know, access, correct and delete your personal information, and to obtain a portable copy. You can exercise most of these in the App, or by emailing us. You may use an authorized agent; we may ask you to verify your identity. **We will not discriminate against you for exercising your rights.**
 - **Do Not Track**: the App does not track you across third-party websites or apps, so Do Not Track signals don't change how it works.

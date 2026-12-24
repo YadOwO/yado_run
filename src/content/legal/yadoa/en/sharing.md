@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Third-Party Sharing List
-updated: 2026-12-23
+updated: 2026-12-24
 effective: 2026-11-09
 ---
 
@@ -63,8 +63,8 @@ Which set of servers you use depends on the region of your App Store account whe
 
 | Service provider | Operated by | Purpose | Information | Location |
 | --- | --- | --- | --- | --- |
-| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: runs our servers, database and sign-in service, and holds daily backups | Account information, Sync data, AI point and membership records, feedback, Data Linking authorization records, content check records for nicknames and profile photos, server logs | Guangzhou, Guangdong, China |
-| Tencent Cloud (servers) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: runs our servers, database and sign-in service | Account information, Sync data, AI point and membership records, feedback, Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
+| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: runs our servers, database and sign-in service, and holds daily backups | Account information, Sync data, AI point and membership records, feedback (including images), Data Linking authorization records, content check records for nicknames and profile photos, server logs | Guangzhou, Guangdong, China |
+| Tencent Cloud (servers) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: runs our servers, database and sign-in service | Account information, Sync data, AI point and membership records, feedback (including images), Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
 | Alibaba Cloud DirectMail | Alibaba Cloud Computing Co., Ltd. | All regions: sends verification-code emails for signing in, signing up and resetting your password | Your email address, the verification code | China |
 | Alibaba Cloud Object Storage (profile photos) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: stores the profile photo you set | Profile photo | Guangzhou, Guangdong, China |
 | Tencent Cloud Object Storage (profile photos) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: stores the profile photo you set | Profile photo | California (Silicon Valley), United States |
