@@ -37,6 +37,10 @@ OpenRouter forwards each request to a host that runs the model. We only allow ho
 
 In mainland China, AI services are powered by Qwen (Algorithm Filing No.: **网信算备330110507206401230035号**), or by DeepSeek when a member chooses the DeepSeek model (Algorithm Filing No.: **网信算备110108970550101240011号**).
 
+### Help Improve AI
+
+If you turn on Help Improve AI, or agree to attach a sentence when you give a thumbs-down, **the sentences the AI got wrong** are kept on our servers. The AI providers above rewrite them as practice questions and have the model that made the mistake try again: Alibaba Cloud Model Studio for mainland China accounts (and DeepSeek Open Platform if that sentence was handled by DeepSeek), OpenRouter for all other regions. **What is sent does not include your account ID, images, balances or the last four digits of bank cards; account names you made up, card numbers and phone numbers have already been masked on your phone.** For what is kept, for how long, and how to withdraw, see section 1 of the [Privacy Policy](/legal/yadoa/privacy/).
+
 ### Subscription icon lookup
 
 When you're signed in and open the Subscriptions page, our server looks up icons for subscriptions not looked up yet. **Only the subscription name and the App Store region code are sent** (and when you tap "Wrong icon", only that subscription's name), with no amount, dates or account ID; nothing is sent in offline mode. The icon library only remembers names, not which user had them.
