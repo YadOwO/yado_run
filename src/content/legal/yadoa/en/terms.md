@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Terms of Use
-updated: 2026-12-14
+updated: 2026-12-24
 effective: 2026-12-08
 ---
 
@@ -39,7 +39,7 @@ You must not:
 
 ## 4. AI features
 
-1. AI bookkeeping relies on a third-party large language model (in mainland China, AI services are powered by Qwen, Algorithm Filing No.: **网信算备330110507206401230035号**). **AI results may be inaccurate or incomplete, for example with the wrong amount, date, category or account. Please check entries made with AI. You are responsible for the entries you save.**
+1. AI bookkeeping relies on a third-party large language model (in mainland China, AI services are powered by Qwen, Algorithm Filing No.: **网信算备330110507206401230035号**, or by DeepSeek when a member chooses the DeepSeek model, Algorithm Filing No.: **网信算备110108970550101240011号**). **AI results may be inaccurate or incomplete, for example with the wrong amount, date, category or account. Please check entries made with AI. You are responsible for the entries you save.**
 2. **AI replies and the App's statistics and charts only summarize the data you record. They are not financial, investment, tax or legal advice.**
 3. Only send content (including images) you have the right to use, and don't send other people's private information.
 4. The AI handles bookkeeping requests only. To keep the service stable, we limit how often it can be used.
@@ -62,6 +62,7 @@ You must not:
 5. The features included in membership are those described on the membership page in the App. When the membership ends or is canceled, member features stop working. Data you recorded as a member is not deleted, and records over the free version's limits are kept and can still be viewed, edited and deleted.
 6. Payments, renewals and refunds are handled by Apple, and refunds are requested from Apple under Apple's rules. If Apple refunds a period, the membership for that period ends immediately and we remove the unused points given for that period.
 7. We may change membership prices and what membership includes. Price changes apply only to memberships started afterwards; if we raise the price of an existing subscription, we will notify you in advance under Apple's rules and ask for your consent where required.
+8. We may give you membership days as a gift, for example for a holiday. **Gifted membership ends on its own and never renews or charges you.** It also comes with membership points, which expire as shown in the App. If you have an active subscription when you claim it, the gifted days are saved and start the next time you open the App after your subscription ends; your subscription keeps renewing as usual in the meantime. Gifted membership can't be transferred or exchanged for cash.
 
 ## 7. Your data and backups
 

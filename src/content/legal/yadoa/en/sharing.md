@@ -17,12 +17,17 @@ AI bookkeeping needs a large language model to understand what you say and the i
 
 - The text of what you said or typed, and images you send;
 - Your account list (name, type, balance, whether inactive) and category list;
+- The notes you use most often (such as merchant names, up to 40) with the category and account you use for each, not including amounts or dates;
 - The context of the conversation, including transactions, recurring rules and subscriptions the AI looked up to answer you;
 - The current time, time zone and App language.
 
 **Never sent:** your account ID, nickname, email, device identifier or IP address. Our server sends the information over an encrypted connection; the provider uses it to produce the result and processes it under its own terms and privacy policy.
 
-Which providers we use depends on the region of your App Store account when you signed in or signed up (or, when trying it without an account, its current region): **accounts in mainland China use only the providers in China: Alibaba Cloud Model Studio by default, and the DeepSeek Open Platform when a member chooses the DeepSeek model; accounts in all other regions use OpenRouter (United States), including when the DeepSeek model is chosen.** OpenRouter forwards each request to a host that runs the model. We only allow hosts that don't keep request content beyond processing it and don't use it to train models; these hosts may be in the United States or in other countries or regions.
+Which providers we use depends on the region of your App Store account when you signed in or signed up (or, when trying it without an account, its current region): **accounts in mainland China use only the providers in China: Alibaba Cloud Model Studio by default, and the DeepSeek Open Platform when a member chooses the DeepSeek model; accounts in all other regions use OpenRouter (United States), including when the DeepSeek model is chosen.**
+
+**Under its own terms, the DeepSeek Open Platform may use de-identified content and replies to train and improve its models.** If you don't want that, simply don't choose the DeepSeek model; the other models work as usual. If DeepSeek wasn't listed when you agreed to AI bookkeeping, we will ask you once more before you first choose it.
+
+OpenRouter forwards each request to a host that runs the model. We only allow hosts that don't keep request content beyond processing it and don't use it to train models; these hosts may be in the United States or in other countries or regions.
 
 | Provider | Operated by | Location | Used for users in | Website |
 | --- | --- | --- | --- | --- |
@@ -44,7 +49,7 @@ When you're signed in and open the Subscriptions page, our server looks up icons
 
 ### Importing bills from other apps
 
-When you import bills from WeChat, Alipay or other bookkeeping apps, the file is read and converted on your device. Only when the App doesn't recognize the format, or needs merchant names to pick categories, our server sends the following to the AI provider above (by your region, the same as AI bookkeeping): **at most the first 30 lines of the file as written, the values of a few category columns, merchant names that need a category with the item description from their first appearance, your category list, ledger currency and App language.** The whole bill and your account ID are not sent, and our server doesn't keep this content after processing.
+When you import bills from WeChat, Alipay or other bookkeeping apps, the file is read and converted on your device. Only when the App doesn't recognize the format, or needs merchant names to pick categories, our server sends the following to the AI provider above (always Alibaba Cloud Model Studio for accounts in mainland China, OpenRouter for all other regions): **at most the first 30 lines of the file as written, the values of a few category columns, merchant names that need a category with the item description from their first appearance, your category list, ledger currency and App language.** The whole bill and your account ID are not sent, and our server doesn't keep this content after processing.
 
 ## 2. Sign-in and system services
 
@@ -63,8 +68,8 @@ Which set of servers you use depends on the region of your App Store account whe
 
 | Service provider | Operated by | Purpose | Information | Location |
 | --- | --- | --- | --- | --- |
-| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: runs our servers, database and sign-in service, and holds daily backups | Account information, Sync data, AI point and membership records, feedback (including images), Data Linking authorization records, content check records for nicknames and profile photos, server logs | Guangzhou, Guangdong, China |
-| Tencent Cloud (servers) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: runs our servers, database and sign-in service | Account information, Sync data, AI point and membership records, feedback (including images), Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
+| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: runs our servers, database and sign-in service, and holds daily backups | Account information, Sync data, AI point and membership records, announcement records, feedback (including images), Data Linking authorization records, content check records for nicknames and profile photos, server logs | Guangzhou, Guangdong, China |
+| Tencent Cloud (servers) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: runs our servers, database and sign-in service | Account information, Sync data, AI point and membership records, announcement records, feedback (including images), Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
 | Alibaba Cloud DirectMail | Alibaba Cloud Computing Co., Ltd. | All regions: sends verification-code emails for signing in, signing up and resetting your password | Your email address, the verification code | China |
 | Alibaba Cloud Object Storage (profile photos) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: stores the profile photo you set | Profile photo | Guangzhou, Guangdong, China |
 | Tencent Cloud Object Storage (profile photos) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: stores the profile photo you set | Profile photo | California (Silicon Valley), United States |
