@@ -529,8 +529,8 @@ export const PRODUCTS: Product[] = [
             zh: '语音记账怎么用？我的录音会上传到芽豆的服务器吗？',
           },
           answer: {
-            en: 'Hold the microphone button and speak naturally—you can log, edit, delete, or query entries in one sentence, or type and attach receipt photos in Yado Assistant. Speech-to-text is handled by iOS on your device (or by Apple on older devices without on-device dictation); your audio recording is never sent to or stored by Yado servers. Only the recognized text or selected image and necessary ledger context are processed when you use AI entry, without your account ID.',
-            zh: '按住底部麦克风自然说话即可，支持一句话记多笔、改账、删账和查账；不方便说话时也可以在芽豆助手里打字或拍小票。语音转文字由 iOS 系统完成，录音不会发送到芽豆的服务器，我们也不保存录音。只有当你主动使用 AI 记账时，转好的文字或你选中的图片才会在不附带账号标识的情况下发给 AI 处理，处理完服务端不保留对话内容。',
+            en: 'Hold the microphone button and speak naturally—you can log, edit, delete, or query entries in one sentence, or type and attach receipt photos in Yado Assistant. Speech-to-text is handled by iOS on your device (or by Apple on older devices without on-device dictation); your audio recording is never sent to or stored by Yado servers. Only the recognized text or selected image and necessary ledger context are processed when you use AI entry, without your account ID, and nothing is kept afterwards unless you turn on “Help Improve AI” or attach a sentence to a thumbs-down (only what the AI got wrong, no account, deleted after 30 days).',
+            zh: '按住底部麦克风自然说话即可，支持一句话记多笔、改账、删账和查账；不方便说话时也可以在芽豆助手里打字或拍小票。语音转文字由 iOS 系统完成，录音不会发送到芽豆的服务器，我们也不保存录音。只有当你主动使用 AI 记账时，转好的文字或你选中的图片才会在不附带账号标识的情况下发给 AI 处理，处理完服务端不保留对话内容（只有你打开「帮忙改进 AI」或点踩时答应附上，才会留下 AI 记错的那一句，不带账号，30 天后删除）。',
           },
         },
         {
