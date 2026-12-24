@@ -57,6 +57,7 @@ You can speak, type or send a picture (from your photo library, the camera or th
 - The **text** of what you said or typed;
 - **Images** you send (e.g. receipts, bill screenshots), and the screenshot taken for Screenshot Bookkeeping in AI mode (in On device mode, the screenshot is read on your phone and never uploaded);
 - Your **account list** (name, type, balance, whether inactive) and **category list**, so the AI picks the right ones;
+- The **notes you use most often** (such as merchant names, up to 40) with the category and account you use for each, so the AI follows your habits. Amounts and dates are not included;
 - The context of the conversation, including **transactions**, **recurring rules** and **subscriptions** the AI looked up to answer you;
 - The current time, time zone and App language, so the AI understands phrases like "yesterday".
 
@@ -111,6 +112,15 @@ Only when the App doesn't recognize the file format, or needs merchant names to 
 
 **No account ID is sent, and the whole bill is never sent.** Our AI service doesn't keep this content after processing. This feature doesn't use AI points.
 
+### Announcements and gifts
+
+When you open the App, we may show an announcement: a new feature, an important notice, a holiday greeting, or a gift of points or membership. To get announcements, the App sends our server its version number and language, and never any ledger content. Videos and images in announcements are downloaded from our object storage.
+
+- **Without signing in**: you only receive announcements sent to everyone. We only count how many times each announcement was seen and tapped in total, not who saw it or on which device.
+- **When you're signed in**: we record under your account which announcements you saw, when you first saw them, which button you last tapped and when, and your App version at the time. If you claim a gift, we also record when you claimed it and the points and membership days you received. Some announcements go only to some users (for example, only to members), and we keep a list of the accounts they were sent to.
+
+We use these records **only to deliver gifts, prevent duplicate claims, and learn whether announcements are seen and useful**. They are not used for advertising or given to third parties, and are deleted with your account.
+
 ### Server logs
 
 To keep our services secure and reliable, troubleshoot problems and meet legal log-retention requirements, our servers record access logs: **IP address, time, the endpoint requested, the result and duration**, and for some services your account ID and device identifier. **Logs do not contain your ledger, chat text or images.**
@@ -155,7 +165,7 @@ If we add ads in the future (for example, a launch-screen ad), we will first upd
 
 We provide your information to third parties only in the cases below. See the [Third-Party Sharing List](/legal/yadoa/sharing/) for each recipient's name, what they receive and why.
 
-- **AI bookkeeping**: when you use AI bookkeeping, our server sends the related content to large language model providers so they can understand your request and produce entries: accounts in mainland China use Alibaba Cloud Model Studio (Bailian, in China; powered by Qwen, Algorithm Filing No.: **网信算备330110507206401230035号**), or the DeepSeek Open Platform when a member chooses the DeepSeek model (in China; powered by DeepSeek, Algorithm Filing No.: **网信算备110108970550101240011号**); **accounts in all other regions use OpenRouter (United States), which forwards the request to a host that runs the model; these hosts may be in the United States or in other countries or regions.** **Your account ID is never included. We will ask for your explicit permission before you first use AI bookkeeping.** Providers process the data under their own privacy policies and terms.
+- **AI bookkeeping**: when you use AI bookkeeping, our server sends the related content to large language model providers so they can understand your request and produce entries: accounts in mainland China use Alibaba Cloud Model Studio (Bailian, in China; powered by Qwen, Algorithm Filing No.: **网信算备330110507206401230035号**), or the DeepSeek Open Platform when a member chooses the DeepSeek model (in China; powered by DeepSeek, Algorithm Filing No.: **网信算备110108970550101240011号**); **accounts in all other regions use OpenRouter (United States), which forwards the request to a host that runs the model; these hosts may be in the United States or in other countries or regions.** **Your account ID is never included. We will ask for your explicit permission before you first use AI bookkeeping.** Providers process the data under their own privacy policies and terms. **For accounts in mainland China, DeepSeek may use de-identified content and replies to train and improve its models.** If you don't want that, simply don't choose the DeepSeek model; the other models work as usual.
 - **Subscription icons**: when you're signed in and open the Subscriptions page, our server uses the subscription **name** and the App Store region code to look up an icon; if there's no match, it searches the Apple App Store and, if needed, asks the same AI provider used for AI bookkeeping to identify the service name. No amounts, dates or other fields, and no account ID, are sent.
 - **Bill import**: when you import bills from another app and the App doesn't recognize the format or needs merchant names to pick categories, our server sends at most the first 30 lines of the file, category names and merchant names to the same AI provider used for AI bookkeeping, to work out what each column means and match your categories. The whole bill and your account ID are not sent.
 - **Apple**: Apple verifies your identity when you use Sign in with Apple, and on devices without on-device recognition, iOS sends speech to Apple for recognition. iOS handles this directly; we are not involved.
@@ -217,6 +227,7 @@ If you are outside China, data protection laws in China may differ from those wh
 | Content checks on nicknames and photos (mainland China accounts only) | 180 days; deleted with your account |
 | AI points, check-ins, Logging Gifts, purchases and membership | Until you delete your account |
 | Free trial records without an account (random device identifier, tries used) | Not linked to any account; kept until the free trial is discontinued, to prevent repeat trials |
+| Announcement records (accounts an announcement was sent to, when it was seen, what was tapped, gifts claimed) | Until you delete your account; without an account there are only total counts, not linked to anyone |
 | Feedback | Text: until you delete your account. Images: 180 days, or until you delete your account if sooner |
 | Data Linking authorization record (when you last granted and revoked it) | Until you delete your account; after you revoke, only these two times are kept |
 | Server logs | 6 months |
@@ -239,7 +250,7 @@ No system is perfectly secure, and **Sync data is not currently end-to-end encry
 - **Correct**: edit entries, accounts, nickname and profile photo directly in the App.
 - **Delete**: delete any entry, or erase device data or cloud data in Settings. After erasing device data, the App keeps an undo copy on the device for 7 days, then deletes it automatically.
 - **Withdraw consent**: turn off Sync, stop using AI bookkeeping, or revoke permissions in iOS Settings, at any time. This doesn't affect processing done before.
-- **Delete your account**: in the App's Settings. We then delete, or anonymize, your account information (including nickname and profile photo), sync data, AI points, check-ins and Logging Gifts, feedback (including images), Data Linking authorization record and content check records. **This cannot be undone, so export anything you want to keep first.** The ledger on your device is not affected unless you choose to erase it too.
+- **Delete your account**: in the App's Settings. We then delete, or anonymize, your account information (including nickname and profile photo), sync data, AI points, check-ins and Logging Gifts, announcement records, feedback (including images), Data Linking authorization record and content check records. **This cannot be undone, so export anything you want to keep first.** The ledger on your device is not affected unless you choose to erase it too.
 - **Ask and complain**: contact us for an explanation of this policy or how we handle your data.
 
 For anything you can't do in the App, contact us using the details below. We will respond within **15 business days** after verifying your identity.
@@ -250,7 +261,7 @@ For anything you can't do in the App, contact us using the details below. We wil
 
 ## 8. Additional information for users in the United States
 
-- **Categories of personal information** we collect are described in section 1: identifiers (account ID, device identifier, IP address), personal information you provide (name, email, username), financial information (your ledger, if you use Sync or AI, and the item purchase-price totals and item counts from Yado Items, if you turn on Data Linking), photos you send to the AI and your profile photo, feedback content (including images you attach), device information and diagnostic reports you choose to attach.
+- **Categories of personal information** we collect are described in section 1: identifiers (account ID, device identifier, IP address), personal information you provide (name, email, username), financial information (your ledger, if you use Sync or AI, and the item purchase-price totals and item counts from Yado Items, if you turn on Data Linking), photos you send to the AI and your profile photo, your interactions with announcements in the App (which ones you saw and which button you tapped), feedback content (including images you attach), device information and diagnostic reports you choose to attach.
 - **We do not sell or "share" personal information** for cross-context behavioral advertising, and we have not done so in the past 12 months. We do not use sensitive personal information to infer characteristics about you.
 - **Your rights**: depending on your state, you may have the right to know, access, correct and delete your personal information, and to obtain a portable copy. You can exercise most of these in the App, or by emailing us. You may use an authorized agent; we may ask you to verify your identity. **We will not discriminate against you for exercising your rights.**
 - **Do Not Track**: the App does not track you across third-party websites or apps, so Do Not Track signals don't change how it works.
