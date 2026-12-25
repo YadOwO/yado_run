@@ -17,7 +17,7 @@ AI bookkeeping needs a large language model to understand what you say and the i
 
 - The text of what you said or typed, and images you send;
 - Your account list (name, type, balance, whether inactive) and category list;
-- The notes you use most often (such as merchant names, up to 40) with the category and account you use for each, not including amounts or dates;
+- The habits the App remembers for you: merchant names you have corrected or chosen a category or account for (up to 40), payment methods (up to 20, only when you send images), and the category and account for each, not including amounts or dates;
 - The context of the conversation, including transactions, recurring rules and subscriptions the AI looked up to answer you;
 - The current time, time zone and App language.
 

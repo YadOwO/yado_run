@@ -57,7 +57,7 @@ You can speak, type or send a picture (from your photo library, the camera or th
 - The **text** of what you said or typed;
 - **Images** you send (e.g. receipts, bill screenshots), and the screenshot taken for Screenshot Bookkeeping in AI mode (in On device mode, the screenshot is read on your phone and never uploaded);
 - Your **account list** (name, type, balance, whether inactive) and **category list**, so the AI picks the right ones;
-- The **notes you use most often** (such as merchant names, up to 40) with the category and account you use for each, so the AI follows your habits. Amounts and dates are not included;
+- The **habits the App remembers for you**: merchant names you have corrected or chosen a category or account for (up to 40), payment methods (such as “Chase (9999)”, up to 20, only when you send images), and the category and account for each, so the AI follows your habits. Amounts and dates are not included. You can view, delete or turn them off in the App under Settings › Remembered Habits;
 - The context of the conversation, including **transactions**, **recurring rules** and **subscriptions** the AI looked up to answer you;
 - The current time, time zone and App language, so the AI understands phrases like "yesterday".
 
