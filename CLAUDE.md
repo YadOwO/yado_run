@@ -14,7 +14,9 @@ Node version is pinned in `.node-version` (26) and managed with fnm; pnpm is ins
 
 No test runner is configured. `astro check` is not set up: @astrojs/check 0.9 crashes with Astro 7 (and does not support TypeScript 7).
 
-**Deployment:** Vercel's Git integration deploys every push to `main` to production (other branches get preview deploys). There is no GitHub Actions deploy workflow and no tags are needed (`vercel.json` declares the Astro framework and `trailingSlash: true`, which 308-redirects `/about` to `/about/`; paths with a file extension are left alone).
+**Deployment:** Pushing to `main` deploys two identical full-site targets from the same source:
+- **Global (`https://my.yado1225.top`)**: Vercel's Git integration deploys every push to `main` (other branches get preview deploys; `vercel.json` declares the Astro framework and `trailingSlash: true`, which 308-redirects `/about` to `/about/`).
+- **China mainland (`https://my.yadoapp.top`, Guangzhou SWAS `8.134.128.170`)**: `.github/workflows/deploy-cn.yml` builds with `pnpm run build:cn` (`PUBLIC_SITE_URL=https://my.yadoapp.top`, `ASTRO_OUT_DIR=dist-cn`), pre-compresses text assets, and atomically publishes via SSH forced command (`deploy/scripts/deploy-yado-run-cn.sh`). When built for `my.yadoapp.top`, `src/data/icp.ts` appends the App ICP filings to `Credits.astro` and `LegalView.astro`, `src/pages/robots.txt.ts` rewrites the sitemap URL, and `deploy/nginx/my.yadoapp.top.conf` preserves 301 redirects for legacy `/yadoa/` / `/en/` paths.
 
 **IndexNow:** after each successful production deployment, the GitHub Action `.github/workflows/indexnow.yml` runs `scripts/ping-indexnow.mjs`, which pushes every URL in the live sitemap to IndexNow (Bing, also used by ChatGPT search). It is triggered by the `deployment_status` event Vercel sends, and only runs for environment `Production` with state `success` (preview deploys are skipped). To run it by hand: `node scripts/ping-indexnow.mjs` locally, or "Run workflow" on the IndexNow action in GitHub. The script checks that the live key file (`public/<key>.txt`) matches before pushing; don't remove that file.
 

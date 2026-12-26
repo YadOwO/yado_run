@@ -9,8 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:cn": "astro build && node scripts/build-cn-legal.mjs",
-    "deploy:cn": "node scripts/deploy-cn-legal.mjs",
+    "build:cn": "PUBLIC_SITE_URL=https://my.yadoapp.top ASTRO_OUT_DIR=dist-cn astro build",
     "preview": "astro preview"
   },
   "dependencies": {

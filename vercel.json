@@ -1,5 +1,55 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/zh/works/yadoa/screenshot",
+      "destination": "https://my.yadoapp.top/zh/works/yadoa/screenshot/",
+      "statusCode": 307,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "CN"
+        }
+      ]
+    },
+    {
+      "source": "/zh/works/yadoa/screenshot/",
+      "destination": "https://my.yadoapp.top/zh/works/yadoa/screenshot/",
+      "statusCode": 307,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "CN"
+        }
+      ]
+    },
+    {
+      "source": "/works/yadoa/screenshot",
+      "destination": "https://my.yadoapp.top/works/yadoa/screenshot/",
+      "statusCode": 307,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "CN"
+        }
+      ]
+    },
+    {
+      "source": "/works/yadoa/screenshot/",
+      "destination": "https://my.yadoapp.top/works/yadoa/screenshot/",
+      "statusCode": 307,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "CN"
+        }
+      ]
+    }
+  ]
 }

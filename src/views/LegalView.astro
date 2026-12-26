@@ -6,8 +6,9 @@
  * 它主要从 App 内的浏览器打开，要像系统页面一样朴素、好读，跟随系统的浅色和深色外观。
  */
 import { render } from 'astro:content';
+import { APP_ICP_RECORDS, ICP_URL, icpForApp, isCnSite } from '@/data/icp';
 import { LEGAL_DOCS, legalEntries, legalPath, type LegalEntry, type LegalRef } from '@/data/legal';
-import { href, htmlLang, otherLang, strings } from '@/i18n';
+import { contact, href, htmlLang, otherLang, strings } from '@/i18n';
 
 interface Props {
   entry: LegalEntry;
@@ -23,6 +24,8 @@ const { data } = entry;
 const docs = new Set((await legalEntries(lang)).filter(({ ref: other }) => other.app === app).map(({ ref: other }) => other.doc));
 
 const site = Astro.site ?? new URL('https://my.yado1225.top');
+const showIcp = isCnSite(Astro.site);
+const appIcp = icpForApp(app);
 const path = legalPath(app, doc);
 const alt = otherLang(lang);
 const pageTitle = lang === 'en' ? `${data.title} — ${data.app}` : `${data.app}${data.title}`;
@@ -77,6 +80,29 @@ const formatDate = (value: Date | string) =>
     <article>
       <Content />
     </article>
+
+    {
+      showIcp && (
+        <footer class="site-footer">
+          <span>
+            {data.app} · <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </span>
+          <span class="beian-list">
+            {appIcp ? (
+              <a href={ICP_URL} target="_blank" rel="noopener noreferrer">
+                {appIcp.icp}
+              </a>
+            ) : (
+              APP_ICP_RECORDS.map((item) => (
+                <a href={ICP_URL} target="_blank" rel="noopener noreferrer">
+                  {item.icp}
+                </a>
+              ))
+            )}
+          </span>
+        </footer>
+      )
+    }
   </body>
 </html>
 
@@ -231,5 +257,34 @@ const formatDate = (value: Date | string) =>
   article th {
     background: var(--raise);
     font-weight: 600;
+  }
+
+  footer.site-footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+
+  footer.site-footer a {
+    color: var(--ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  footer.site-footer a:hover {
+    color: var(--ink);
+  }
+
+  footer.site-footer .beian-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
   }
 </style>
