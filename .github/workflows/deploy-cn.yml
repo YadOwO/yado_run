@@ -1,0 +1,126 @@
+name: 部署官网到广州服务器（my.yadoapp.top）
+
+# 合并到 main 时自动构建并同步到广州轻量服务器（8.134.128.170），与 Vercel（my.yado1225.top）保持同源。
+# 也支持在 Actions 页面手动触发重新部署。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 同一时刻只允许一个部署运行；不取消进行中的部署，避免留下半完成状态
+concurrency:
+  group: deploy-yado-run-cn
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 准备 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 构建广州镜像站（my.yadoapp.top）
+        run: pnpm run build:cn
+
+      - name: 产物自检
+        run: |
+          for f in index.html zh/index.html 404.html robots.txt sitemap.xml api/series.json zh/works/yadoa/index.html zh/legal/yadoa/privacy/index.html; do
+            if [ ! -f "dist-cn/$f" ]; then
+              echo "::error::缺少构建产物 dist-cn/$f"
+              exit 1
+            fi
+          done
+          grep -q "https://my.yadoapp.top/sitemap.xml" dist-cn/robots.txt
+          grep -q "my.yadoapp.top" dist-cn/api/series.json
+          grep -q "湘ICP备2026061638号-1A" dist-cn/zh/index.html
+          grep -q "湘ICP备2026061638号-1A" dist-cn/zh/legal/yadoa/privacy/index.html
+          echo "构建产物自检通过"
+
+      # nginx 开了 gzip_static，预压缩文本资源以加速国内访问；-n 去掉时间戳保持确定性
+      - name: 预压缩文本资源
+        run: find dist-cn -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.svg' -o -name '*.json' -o -name '*.xml' -o -name '*.txt' -o -name '*.md' \) -exec gzip -k -9 -n {} +
+
+      # 服务器上那把公钥在 authorized_keys 里被 forced command 限制为
+      # 只能执行 /opt/yado/scripts/deploy-yado-run-cn.sh，这里传什么命令都会被忽略，写 deploy 仅作占位。
+      - name: 发布到广州服务器
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.CN_DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: 8.134.128.170
+          DEPLOY_HOST_KEY: 8.134.128.170 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAw0iRsdfEUmWuZ14VZyIIQOLdBTSSCsN7qxopwm+d2s
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "$DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
+          tar -czf - -C dist-cn . | ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o ConnectTimeout=15 "yado@$DEPLOY_HOST" deploy
+
+      - name: 线上验证
+        run: |
+          curl -fsS --max-time 20 https://my.yadoapp.top/ | grep -q "my.yadoapp.top"
+          curl -fsS --max-time 20 https://my.yadoapp.top/zh/ | grep -q "湘ICP备2026061638号-1A"
+          curl -fsS --max-time 20 https://my.yadoapp.top/api/series.json | grep -q "my.yadoapp.top"
+          curl -fsS --max-time 20 https://my.yadoapp.top/zh/legal/yadoa/privacy/ | grep -q "湘ICP备2026061638号-1A"
+          curl -fsS --max-time 20 https://my.yadoapp.top/robots.txt | grep -q "https://my.yadoapp.top/sitemap.xml"
+          loc="$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 15 https://my.yadoapp.top/yadoa/)"
+          echo "旧入口 /yadoa/ 响应：$loc"
+          echo "$loc" | grep -q "^301 https://my.yadoapp.top/zh/works/yadoa/$"
+          echo "线上验证全部通过"
+
+      - name: Bark 通知部署结果
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          BARK_DEVICE_KEY: ${{ secrets.BARK_DEVICE_KEY }}
+          DEPLOY_STATUS: ${{ job.status }}
+        run: |
+          if [ -z "$BARK_DEVICE_KEY" ]; then
+            echo "::warning::未配置 BARK_DEVICE_KEY，跳过 Bark 部署通知。"
+            exit 0
+          fi
+
+          if [ "$DEPLOY_STATUS" = "success" ]; then
+            TITLE="✅ yado_run 广州镜像部署成功"
+            DETAIL="https://my.yadoapp.top 已同步最新完整版官网并通过验证。"
+          else
+            TITLE="❌ yado_run 广州镜像部署失败"
+            DETAIL="构建、发布或验证失败，请查看部署日志。"
+          fi
+
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/attempts/${GITHUB_RUN_ATTEMPT}"
+          BODY="$(printf '%s\n分支：%s\n提交：%s\n执行者：%s' "$DETAIL" "$GITHUB_REF_NAME" "${GITHUB_SHA:0:7}" "$GITHUB_ACTOR")"
+          PAYLOAD="$(jq -n \
+            --arg device_key "$BARK_DEVICE_KEY" \
+            --arg title "$TITLE" \
+            --arg body "$BODY" \
+            --arg url "$RUN_URL" \
+            '{device_key: $device_key, title: $title, body: $body, group: "yado_run 部署", url: $url}')"
+
+          RESPONSE="$(curl --fail --silent --show-error \
+            --connect-timeout 5 --max-time 15 \
+            --header 'Content-Type: application/json' \
+            --data-binary "$PAYLOAD" \
+            https://api.day.app/push)"
+          if ! printf '%s' "$RESPONSE" | jq -e '.code == 200' > /dev/null; then
+            echo "::warning::Bark 未确认通知发送成功。"
+            exit 1
+          fi
+          echo "已将部署结果发送到 Bark。"

@@ -1,10 +1,21 @@
-# Yado / 芽豆系列 (my.yado1225.top)
+/**
+ * 构建时按当前站点域名（Astro.site）生成 robots.txt，
+ * 避免在国际站（my.yado1225.top）与广州站（my.yadoapp.top）之间出现域名串台。
+ */
+import type { APIRoute } from 'astro';
+import { DEFAULT_SITE } from '@/data/seo';
+
+export const GET: APIRoute = ({ site }) => {
+  const base = site ?? DEFAULT_SITE;
+  const origin = base.origin;
+
+  const body = `# Yado / 芽豆系列 (${base.host})
 # AI & Machine-Readable Resources:
-#   https://my.yado1225.top/llms.txt
-#   https://my.yado1225.top/llms-full.txt
-#   https://my.yado1225.top/rss.xml
-#   https://my.yado1225.top/zh/rss.xml
-#   https://my.yado1225.top/api/series.json
+#   ${origin}/llms.txt
+#   ${origin}/llms-full.txt
+#   ${origin}/rss.xml
+#   ${origin}/zh/rss.xml
+#   ${origin}/api/series.json
 # Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: *
@@ -71,4 +82,8 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://my.yado1225.top/sitemap.xml
+Sitemap: ${origin}/sitemap.xml
+`;
+
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};
