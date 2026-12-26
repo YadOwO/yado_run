@@ -113,7 +113,7 @@ The items below have nothing to do with the App itself. They are involved only w
 
 | Service | Operator | When | Information | Location |
 | --- | --- | --- | --- | --- |
-| Alibaba Cloud (website hosting) | Alibaba Cloud Computing Co., Ltd. | You open the support page, Privacy Policy, Terms of Use or this list on `my.yadoapp.top`, in the App or in a browser | Your IP address, browser and system information, the time and the page requested | Mainland China |
+| Alibaba Cloud (website hosting) | Alibaba Cloud Computing Co., Ltd. | You open the support page, a how-to guide, the Privacy Policy, Terms of Use or this list on `my.yadoapp.top`, in the App or in a browser | Your IP address, browser and system information, the time and the page requested | Mainland China |
 | Vercel (website hosting) | Vercel Inc. | You open the corresponding pages on `my.yado1225.top`, in the App or in a browser | Your IP address, browser and system information, the time and the page requested | United States (served through a global network) |
 
 These pages contain no analytics, advertising or tracking code and set no cookies. These providers only host our website as part of their services.
