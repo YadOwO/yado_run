@@ -1,7 +1,7 @@
 ---
 app: 芽豆账本
 title: 隐私政策
-updated: 2026-12-24
+updated: 2026-12-27
 effective: 2026-11-17
 ---
 

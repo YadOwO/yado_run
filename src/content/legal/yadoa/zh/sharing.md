@@ -1,7 +1,7 @@
 ---
 app: 芽豆账本
 title: 第三方信息共享清单
-updated: 2026-12-24
+updated: 2026-12-27
 effective: 2026-11-09
 ---
 

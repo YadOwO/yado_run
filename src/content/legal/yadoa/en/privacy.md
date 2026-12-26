@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Privacy Policy
-updated: 2026-12-24
+updated: 2026-12-27
 effective: 2026-11-17
 ---
 
