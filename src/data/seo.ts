@@ -7,10 +7,10 @@ import { contact, href, htmlLang, strings, type L10n, type Lang } from '@/i18n';
 import { blogPath, type BlogPostItem } from './blog';
 import { guidePath, type ProductGuide } from './guides';
 import {
-  appStoreUrl,
   productFaqPath,
   productOgImage,
   productPath,
+  productStoreUrl,
   productsWithPage,
   type Product,
   type ProductPage,
@@ -78,7 +78,7 @@ function softwareApplicationEntity(
   screenshots: string[] = [],
 ) {
   const url = abs(site, href(lang, productPath(product)));
-  const storeUrl = product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
+  const storeUrl = productStoreUrl(product);
   const seo = product.seo;
 
   const app: Record<string, unknown> = {

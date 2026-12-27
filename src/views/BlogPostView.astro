@@ -10,10 +10,10 @@ import Cta from '@/components/Cta.astro';
 import { blogPath, hasBlogTranslation, type BlogPostItem } from '@/data/blog';
 import { blogMdPath } from '@/data/feeds';
 import {
-  appStoreUrl,
   productFaqPath,
   productOgImage,
   productPath,
+  productStoreUrl,
   productsWithPage,
 } from '@/data/products';
 import { blogPostJsonLd } from '@/data/seo';
@@ -33,7 +33,7 @@ const { Content } = await render(entry);
 
 const altAvailable = await hasBlogTranslation(ref.slug, otherLang(lang));
 const product = data.product ? productsWithPage.find((p) => p.slug === data.product) : undefined;
-const storeHref = product?.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
+const storeHref = product ? productStoreUrl(product) : undefined;
 
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat(t.blog.dateLocale, {

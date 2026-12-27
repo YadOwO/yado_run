@@ -39,6 +39,12 @@ export const GET: APIRoute = async ({ site }) => {
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(href('en', path))}" />`,
   ];
 
+  /** 两种语言都有时输出双语 hreflang（含 x-default），只有一种语言时只指向自己，不输出指向 404 的链接 */
+  const alternatesFor = (path: string, langs: readonly Lang[], lang: Lang) =>
+    langs.length === LOCALES.length
+      ? bilingualAlternates(path)
+      : [`    <xhtml:link rel="alternate" hreflang="${htmlLang[lang]}" href="${abs(href(lang, path))}" />`];
+
   // 各法律文档按 (lang, path) 记录真实 frontmatter updated 日期
   const legalDateMap = new Map<string, string>();
   for (const entry of await getCollection('legal')) {
@@ -95,10 +101,7 @@ export const GET: APIRoute = async ({ site }) => {
         posts.filter(({ ref }) => ref.lang === lang).map(({ entry }) => isoDay(entry.data.updated ?? entry.data.published)),
         latestBlogDate,
       );
-      const alternates =
-        blogLangs.length === LOCALES.length
-          ? bilingualAlternates('/blog/')
-          : [`    <xhtml:link rel="alternate" hreflang="${htmlLang[lang]}" href="${abs(href(lang, '/blog/'))}" />`];
+      const alternates = alternatesFor('/blog/', blogLangs, lang);
       urls.push(buildUrl(abs(href(lang, '/blog/')), langLatest, alternates));
     }
 
@@ -115,10 +118,7 @@ export const GET: APIRoute = async ({ site }) => {
       for (const lang of langs) {
         const entry = group[lang]!.entry;
         const postMod = isoDay(entry.data.updated ?? entry.data.published);
-        const alternates =
-          langs.length === LOCALES.length
-            ? bilingualAlternates(path)
-            : [`    <xhtml:link rel="alternate" hreflang="${htmlLang[lang]}" href="${abs(href(lang, path))}" />`];
+        const alternates = alternatesFor(path, langs, lang);
         urls.push(buildUrl(abs(href(lang, path)), postMod, alternates));
       }
     }

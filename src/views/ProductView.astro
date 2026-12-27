@@ -26,11 +26,11 @@ import { productMdPath } from '@/data/feeds';
 import { guideOf, guidePath } from '@/data/guides';
 import { legalEntries, legalPath } from '@/data/legal';
 import {
-  appStoreUrl,
   nextWithPage,
   productFaqPath,
   productOgImage,
   productPath,
+  productStoreUrl,
   type Product,
   type ProductPage,
 } from '@/data/products';
@@ -66,7 +66,7 @@ const nextTitle = next ? next.name[lang] : t.product.nextTba;
 const hasPrivacy = (await legalEntries(lang)).some(({ ref }) => ref.app === product.slug && ref.doc === 'privacy');
 const privacyHref = hasPrivacy ? href(lang, legalPath(product.slug, 'privacy')) : undefined;
 const faqHref = product.seo?.faqs.length ? href(lang, productFaqPath(product)) : undefined;
-const storeHref = product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
+const storeHref = productStoreUrl(product);
 const site = Astro.site ?? new URL('https://my.yado1225.top');
 
 /** App Store 截图；JSON-LD 的 screenshot 用 880 宽的 jpg */

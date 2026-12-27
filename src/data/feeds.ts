@@ -10,9 +10,9 @@ import { guidePath, guidesOf } from '@/data/guides';
 import { comingIn } from '@/data/upcoming';
 import { legalPath } from '@/data/legal';
 import {
-  appStoreUrl,
   productFaqPath,
   productPath,
+  productStoreUrl,
   productsWithPage,
   type Product,
   type ProductPage,
@@ -22,17 +22,17 @@ import { contact, href, htmlLang, strings, type Lang } from '@/i18n';
 
 /** 双语 RSS 路径 */
 export function rssPath(lang: Lang): string {
-  return lang === 'zh' ? '/zh/rss.xml' : '/rss.xml';
+  return href(lang, '/rss.xml');
 }
 
 /** 产品页对应的纯 Markdown 镜像路径 */
 export function productMdPath(product: Pick<Product, 'slug'>, lang: Lang): string {
-  return lang === 'zh' ? `/zh/works/${product.slug}.md` : `/works/${product.slug}.md`;
+  return href(lang, `/works/${product.slug}.md`);
 }
 
 /** 博客文章对应的纯 Markdown 镜像路径 */
 export function blogMdPath(slug: string, lang: Lang): string {
-  return lang === 'zh' ? `/zh/blog/${slug}.md` : `/blog/${slug}.md`;
+  return href(lang, `/blog/${slug}.md`);
 }
 
 function escapeXml(value: string): string {
@@ -100,7 +100,7 @@ export function renderProductMarkdown(
   const isZh = lang === 'zh';
   const htmlUrl = abs(href(lang, productPath(product)));
   const faqUrl = seo?.faqs.length ? abs(href(lang, productFaqPath(product))) : undefined;
-  const storeUrl = product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
+  const storeUrl = productStoreUrl(product);
   const guides = guidesOf(product);
   const statusText = product.testFlight
     ? isZh

@@ -18,10 +18,10 @@ import { productMdPath } from '@/data/feeds';
 import { guidePath, type ProductGuide } from '@/data/guides';
 import { comingIn } from '@/data/upcoming';
 import {
-  appStoreUrl,
   productFaqPath,
   productOgImage,
   productPath,
+  productStoreUrl,
   type Product,
   type ProductPage,
 } from '@/data/products';
@@ -45,7 +45,7 @@ const site = Astro.site ?? new URL('https://my.yado1225.top');
 
 const productHref = href(lang, productPath(product));
 const faqHref = product.seo?.faqs.length ? href(lang, productFaqPath(product)) : undefined;
-const storeHref = product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
+const storeHref = productStoreUrl(product);
 const relatedPosts = await blogEntriesByProduct(product.slug, lang);
 const { video } = guide;
 const videoLength = `${Math.floor(video.seconds / 60)}:${pad(video.seconds % 60)}`;

@@ -1006,6 +1006,11 @@ export function appStoreUrl(appStoreId: string): string {
   return `https://apps.apple.com/app/id${appStoreId}`;
 }
 
+/** 某个产品的 App Store 下载页链接；还没填 series.appStoreId 时为 undefined */
+export function productStoreUrl(product: Pick<Product, 'series'>): string | undefined {
+  return product.series?.appStoreId ? appStoreUrl(product.series.appStoreId) : undefined;
+}
+
 /**
  * 片单上的作品：主推之外的其余作品。
  * 海报墙不公开时，其中有产品页的露出海报（点进产品页），其余只占一个空白海报位。
