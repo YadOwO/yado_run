@@ -91,8 +91,8 @@ export const GUIDES: ProductGuide[] = [
         {
           title: { en: 'AI', zh: 'AI 识别' },
           body: {
-            en: 'Reads almost any payment screenshot, receipt or foreign-currency bill and picks categories more accurately. Needs internet and a sign-in. Every screenshot uses AI points at your Quick voice model’s rate, even when no bill is found. The app shows how many points each screenshot takes; each round is also saved in your local AI chat history.',
-            zh: '大多数付款截图、小票和外币账单都能认，分类更准。要登录、联网。每截一张扣一次 AI 点数，扣多少和「快捷语音模型」一样，没认出账单也扣；每张扣几点，App 里会写出来，记账记录也会保存在本机 AI 对话历史里。',
+            en: 'Reads almost any payment screenshot, receipt or foreign-currency bill and picks categories more accurately. Needs internet and a sign-in. Every screenshot uses AI points, even when no bill is found. The app shows how many points each screenshot takes; each round is also saved in your local AI chat history.',
+            zh: '大多数付款截图、小票和外币账单都能认，分类更准。要登录、联网。每截一张扣一次 AI 点数，没认出账单也扣；每张扣几点，App 里会写出来，记账记录也会保存在本机 AI 对话历史里。',
           },
         },
         {
@@ -167,8 +167,8 @@ export const GUIDES: ProductGuide[] = [
       {
         question: { en: 'Does it require membership or use AI points?', zh: '需要开通会员吗？扣不扣 AI 点数？' },
         answer: {
-          en: 'Screenshot Bookkeeping (both On device and AI) requires Yado Asset Plus. On device uses no AI points and works offline without signing in. AI uses points for every screenshot, at your Quick voice model’s rate, even when no bill is found (Plus includes 300 AI points every month); the Screenshot Bookkeeping page shows how many points each one takes and how many screenshots your balance covers. A screenshot that was already recorded isn’t recorded again and uses no points.',
-          zh: '截图记账（本机识别和 AI 识别）属于芽豆账本会员功能。本机识别不联网、不用登录、不用点数；AI 识别每截一张扣一次 AI 点数，扣多少和「快捷语音模型」一样，没认出账单也扣（会员每月含 300 点），截图记账页会写出每张扣几点、余额还能截几张。记过的截图不会重复记，也不再扣点。',
+          en: 'Screenshot Bookkeeping (both On device and AI) is part of Yado Asset Plus. Without Plus, each device can try it 10 times for free; only recorded screenshots count. On device uses no AI points and works offline without signing in. AI needs a sign-in and uses points for every screenshot, even when no bill is found (Plus includes 300 AI points every month); the Screenshot Bookkeeping page shows how many points each one takes and how many screenshots your balance covers. A screenshot that was already recorded isn’t recorded again and uses no points.',
+          zh: '截图记账（本机识别和 AI 识别）属于芽豆账本会员功能。不开会员，每台设备也能先免费试 10 次，记成一张才算一次。本机识别不联网、不用登录、不用点数；AI 识别要登录，每截一张扣一次 AI 点数，没认出账单也扣（会员每月含 300 点），截图记账页会写出每张扣几点、余额还能截几张。记过的截图不会重复记，也不再扣点。',
         },
       },
       {
