@@ -202,7 +202,7 @@ These cloud providers supply infrastructure on our instructions and do not use y
 
 ### Third-party SDKs
 
-The App includes only three open-source libraries (Logto Swift SDK, JOSESwift, KeychainAccess) for signing in and storing sign-in tokens securely. They run on your device and **send no data to any third party**; see the list for details. The App has no analytics, crash reporting, advertising or push notification SDKs.
+The App includes only four open-source libraries: Logto Swift SDK, JOSESwift and KeychainAccess for signing in and storing sign-in tokens securely, and TOCropViewController for cropping your avatar image. They run on your device and **send no data to any third party**; see the list for details. The App has no analytics, crash reporting, advertising or push notification SDKs.
 
 The sign-in page opens in an in-app browser and uses cookies only to keep the sign-in session.
 

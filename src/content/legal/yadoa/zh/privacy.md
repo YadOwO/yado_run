@@ -202,7 +202,7 @@ effective: 2026-11-17
 
 ### 3. 第三方 SDK
 
-本 App 只使用三个开源组件（Logto Swift SDK、JOSESwift、KeychainAccess），用于登录和安全保存登录凭证。它们只在你的设备上运行，**不会向任何第三方发送数据**，详见清单。本 App 没有接入任何统计、崩溃收集、广告或推送 SDK。
+本 App 只使用四个开源组件：Logto Swift SDK、JOSESwift、KeychainAccess 用于登录和安全保存登录凭证，TOCropViewController 用于换头像时裁剪图片。它们只在你的设备上运行，**不会向任何第三方发送数据**，详见清单。本 App 没有接入任何统计、崩溃收集、广告或推送 SDK。
 
 登录页面在 App 内的浏览器中打开，会使用 Cookie 保持登录会话，这些 Cookie 只用于登录。
 

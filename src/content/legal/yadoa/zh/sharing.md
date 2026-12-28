@@ -90,6 +90,7 @@ OpenRouter 会把请求转给运行该模型的托管方处理，我们只允许
 | Logto Swift SDK | Silverhand Inc.（开源项目 Logto） | 连接我们自建的登录服务，完成登录、保持登录状态 | 登录凭证，只发送给我们自己的登录服务 |
 | JOSESwift | airsidemobile（开源项目） | 校验登录凭证 | 登录凭证，只在设备上处理 |
 | KeychainAccess | kishikawakatsumi（开源项目） | 把登录凭证保存在系统钥匙串中 | 登录凭证，只在设备上处理 |
+| TOCropViewController | TimOliver（开源项目） | 换头像时裁剪图片 | 你选中的那张图片，只在设备上处理 |
 
 本 App **没有**接入任何统计、崩溃收集、广告或推送 SDK。
 

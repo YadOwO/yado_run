@@ -90,6 +90,7 @@ These are open-source libraries that run on your device and **send no data to an
 | Logto Swift SDK | Silverhand Inc. (Logto open-source project) | Connects to our own sign-in service and keeps you signed in | Sign-in tokens, sent only to our own sign-in service |
 | JOSESwift | airsidemobile (open-source project) | Verifies sign-in tokens | Sign-in tokens, processed on device only |
 | KeychainAccess | kishikawakatsumi (open-source project) | Stores sign-in tokens in the iOS Keychain | Sign-in tokens, processed on device only |
+| TOCropViewController | TimOliver (open-source project) | Crops the image when you change your avatar | The image you pick, processed on device only |
 
 The App has **no** analytics, crash reporting, advertising or push notification SDKs.
 
