@@ -1,7 +1,7 @@
 ---
 app: Yado Items
 title: Third-Party Sharing List
-updated: 2026-12-22
+updated: 2026-12-28
 effective: 2026-11-26
 ---
 
@@ -24,8 +24,8 @@ Photo cutout, framing and recognition in the App use the image recognition built
 
 | Provider | Operator | Purpose | Information | Location |
 | --- | --- | --- | --- | --- |
-| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: runs our servers, database and sign-in service, and holds daily backups | Account information, synced items and categories, feedback, Data Linking authorization records, content check records for nicknames, server logs | Guangzhou, Guangdong, China |
-| Tencent Cloud (servers) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: runs our servers, database and sign-in service | Account information, synced items and categories, feedback, Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
+| Alibaba Cloud (servers, database, object storage) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: runs our servers, database and sign-in service, and holds daily backups | Account information, synced items and categories, feedback (including images), Data Linking authorization records, content check records for nicknames, server logs | Guangzhou, Guangdong, China |
+| Tencent Cloud (servers) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: runs our servers, database and sign-in service | Account information, synced items and categories, feedback (including images), Data Linking authorization records, server logs | Santa Clara (Silicon Valley), California, United States |
 | Alibaba Cloud Object Storage (profile photos) | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: stores the profile photo you set in Yado Asset for the same Yado account; this App only reads it to display it | Profile photo | Guangzhou, Guangdong, China |
 | Tencent Cloud Object Storage (profile photos) | Tencent Cloud Computing (Beijing) Co., Ltd. (a Chinese company; the service in the US region is provided by its overseas affiliates) | App Store accounts in all other regions: stores the profile photo you set in Yado Asset for the same Yado account; this App only reads it to display it | Profile photo | California (Silicon Valley), United States |
 | Alibaba Cloud Content Moderation | Alibaba Cloud Computing Co., Ltd. | Mainland China App Store accounts: checks nicknames for illegal content when you change them | Nickname text (without your account ID) | China |
