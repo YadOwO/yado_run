@@ -23,19 +23,19 @@ AI bookkeeping needs a large language model to understand what you say and the i
 
 **Never sent:** your account ID, nickname, email, device identifier or IP address. Our server sends the information over an encrypted connection; the provider uses it to produce the result and processes it under its own terms and privacy policy.
 
-Which providers we use depends on the region of your App Store account when you signed in or signed up (or, when trying it without an account, its current region): **accounts in mainland China use only the providers in China: Alibaba Cloud Model Studio by default, and the DeepSeek Open Platform when a member chooses the DeepSeek model; accounts in all other regions use OpenRouter (United States), including when the DeepSeek model is chosen.**
+Which providers we use depends on the region of your App Store account when you signed in or signed up (or, when trying it without an account, its current region): **accounts in mainland China use only the providers in China: Alibaba Cloud Model Studio or the DeepSeek Open Platform, depending on the model you choose and our settings; accounts in all other regions use OpenRouter (United States), including when the DeepSeek model is chosen.** The same list applies to members and non-members, and agreeing once covers all of the providers and models below.
 
-**Under its own terms, the DeepSeek Open Platform may use de-identified content and replies to train and improve its models.** If you don't want that, simply don't choose the DeepSeek model; the other models work as usual. If DeepSeek wasn't listed when you agreed to AI bookkeeping, we will ask you once more before you first choose it.
+**Under its own terms, the DeepSeek Open Platform may use de-identified content and replies to train and improve its models.** If you don't agree, you can leave AI bookkeeping off; manual entry and other features are not affected. The notice you agreed to before said content goes to DeepSeek only when a member chooses the DeepSeek model, so after you update the App, accounts in mainland China will be asked to agree again before the next use of AI.
 
 OpenRouter forwards each request to a host that runs the model. We only allow hosts that don't keep request content beyond processing it and don't use it to train models; these hosts may be in the United States or in other countries or regions.
 
 | Provider | Operated by | Location | Used for users in | Website |
 | --- | --- | --- | --- | --- |
 | Alibaba Cloud Model Studio (Bailian) | Alibaba Cloud Computing Co., Ltd. | China | Mainland China | [aliyun.com](https://www.aliyun.com) |
-| DeepSeek Open Platform | Hangzhou DeepSeek Artificial Intelligence Basic Technology Research Co., Ltd. | China | Mainland China (only when a member chooses the DeepSeek model) | [deepseek.com](https://www.deepseek.com) |
+| DeepSeek Open Platform | Hangzhou DeepSeek Artificial Intelligence Basic Technology Research Co., Ltd. | China | Mainland China | [deepseek.com](https://www.deepseek.com) |
 | OpenRouter | OpenRouter, Inc. | United States | Outside mainland China | [openrouter.ai](https://openrouter.ai) |
 
-In mainland China, AI services are powered by Qwen (Algorithm Filing No.: **网信算备330110507206401230035号**), or by DeepSeek when a member chooses the DeepSeek model (Algorithm Filing No.: **网信算备110108970550101240011号**).
+In mainland China, AI services are powered by Qwen (Algorithm Filing No.: **网信算备330110507206401230035号**) and DeepSeek (Algorithm Filing No.: **网信算备110108970550101240011号**).
 
 ### Help Improve AI
 
@@ -49,11 +49,11 @@ When you're signed in and open the Subscriptions page, our server looks up icons
 | --- | --- | --- | --- |
 | Our server (yado_ai) | Us | Checks our own icon library first | The same regional server as AI bookkeeping above |
 | Apple App Store search and image CDN (mzstatic.com) | Apple Inc. | Search when the library has no match; download icon images | Covered by Apple's Privacy Policy |
-| Alibaba Cloud Model Studio (Bailian) / OpenRouter | As above | Identifies the service name when search finds nothing | Used by region, same as AI bookkeeping |
+| Alibaba Cloud Model Studio (Bailian) / OpenRouter | As above | Identifies the service name when search finds nothing | Always Alibaba Cloud Model Studio for accounts in mainland China, OpenRouter for all other regions |
 
 ### Importing bills from other apps
 
-When you import bills from WeChat, Alipay or other bookkeeping apps, the file is read and converted on your device. Only when the App doesn't recognize the format, or needs merchant names to pick categories, our server sends the following to the AI provider above (always Alibaba Cloud Model Studio for accounts in mainland China, OpenRouter for all other regions): **at most the first 30 lines of the file as written, the values of a few category columns, merchant names that need a category with the item description from their first appearance, your category list, ledger currency and App language.** The whole bill and your account ID are not sent, and our server doesn't keep this content after processing.
+When you import bills from WeChat, Alipay or other bookkeeping apps, the file is read and converted on your device. Only when the App doesn't recognize the format, or needs merchant names to pick categories, our server sends the following to the AI provider above (used by region, same as AI bookkeeping): **at most the first 30 lines of the file as written, the values of a few category columns, merchant names that need a category with the item description from their first appearance, your category list, ledger currency and App language.** The whole bill and your account ID are not sent, and our server doesn't keep this content after processing.
 
 ## 2. Sign-in and system services
 
