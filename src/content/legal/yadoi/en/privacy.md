@@ -48,7 +48,7 @@ When you delete an item or category in the App, it disappears from all your devi
 
 ### Photos and on-device recognition
 
-You can take a photo or pick one from your library as an item icon. Photos are stored in the App's storage on your device. The App uses the image recognition built into iOS to **cut out the item, choose the framing**, and detect whether a photo shows a car (to unlock an achievement). **All of this runs on your device without going online. Photos are never sent to us or to any third party.**
+You can take a photo or pick one from your library as an item icon. Photos are stored in the App's storage on your device. The App uses the image recognition built into iOS to **cut out the item, choose the framing**, and detect whether a photo shows a car (to unlock an achievement). **All of this runs on your device without going online. Item photos are never sent to us or to any third party.**
 
 ### Warranty reminders
 
@@ -69,7 +69,7 @@ If you also use our app Yado Asset, you can authorize it under Profile → Data 
 
 ### Feedback
 
-When you are signed in and send us feedback in the App, we receive what you write, along with the App version, iOS version, device model and App language, so we can look into the problem and reply. **Your item data is not included.**
+When you are signed in and send us feedback in the App, we receive what you write, along with the App version, iOS version, device model and App language, so we can look into the problem and reply. **Your item data is not attached automatically.**
 
 You can attach images to your feedback (up to 4 per message). We only receive the ones you pick. They are compressed on your device before upload, which also removes extra information such as where a photo was taken. Images are stored in our database with no public link; only you and we can view them, and we use them only to look into the problem you reported. **Screenshots may show prices or notes, so please cover anything you don't want us to see before sending.**
 
