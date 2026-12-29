@@ -1,7 +1,7 @@
 ---
 app: Yado Items
 title: Privacy Policy
-updated: 2026-12-22
+updated: 2026-12-28
 effective: 2026-11-26
 ---
 
@@ -71,6 +71,8 @@ If you also use our app Yado Asset, you can authorize it under Profile → Data 
 
 When you are signed in and send us feedback in the App, we receive what you write, along with the App version, iOS version, device model and App language, so we can look into the problem and reply. **Your item data is not included.**
 
+You can attach images to your feedback (up to 4 per message). We only receive the ones you pick. They are compressed on your device before upload, which also removes extra information such as where a photo was taken. Images are stored in our database with no public link; only you and we can view them, and we use them only to look into the problem you reported. **Screenshots may show prices or notes, so please cover anything you don't want us to see before sending.**
+
 ### Server logs
 
 To keep our services secure and stable, troubleshoot problems and meet legal log-retention requirements, our servers keep access logs including **IP address, time, the endpoint requested, the result and how long it took**; some logs also include your account ID. **Logs don't contain item names, notes, prices or other item content.**
@@ -107,7 +109,7 @@ Purchase information is handled by Apple under [its privacy policy](https://www.
 
 ## 2. Sensitive information
 
-The App doesn't ask you for sensitive personal information. Note that notes you write and photos you take may contain sensitive content (for example, IDs or receipts). **Photos stay on your device, but notes are uploaded with sync**, so write only what you're comfortable with.
+The App doesn't ask you for sensitive personal information. Note that notes you write and photos you take may contain sensitive content (for example, IDs or receipts). **Item photos stay on your device, but notes are uploaded when you sync, and images you attach to feedback are uploaded to us**, so write only what you're comfortable with.
 
 **Personal information of children under 14 is sensitive personal information under Chinese law. The App is not intended for children under 14.**
 
@@ -169,7 +171,7 @@ Exception: **Yado accounts registered before December 3, 2026** (very few) tempo
 | Items and categories synced to our servers (including deleted records) | Until you delete your account |
 | Account information, nickname and profile photo | Until you delete your account |
 | Content checks on nicknames (mainland China accounts only) | 180 days; deleted with your account |
-| Feedback | Until you delete your account |
+| Feedback | Text: until you delete your account. Images: 180 days, or until you delete your account if sooner |
 | Data Linking authorization record | Until you delete your account |
 | Server logs | 6 months |
 
@@ -181,7 +183,7 @@ After that, we delete or anonymize your information. Database backups are overwr
 - Sign-in tokens are kept in the iOS Keychain, and passwords are stored only as one-way hashes;
 - Servers expose only the ports they need, the database is not reachable from the internet, and only the developer has administrative access;
 - Each service can access only its own data; the data link between Yado Items and Yado Asset only transfers totals, never item details;
-- We minimize data: for example, photos are never uploaded, and the App's server doesn't store your nickname or email address.
+- We minimize data: for example, item photos are never uploaded, and the App's server doesn't store your nickname or email address.
 
 No system is perfectly secure, and **sync data is not currently end-to-end encrypted**. If a security incident affects your personal information, we will tell you promptly, as required by law, through the App or by email, including what happened, its possible impact, what we have done and what you can do.
 
@@ -191,7 +193,7 @@ No system is perfectly secure, and **sync data is not currently end-to-end encry
 - **Correct**: edit items, categories and your nickname directly in the App.
 - **Delete**: delete any item or category in the App.
 - **Withdraw consent**: sign out (the App then stops sending us your data), revoke Data Linking in Yado Asset, or revoke permissions in iOS Settings, at any time. This doesn't affect processing done before.
-- **Delete your account**: delete your Yado account in the App's Settings. You sign in once more first so we can confirm it's you. We then delete, or anonymize, your account information (including your nickname and profile photo), all items and categories synced to our servers (including deleted records), your feedback, your Data Linking authorization record and content check records. **All Yado apps share one Yado account: once deleted, it can't be used to sign in to any Yado app, and its cloud data and AI points in Yado Asset are deleted too. This cannot be undone, so export anything you want to keep first.** For the items and photos on your device, you choose whether to keep or erase them when you delete your account.
+- **Delete your account**: delete your Yado account in the App's Settings. You sign in once more first so we can confirm it's you. We then delete, or anonymize, your account information (including your nickname and profile photo), all items and categories synced to our servers (including deleted records), your feedback (including images), your Data Linking authorization record and content check records. **All Yado apps share one Yado account: once deleted, it can't be used to sign in to any Yado app, and its cloud data and AI points in Yado Asset are deleted too. This cannot be undone, so export anything you want to keep first.** For the items and photos on your device, you choose whether to keep or erase them when you delete your account.
 - **Ask and complain**: contact us for an explanation of this policy or how we handle your data.
 
 For anything you can't do in the App, contact us using the details below. We will respond within **15 business days** after verifying your identity.
@@ -204,7 +206,7 @@ If we learn that we have collected personal information from a child under 14 wi
 
 ## 8. Additional information for users in the United States
 
-- **Categories of personal information** we collect are described in section 1: identifiers (account ID, IP address), personal information you provide (name, email, username, nickname, feedback messages), device information sent with feedback (device model, iOS and App version, App language), the item records you sync (including purchase and sale prices and notes) and, if you turn on Data Linking in Yado Asset, item purchase-price totals and item counts.
+- **Categories of personal information** we collect are described in section 1: identifiers (account ID, IP address), personal information you provide (name, email, username, nickname, feedback messages and the images you attach), device information sent with feedback (device model, iOS and App version, App language), the item records you sync (including purchase and sale prices and notes) and, if you turn on Data Linking in Yado Asset, item purchase-price totals and item counts.
 - **We do not sell or "share" personal information** for cross-context behavioral advertising, and we have not done so in the past 12 months. We do not use sensitive personal information to infer characteristics about you.
 - **Your rights**: depending on your state, you may have the right to know, access, correct and delete your personal information, and to obtain a portable copy. You can exercise most of these in the App, or by emailing us. You may use an authorized agent; we may ask you to verify your identity. **We will not discriminate against you for exercising your rights.**
 - **Do Not Track**: the App does not track you across third-party websites or apps, so Do Not Track signals don't change how it works.
