@@ -17,7 +17,7 @@ import {
   type Product,
   type ProductPage,
 } from '@/data/products';
-import { DEFAULT_SITE } from '@/data/seo';
+import { CANONICAL_SITE, DEFAULT_SITE } from '@/data/seo';
 import { contact, href, htmlLang, strings, type Lang } from '@/i18n';
 
 /** 双语 RSS 路径 */
@@ -210,7 +210,8 @@ export function renderBlogMarkdown(post: BlogPostItem, site: URL = DEFAULT_SITE)
   const { entry, ref } = post;
   const { data } = entry;
   const isZh = ref.lang === 'zh';
-  const htmlUrl = abs(href(ref.lang, blogPath(ref.slug)));
+  // 原文地址统一锚定国际主站，与页面 canonical 一致
+  const htmlUrl = new URL(href(ref.lang, blogPath(ref.slug)), CANONICAL_SITE).href;
   const product = data.product ? productsWithPage.find((p) => p.slug === data.product) : undefined;
   const published = data.published.toISOString().slice(0, 10);
   const updated = data.updated?.toISOString().slice(0, 10);

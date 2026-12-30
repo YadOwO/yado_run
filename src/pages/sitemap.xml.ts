@@ -10,7 +10,7 @@ import { CHAPTERS, chapterPath } from '@/data/chapters';
 import { guidePath, guidesWithProduct } from '@/data/guides';
 import { legalPath, legalPaths, parseLegalId } from '@/data/legal';
 import { productFaqPath, productPath, productsWithFaq, productsWithPage } from '@/data/products';
-import { DEFAULT_SITE } from '@/data/seo';
+import { CANONICAL_SITE, DEFAULT_SITE } from '@/data/seo';
 import { LOCALES, href, htmlLang, type Lang } from '@/i18n';
 
 /** 关于页内容的最近实质更新日期（改动 src/data/about.ts 时顺手更新） */
@@ -28,22 +28,24 @@ function maxDate(dates: (string | undefined)[], fallback: string): string {
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? DEFAULT_SITE;
   const abs = (path: string) => new URL(path, base).href;
+  // hreflang 统一锚定国际主站，与页面 head 一致；<loc> 仍用当前构建的域名
+  const canonicalAbs = (path: string) => new URL(path, CANONICAL_SITE).href;
 
   const buildUrl = (loc: string, mod: string, alternates: string[]) =>
     `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${mod}</lastmod>\n${alternates.join('\n')}\n  </url>`;
 
   const bilingualAlternates = (path: string) => [
     ...LOCALES.map(
-      (alt) => `    <xhtml:link rel="alternate" hreflang="${htmlLang[alt]}" href="${abs(href(alt, path))}" />`,
+      (alt) => `    <xhtml:link rel="alternate" hreflang="${htmlLang[alt]}" href="${canonicalAbs(href(alt, path))}" />`,
     ),
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(href('en', path))}" />`,
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${canonicalAbs(href('en', path))}" />`,
   ];
 
   /** 两种语言都有时输出双语 hreflang（含 x-default），只有一种语言时只指向自己，不输出指向 404 的链接 */
   const alternatesFor = (path: string, langs: readonly Lang[], lang: Lang) =>
     langs.length === LOCALES.length
       ? bilingualAlternates(path)
-      : [`    <xhtml:link rel="alternate" hreflang="${htmlLang[lang]}" href="${abs(href(lang, path))}" />`];
+      : [`    <xhtml:link rel="alternate" hreflang="${htmlLang[lang]}" href="${canonicalAbs(href(lang, path))}" />`];
 
   // 各法律文档按 (lang, path) 记录真实 frontmatter updated 日期
   const legalDateMap = new Map<string, string>();
