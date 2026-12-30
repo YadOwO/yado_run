@@ -1,7 +1,7 @@
 ---
 app: 芽豆账本
 title: 用户协议
-updated: 2026-12-27
+updated: 2026-12-30
 effective: 2026-12-08
 ---
 
