@@ -15,6 +15,7 @@ import Snow from '@/components/season/Snow.astro';
 import { rssPath } from '@/data/feeds';
 import { themeVars, type ProductTheme } from '@/data/products';
 import { seasonWindow as season } from '@/data/season';
+import { CANONICAL_SITE, DEFAULT_SITE } from '@/data/seo';
 import { href, htmlLang, strings, type Lang } from '@/i18n';
 
 interface Props {
@@ -69,8 +70,11 @@ const {
 const t = strings[lang];
 const title = Astro.props.title ?? t.site.title;
 const description = Astro.props.description ?? t.site.description;
-const site = Astro.site ?? new URL('https://my.yado1225.top');
-const canonical = new URL(href(lang, path), site).href;
+const site = Astro.site ?? DEFAULT_SITE;
+// SEO / GEO 唯一权威主站固定为 my.yado1225.top：广州备案镜像通过跨域名 canonical、hreflang 与 og:url 将搜索与 AI 权重归拢给主站；
+// og:image / twitter:image 与 RSS 保留当前站点域名，保证国内分享卡片与订阅拉取稳定。
+const canonicalSite = CANONICAL_SITE;
+const canonical = new URL(href(lang, path), canonicalSite).href;
 const ogImage = new URL(Astro.props.ogImage ?? '/og-image.png', site).href;
 const ogImageAlt = Astro.props.ogImageAlt ?? title;
 const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_US';
@@ -97,19 +101,19 @@ const themeStyle = theme ? themeVars(theme) : undefined;
           <link rel="canonical" href={canonical} />
           {altLangAvailable ? (
             <>
-              <link rel="alternate" hreflang="en" href={new URL(href('en', path), site).href} />
-              <link rel="alternate" hreflang="zh-CN" href={new URL(href('zh', path), site).href} />
-              <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).href} />
+              <link rel="alternate" hreflang="en" href={new URL(href('en', path), canonicalSite).href} />
+              <link rel="alternate" hreflang="zh-CN" href={new URL(href('zh', path), canonicalSite).href} />
+              <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), canonicalSite).href} />
             </>
           ) : (
             <link rel="alternate" hreflang={htmlLang[lang]} href={canonical} />
           )}
-          <link rel="alternate" type="text/plain" title="LLMs.txt" href={new URL('/llms.txt', site).href} />
+          <link rel="alternate" type="text/plain" title="LLMs.txt" href={new URL('/llms.txt', canonicalSite).href} />
           <link
             rel="alternate"
             type="text/plain"
             title="LLMs Full Knowledge Base"
-            href={new URL('/llms-full.txt', site).href}
+            href={new URL('/llms-full.txt', canonicalSite).href}
           />
           <link
             rel="alternate"
@@ -118,7 +122,7 @@ const themeStyle = theme ? themeVars(theme) : undefined;
             href={new URL(rssPath(lang), site).href}
           />
           {mdAlternate && (
-            <link rel="alternate" type="text/markdown" href={new URL(mdAlternate, site).href} />
+            <link rel="alternate" type="text/markdown" href={new URL(mdAlternate, canonicalSite).href} />
           )}
         </>
       )

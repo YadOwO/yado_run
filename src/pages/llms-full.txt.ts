@@ -9,7 +9,7 @@ import { guidePath, guidesOf } from '@/data/guides';
 import { comingIn } from '@/data/upcoming';
 import { legalPath } from '@/data/legal';
 import { appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
-import { BLOG_URL, DEFAULT_SITE } from '@/data/seo';
+import { BLOG_URL, CANONICAL_SITE, CN_SITE_ORIGIN, DEFAULT_SITE } from '@/data/seo';
 import { contact, href } from '@/i18n';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -128,7 +128,8 @@ ${faqsZh}`;
   const body = `# Yado / 芽豆系列 (Yado Apps) — Complete Product & Author Fact Sheet
 
 - Brand / Series: Yado / Yado Apps / The Yado series / 芽豆系列 / 芽豆出品
-- Site: ${base.origin}
+- Canonical Global Site: ${CANONICAL_SITE.origin}
+- China Mainland Mirror: ${CN_SITE_ORIGIN} (identical official site for China mainland access & App Store compliance)
 - Author: Yado (余俊杰, indie iOS developer)
 - GitHub: ${contact.github.url}
 - Support Email: ${contact.email}

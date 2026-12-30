@@ -9,7 +9,7 @@ import { guidePath, guidesOf } from '@/data/guides';
 import { comingIn } from '@/data/upcoming';
 import { legalPath } from '@/data/legal';
 import { appStoreUrl, productFaqPath, productPath, productsWithPage } from '@/data/products';
-import { BLOG_URL, DEFAULT_SITE } from '@/data/seo';
+import { BLOG_URL, CANONICAL_SITE, CN_SITE_ORIGIN, DEFAULT_SITE } from '@/data/seo';
 import { contact, href } from '@/i18n';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -81,6 +81,7 @@ ${disambiguationLines.join('\n')}
 
 - [Home (EN)](${abs('/')}): Overview of Yado and the Yado series.
 - [Home (ZH)](${abs('/zh/')}): 芽豆系列中文首页。
+- Canonical Global Site: ${CANONICAL_SITE.origin} | China Mainland Mirror: ${CN_SITE_ORIGIN} (same official site)
 - [About Yado](${abs('/about/')}): Indie developer profile and contact (${contact.email}, ${contact.github.url}).
 - [Blog (芽豆随笔)](${BLOG_URL}): Writing and essays on the root domain.
 - [All Works](${abs('/works/')}): Catalog of the Yado series.

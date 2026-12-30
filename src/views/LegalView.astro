@@ -8,6 +8,7 @@
 import { render } from 'astro:content';
 import { APP_ICP_RECORDS, ICP_URL, icpForApp, isCnSite } from '@/data/icp';
 import { LEGAL_DOCS, legalEntries, legalPath, type LegalEntry, type LegalRef } from '@/data/legal';
+import { CANONICAL_SITE } from '@/data/seo';
 import { contact, href, htmlLang, otherLang, strings } from '@/i18n';
 
 interface Props {
@@ -23,7 +24,7 @@ const { data } = entry;
 /** 这个 App 在当前语言下有哪些文档；没有的（例如有的 App 不需要共享清单）不出现在顶部切换里 */
 const docs = new Set((await legalEntries(lang)).filter(({ ref: other }) => other.app === app).map(({ ref: other }) => other.doc));
 
-const site = Astro.site ?? new URL('https://my.yado1225.top');
+const canonicalSite = CANONICAL_SITE;
 const showIcp = isCnSite(Astro.site);
 const appIcp = icpForApp(app);
 const path = legalPath(app, doc);
@@ -48,10 +49,10 @@ const formatDate = (value: Date | string) =>
     <title>{pageTitle}</title>
     <meta name="description" content={pageTitle} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={new URL(href(lang, path), site).href} />
-    <link rel="alternate" hreflang="en" href={new URL(href('en', path), site).href} />
-    <link rel="alternate" hreflang="zh-CN" href={new URL(href('zh', path), site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), site).href} />
+    <link rel="canonical" href={new URL(href(lang, path), canonicalSite).href} />
+    <link rel="alternate" hreflang="en" href={new URL(href('en', path), canonicalSite).href} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL(href('zh', path), canonicalSite).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), canonicalSite).href} />
   </head>
   <body>
     <header>

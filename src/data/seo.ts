@@ -1,11 +1,12 @@
 /**
  * 结构化数据（JSON-LD）构造器：集中生成全站的 Schema.org 数据，供搜索引擎与 AI（GEO）识别实体与关系。
- * 全站通过统一 @id（#website / #brand / #person / #app）建立「芽豆系列（Yado）→ 旗下独立 iOS 应用」知识图谱，
- * 所有链接均由 `site` 与 `href(lang, path)` 推导，不硬编码域名。
+ * 全站通过统一 @id（#website / #brand / #person / #app）建立「芽豆系列（Yado）→ 旗下独立 iOS 应用」知识图谱。
+ * 国际站（my.yado1225.top）为唯一权威主站，广州备案镜像（my.yadoapp.top）也锚定主站 @id 并通过 sameAs 互认，避免实体分裂。
  */
 import { contact, href, htmlLang, strings, type L10n, type Lang } from '@/i18n';
 import { blogPath, type BlogPostItem } from './blog';
 import { guidePath, type ProductGuide } from './guides';
+import { CN_SITE_HOST } from './icp';
 import {
   productFaqPath,
   productOgImage,
@@ -18,6 +19,10 @@ import {
 } from './products';
 
 export const DEFAULT_SITE = new URL('https://my.yado1225.top');
+/** 全站 SEO / GEO 的唯一权威主站（国际站）；广州备案镜像的 canonical、hreflang 与 JSON-LD 实体均锚定到此域名 */
+export const CANONICAL_SITE = DEFAULT_SITE;
+/** 中国内地备案镜像域名 origin（供 JSON-LD sameAs 与 llms.txt 互认） */
+export const CN_SITE_ORIGIN = `https://${CN_SITE_HOST}`;
 export const BLOG_URL = 'https://yado1225.top';
 
 function abs(site: URL, path: string): string {
@@ -33,7 +38,8 @@ function brandDescription(lang: Lang): string {
 }
 
 /** 品牌实体：将芽豆系列（Yado Apps）与旗下各独立 App 明确绑定，避免 AI 跨产品混淆 */
-export function brandJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
+export function brandJsonLd(lang: Lang, _site: URL = CANONICAL_SITE) {
+  const site = CANONICAL_SITE;
   return {
     '@context': 'https://schema.org',
     '@type': 'Brand',
@@ -41,13 +47,15 @@ export function brandJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
     name: lang === 'zh' ? '芽豆系列 (Yado)' : 'Yado',
     alternateName: ['Yado', 'Yado Apps', 'Yado Series', 'The Yado series', '芽豆', '芽豆系列', '芽豆出品'],
     url: site.origin,
+    sameAs: [CN_SITE_ORIGIN, BLOG_URL, contact.github.url],
     logo: abs(site, '/favicon.svg'),
     description: brandDescription(lang),
   };
 }
 
 /** 开发者本人实体（全站通过 @id 引用，避免被拆成多个实体） */
-export function personJsonLd(site: URL = DEFAULT_SITE) {
+export function personJsonLd(_site: URL = CANONICAL_SITE) {
+  const site = CANONICAL_SITE;
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -65,7 +73,7 @@ export function personJsonLd(site: URL = DEFAULT_SITE) {
       'On-device encryption & privacy software',
       'Personal inventory tracking',
     ],
-    sameAs: [contact.github.url, BLOG_URL],
+    sameAs: [contact.github.url, BLOG_URL, CN_SITE_ORIGIN],
   };
 }
 
@@ -148,7 +156,8 @@ function seriesItemListJsonLd(lang: Lang, site: URL) {
 }
 
 /** 首页：WebSite + Brand + Person + 系列产品清单 */
-export function websiteJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
+export function websiteJsonLd(lang: Lang, _site: URL = CANONICAL_SITE) {
+  const site = CANONICAL_SITE;
   const t = strings[lang];
   return [
     {
@@ -159,6 +168,7 @@ export function websiteJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
       alternateName: ['Yado', 'Yado Apps', '芽豆系列', '芽豆出品'],
       description: t.site.homeDescription,
       url: abs(site, href(lang, '/')),
+      sameAs: [CN_SITE_ORIGIN],
       inLanguage: htmlLang[lang],
       author: { '@id': `${site.origin}/#person` },
       publisher: { '@id': `${site.origin}/#person` },
@@ -171,7 +181,8 @@ export function websiteJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
 }
 
 /** 人物章：ProfilePage + Brand + Person */
-export function aboutJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
+export function aboutJsonLd(lang: Lang, _site: URL = CANONICAL_SITE) {
+  const site = CANONICAL_SITE;
   const pageUrl = abs(site, href(lang, '/about/'));
   return [
     {
@@ -188,7 +199,8 @@ export function aboutJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
 }
 
 /** 作品章：CollectionPage + ItemList（含各产品独立实体，仅列有公开产品页的作品，不泄露未公开片单） */
-export function worksJsonLd(lang: Lang, site: URL = DEFAULT_SITE) {
+export function worksJsonLd(lang: Lang, _site: URL = CANONICAL_SITE) {
+  const site = CANONICAL_SITE;
   const t = strings[lang];
   return [
     {
@@ -226,9 +238,10 @@ function breadcrumbJsonLd(items: { name: string; url: string }[]) {
 export function productJsonLd(
   product: Product & { page: ProductPage },
   lang: Lang,
-  site: URL = DEFAULT_SITE,
+  _site: URL = CANONICAL_SITE,
   screenshots: string[] = [],
 ) {
+  const site = CANONICAL_SITE;
   const t = strings[lang];
   const url = abs(site, href(lang, productPath(product)));
   const app = softwareApplicationEntity(product, lang, site, true, screenshots);
@@ -272,8 +285,9 @@ function faqPageEntity(
 export function faqJsonLd(
   product: Product & { page: ProductPage; seo: ProductSeo },
   lang: Lang,
-  site: URL = DEFAULT_SITE,
+  _site: URL = CANONICAL_SITE,
 ) {
+  const site = CANONICAL_SITE;
   const t = strings[lang];
   const productUrl = abs(site, href(lang, productPath(product)));
   const faqUrl = abs(site, href(lang, productFaqPath(product)));
@@ -295,8 +309,9 @@ export function guideJsonLd(
   guide: ProductGuide,
   product: Product & { page: ProductPage },
   lang: Lang,
-  site: URL = DEFAULT_SITE,
+  _site: URL = CANONICAL_SITE,
 ) {
+  const site = CANONICAL_SITE;
   const t = strings[lang];
   const productUrl = abs(site, href(lang, productPath(product)));
   const guideUrl = abs(site, href(lang, guidePath(guide)));
@@ -352,7 +367,8 @@ export function guideJsonLd(
 }
 
 /** 博客列表页：Blog + Brand + Person + BreadcrumbList */
-export function blogIndexJsonLd(lang: Lang, posts: BlogPostItem[], site: URL = DEFAULT_SITE) {
+export function blogIndexJsonLd(lang: Lang, posts: BlogPostItem[], _site: URL = CANONICAL_SITE) {
+  const site = CANONICAL_SITE;
   const t = strings[lang];
   const indexUrl = abs(site, href(lang, '/blog/'));
 
@@ -387,7 +403,8 @@ export function blogIndexJsonLd(lang: Lang, posts: BlogPostItem[], site: URL = D
 }
 
 /** 单篇博客文章：BlogPosting + Brand + Person + BreadcrumbList */
-export function blogPostJsonLd(post: BlogPostItem, lang: Lang, site: URL = DEFAULT_SITE) {
+export function blogPostJsonLd(post: BlogPostItem, lang: Lang, _site: URL = CANONICAL_SITE) {
+  const site = CANONICAL_SITE;
   const t = strings[lang];
   const { entry, ref } = post;
   const { data } = entry;

@@ -35,7 +35,7 @@ import {
   type ProductPage,
 } from '@/data/products';
 import { screenshotsOf } from '@/data/screenshots';
-import { productJsonLd } from '@/data/seo';
+import { CANONICAL_SITE, productJsonLd } from '@/data/seo';
 import { getImage } from 'astro:assets';
 import { contact, href, otherLang, strings, type Lang } from '@/i18n';
 
@@ -67,9 +67,9 @@ const hasPrivacy = (await legalEntries(lang)).some(({ ref }) => ref.app === prod
 const privacyHref = hasPrivacy ? href(lang, legalPath(product.slug, 'privacy')) : undefined;
 const faqHref = product.seo?.faqs.length ? href(lang, productFaqPath(product)) : undefined;
 const storeHref = productStoreUrl(product);
-const site = Astro.site ?? new URL('https://my.yado1225.top');
+const site = CANONICAL_SITE;
 
-/** App Store 截图；JSON-LD 的 screenshot 用 880 宽的 jpg */
+/** App Store 截图；JSON-LD 的 screenshot 用 880 宽的 jpg（统一锚定权威主站域名） */
 const shots = screenshotsOf(product, lang);
 const shotUrls = await Promise.all(
   shots.map(async (shot) => new URL((await getImage({ src: shot.src, width: 880, format: 'jpg' })).src, site).href),
