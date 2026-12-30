@@ -265,7 +265,7 @@ No system is perfectly secure, and **Sync data is not currently end-to-end encry
 - **Access and copy**: your ledger is always visible in the App, and you can **export a backup file** from Settings for a complete copy.
 - **Correct**: edit entries, accounts, nickname and profile photo directly in the App.
 - **Delete**: delete any entry, or erase device data or cloud data in Settings. After erasing device data, the App keeps an undo copy on the device for 7 days, then deletes it automatically.
-- **Withdraw consent**: turn off Sync, turn off Help Improve AI, stop using AI bookkeeping, or revoke permissions in iOS Settings, at any time. This doesn't affect processing done before.
+- **Withdraw consent**: turn off Sync, turn off Help Improve AI, withdraw your permission for AI bookkeeping in Profile → AI Points, or revoke permissions in iOS Settings, at any time. This doesn't affect processing done before.
 - **Delete your account**: in the App's Settings. We then delete, or anonymize, your account information (including nickname and profile photo), sync data, AI points, check-ins and Logging Gifts, announcement records, feedback (including images), Data Linking authorization record and content check records. **This cannot be undone, so export anything you want to keep first.** The ledger on your device is not affected unless you choose to erase it too.
 - **Ask and complain**: contact us for an explanation of this policy or how we handle your data.
 
