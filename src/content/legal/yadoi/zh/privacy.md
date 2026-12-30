@@ -1,7 +1,7 @@
 ---
 app: 芽豆有物
 title: 隐私政策
-updated: 2026-12-28
+updated: 2026-12-30
 effective: 2026-11-26
 ---
 
