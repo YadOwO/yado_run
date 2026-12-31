@@ -54,10 +54,10 @@ export interface GuideStep {
   note?: L10n;
 }
 
-/** 截图记账在 App 里的入口：我的 › 设置 › 记账 › 截图记账（yadoA Features/Profile/SettingsView.swift） */
+/** 截图记账在 App 里的入口：我的 › 记账设置 › 截图记账（yadoA Features/Profile/BookkeepingSettingsView.swift） */
 const SCREENSHOT_WHERE: L10n = {
-  en: 'Profile › Settings › Bookkeeping › Screenshot Bookkeeping',
-  zh: '我的 › 设置 › 记账 › 截图记账',
+  en: 'Profile › Bookkeeping › Screenshot Bookkeeping',
+  zh: '我的 › 记账设置 › 截图记账',
 };
 
 export const GUIDES: ProductGuide[] = [

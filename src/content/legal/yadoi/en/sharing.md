@@ -52,9 +52,9 @@ Yado Items and Yado Asset are developed and operated by the same developer and u
 
 | Read by | Information read | Purpose | How to stop it |
 | --- | --- | --- | --- |
-| Yado Asset | Total purchase price of in-use items and of retired items, and item counts (with and without a purchase price) | Showing item value on Yado Asset's Accounts screen and, if you choose, counting it in your net worth | Revoke under Profile → Data Linking in Yado Asset |
+| Yado Asset | Total purchase price of in-use items and of retired items, and item counts (with and without a purchase price) | Showing item value on Yado Asset's Accounts screen and, if you choose, counting it in your net worth | Revoke in Data Linking (under Profile) in Yado Asset |
 
-- Yado Asset reads these totals through the Yado shared service only after you **authorize it** under Profile → Data Linking in Yado Asset; without authorization, nothing is read;
+- Yado Asset reads these totals through the Yado shared service only after you **authorize it** in Data Linking (under Profile) in Yado Asset; without authorization, nothing is read;
 - It **does not read** item names, photos, categories, notes or other details;
 - You can revoke the authorization at any time in the same place, after which nothing more is read;
 - The two apps share one Yado account, so the nickname and profile photo you set in Yado Asset appear on the profile pages of both apps; this is not Data Linking and needs no authorization.

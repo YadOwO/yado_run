@@ -21,7 +21,7 @@ In practice, though, homemade screenshot shortcuts tend to run into the same fou
 
 ## On-device recognition vs. AI: which mode to pick
 
-Screenshot Bookkeeping is included with **Yado Asset Plus** (without Plus, each device can try it 10 times for free), and you can switch recognition modes anytime inside **Profile › Settings › Bookkeeping › Screenshot Bookkeeping** without re-importing the shortcut:
+Screenshot Bookkeeping is included with **Yado Asset Plus** (without Plus, each device can try it 10 times for free), and you can switch recognition modes anytime inside **Profile › Bookkeeping › Screenshot Bookkeeping** without re-importing the shortcut:
 
 | Aspect | On device | AI |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ If your daily payments are mostly standard confirmation screens supported by on-
 
 A 66-second walkthrough video and troubleshooting FAQ are on the [Screenshot Bookkeeping Guide](/works/yadoa/screenshot/). Setup is one-time:
 
-1. **Add the preset Shortcut**: in Yado Asset, go to **Profile › Settings › Bookkeeping › Screenshot Bookkeeping**, pick your recognition mode, and tap **Add Shortcut** (`Yado Asset Screenshot Bookkeeping`).
+1. **Add the preset Shortcut**: in Yado Asset, go to **Profile › Bookkeeping › Screenshot Bookkeeping**, pick your recognition mode, and tap **Add Shortcut** (`Yado Asset Screenshot Bookkeeping`).
 2. **Assign Back Tap or the Action button**: open **Settings › Accessibility › Touch › Back Tap › Double Tap** and choose **Yado Asset Screenshot Bookkeeping** under Shortcuts (or assign the same shortcut under **Settings › Action Button › Shortcut**).
 3. **Turn on notifications**: enable banner notifications on the setup screen so results appear cleanly without needing to tap Done in a Shortcuts prompt every time.
 4. **Try it**: open a payment screen and double-tap the back of your iPhone (tap Allow if prompted on the first run).

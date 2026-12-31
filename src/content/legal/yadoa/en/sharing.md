@@ -100,9 +100,9 @@ Yado Asset and Yado Items are developed and operated by the same developer, and 
 
 | Source app | Information read | Used for | How to revoke |
 | --- | --- | --- | --- |
-| Yado Items | The total purchase price of in-service items and of retired items, and the number of items (those with a purchase price and those without) | Showing the item value on the Accounts page of Yado Asset and, according to your settings, including it in your net worth | Revoke in Yado Asset under Profile → Data Linking |
+| Yado Items | The total purchase price of in-service items and of retired items, and the number of items (those with a purchase price and those without) | Showing the item value on the Accounts page of Yado Asset and, according to your settings, including it in your net worth | Revoke in Yado Asset in Data Linking (under Profile) |
 
-- Only after you **authorize it yourself** in Yado Asset under Profile → Data Linking does Yado Asset read these totals, through the shared Yado services; if you don't authorize, nothing is read;
+- Only after you **authorize it yourself** in Yado Asset in Data Linking (under Profile) does Yado Asset read these totals, through the shared Yado services; if you don't authorize, nothing is read;
 - Item names, photos, categories and other details are **never read**;
 - You can revoke at any time in the same place, and nothing is read after that;
 - Accounts on our Guangzhou servers (App Store region mainland China when you signed in or signed up) can't use Data Linking for now;

@@ -560,8 +560,8 @@ export const PRODUCTS: Product[] = [
           },
           // 还没上架时末尾自动补一句「更新到 1.5 版后可用」（data/upcoming.ts）
           answer: untilShipped({
-            en: 'Screenshot Bookkeeping (beta, Yado Asset Plus): on a payment screen, double-tap the back of your iPhone (or press the Action button). A 2-action Shortcut captures the screen without saving it to Photos and records the payment in the background, then shows a banner notification. Choose AI (reads almost any payment screenshot, uses AI points per screenshot) or On device (offline, uses no AI points, reads common payment screens only, matches accounts by card last 4 digits, and never uploads the screenshot). Without Plus, each device can try it 10 times for free. Setup takes about a minute in Profile › Settings › Bookkeeping › Screenshot Bookkeeping.',
-            zh: '截屏记账（App 内入口叫「截图记账」，Beta，会员功能）：在付款结果页敲 iPhone 背面两下（轻点背面两下，或按操作按钮），2 步快捷指令自动截屏并在后台记一笔，不存相册也不用打开 App，结果用通知横幅告诉你。识别方式二选一：AI 识别（大多数付款截图和外币账单都能认，每张扣 AI 点数）或本机识别（不联网、不用登录、不用点数，只认常见付款页，按尾号匹配账户、沿用同商家上次分类，截图不离开手机）。不开会员，每台设备也能先免费试 10 次。在「我的 › 设置 › 记账 › 截图记账」约 1 分钟配好。',
+            en: 'Screenshot Bookkeeping (beta, Yado Asset Plus): on a payment screen, double-tap the back of your iPhone (or press the Action button). A 2-action Shortcut captures the screen without saving it to Photos and records the payment in the background, then shows a banner notification. Choose AI (reads almost any payment screenshot, uses AI points per screenshot) or On device (offline, uses no AI points, reads common payment screens only, matches accounts by card last 4 digits, and never uploads the screenshot). Without Plus, each device can try it 10 times for free. Setup takes about a minute in Profile › Bookkeeping › Screenshot Bookkeeping.',
+            zh: '截屏记账（App 内入口叫「截图记账」，Beta，会员功能）：在付款结果页敲 iPhone 背面两下（轻点背面两下，或按操作按钮），2 步快捷指令自动截屏并在后台记一笔，不存相册也不用打开 App，结果用通知横幅告诉你。识别方式二选一：AI 识别（大多数付款截图和外币账单都能认，每张扣 AI 点数）或本机识别（不联网、不用登录、不用点数，只认常见付款页，按尾号匹配账户、沿用同商家上次分类，截图不离开手机）。不开会员，每台设备也能先免费试 10 次。在「我的 › 记账设置 › 截图记账」约 1 分钟配好。',
           }, 'yadoa', 'screenshot'),
           guide: 'screenshot',
         },
