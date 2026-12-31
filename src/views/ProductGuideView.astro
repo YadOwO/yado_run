@@ -147,7 +147,10 @@ const scenes = {
               <a class="link" href={video.src[lang]}>{t.guide.noVideo}</a>
             </video>
           </div>
-          <figcaption class="meta film__note">{t.guide.video} · {t.guide.videoNote(videoLength)}</figcaption>
+          <figcaption class="film__caption">
+            <span class="meta film__note">{t.guide.video} · {t.guide.videoNote(videoLength)}</span>
+            {video.note && <span class="film__outdated">{video.note[lang]}</span>}
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -424,8 +427,24 @@ const scenes = {
     object-fit: cover;
   }
 
+  .film__caption {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: center;
+    text-align: center;
+  }
+
   .film__note {
     color: var(--ink-3);
+  }
+
+  /* 视频和现在的 App 有出入时的说明，比时长那行亮一点，好注意到 */
+  .film__outdated {
+    max-width: 26em;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    text-wrap: balance;
+    color: var(--ink-2);
   }
 
   /* ---------- 共用 ---------- */
