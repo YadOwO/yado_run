@@ -61,9 +61,9 @@ const sigStrokes = [
   'M171.931 149.468C171.931 149.468 243.981 111.968 278.764 111.968C311.062 111.968 335.906 119.468 363.236 134.468C389.141 148.687 388.893 184.339 373.174 209.468C357.972 233.769 332.436 240.505 306.093 229.468C265.627 212.514 322.687 160.889 355.782 131.968C373.5 116.485 407.956 101.968 407.956 101.968',
 ];
 
-/** 从产品的剧照数据提炼一行快闪摘要 */
+/** 从产品的剧照数据提炼一行快闪摘要。芽豆账本用语音那条：它上面那行一句话介绍说的就是「说一句话」 */
 function formatStillFlash(product: Product & { page: ProductPage }): string | undefined {
-  const { still } = product.page;
+  const still = product.page.highlights.map((h) => h.still).find((s) => s !== undefined && s.kind !== 'screenshot');
   if (!still) return undefined;
   if (still.kind === 'voice') {
     return `${still.heard[lang]}  →  ${still.done[lang]} ✓`;

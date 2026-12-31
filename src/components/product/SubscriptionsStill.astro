@@ -11,7 +11,7 @@
  */
 import InkRule from '@/components/ink/InkRule.astro';
 import { blobPath, rulePath } from '@/components/ink/handDrawn';
-import { markInstance, productMarks } from '@/components/productMarks';
+import AppNotice from '@/components/product/AppNotice.astro';
 import type { Product, SubscriptionsStillData, UpcomingCharge } from '@/data/products';
 import { strings, type Lang } from '@/i18n';
 
@@ -108,10 +108,6 @@ const perMonth = (c: UpcomingCharge) => c.price[lang] / (c.cycle === 'yearly' ? 
 const monthly = still.upcoming.reduce((sum, c) => sum + perMonth(c), 0);
 const yearly = still.upcoming.reduce((sum, c) => sum + perMonth(c) * 12, 0);
 
-/* ---------- 提醒上的 App 图标 ---------- */
-const mark = productMarks[product.slug];
-const art = mark && markInstance(mark, `${product.slug}-subs`);
-
 /**
  * 这张图自己的滚动时间线上的一段（cover 百分比）：0 是图的顶边刚从屏幕底下露出来，50 左右是图在屏幕正中。
  * 写成 --from / --to 交给 data-scrub（global.css）和这里的几条关键帧。
@@ -123,27 +119,7 @@ function cue(from: number, to: number) {
 
 <figure class:list={['subs', { 'subs--today': isToday }]} data-reveal>
   <!-- 扣费提醒：App 发的通知 -->
-  <div class="notice" data-scrub="drop" style={cue(40, 48)}>
-    <span class="notice__icon" aria-hidden="true">
-      {
-        mark && art ? (
-          <svg viewBox={mark.viewBox}>
-            <defs set:html={art.defs} />
-            {art.paths.map((p) => (
-              <path d={p.d} fill={p.fill} />
-            ))}
-          </svg>
-        ) : null
-      }
-    </span>
-    <span class="notice__text">
-      <span class="notice__head">
-        <b class="notice__title">{t.noticeTitle}</b>
-        <span class="notice__time">{t.now}</span>
-      </span>
-      <span class="notice__body">{notice}</span>
-    </span>
-  </div>
+  <AppNotice lang={lang} product={product} id="subs" title={t.noticeTitle} body={notice} data-scrub="drop" style={cue(40, 48)} />
 
   <!-- 选中那一笔：还有几天、哪天从哪扣；右边是翻页（这里只是样子） -->
   <div class="head" data-scrub="rise" style={cue(6, 20)}>
@@ -275,67 +251,8 @@ function cue(from: number, to: number) {
   }
 
   /* ---------- 扣费提醒 ---------- */
-  .notice {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
+  .subs > :global(.app-notice) {
     margin-bottom: 30px;
-    border-radius: 22px;
-    background: color-mix(in srgb, var(--ink) 9%, var(--bg-raise));
-    box-shadow:
-      inset 0 0 0 1px color-mix(in srgb, var(--ink) 7%, transparent),
-      0 22px 44px -12px rgb(0 0 0 / 0.6);
-  }
-
-  /* 深色 App 图标：标志占图标的 760/1024 */
-  .notice__icon {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    aspect-ratio: 1;
-    border-radius: 22.5%;
-    background:
-      radial-gradient(ellipse 60% 52% at 26% 0%, rgb(255 255 255 / 0.05), transparent 72%),
-      linear-gradient(
-        150deg,
-        var(--icon-top, color-mix(in srgb, var(--bg-raise) 92%, var(--ink))) 0%,
-        var(--icon-mid, var(--bg-raise)) 38%,
-        var(--bg) 78%
-      );
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
-  }
-
-  .notice__icon svg {
-    width: 74.2%;
-    height: auto;
-  }
-
-  .notice__text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-    font-size: 0.875rem;
-    line-height: 1.35;
-  }
-
-  .notice__head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-  }
-
-  .notice__title {
-    font-weight: 600;
-  }
-
-  .notice__time {
-    flex: none;
-    font-size: 0.8125rem;
-    color: var(--ink-3);
   }
 
   /* ---------- 倒数和翻页 ---------- */
@@ -713,7 +630,7 @@ function cue(from: number, to: number) {
     --scrub: subs-lift;
   }
 
-  .notice {
+  .subs > :global(.app-notice) {
     --scrub: subs-drop;
   }
 

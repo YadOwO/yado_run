@@ -2,19 +2,20 @@
 /**
  * 产品页模版：每个 App 同一套结构。
  * 概览 → 规格和简介 → 演示与功能 →（有功能专题时）功能专题 →（有截图时）截图 → 设计 → 下载 → 下一个 App → 页脚
- * 有演示时，第一个功能和演示是一场钉住的戏：画面停住，演示跟着滚动把这个动作做一遍；其余功能照常列在下面。
+ * 排在最前面、带演示（still）的几条功能，各是一场钉住的戏：画面停住，演示跟着滚动把这个动作做一遍；其余功能照常列在下面。
  * 功能专题（page.spotlights）是单独讲一个功能的一节，各有自己的演示和要点（芽豆账本的订阅管理）。
  * 产品有自己的世界（page.theme）时，整页换成产品 App 深色外观的样子：App 的底色和墨色、系统衬线，线条照 App 的画法（手绘或直细线）。
  * 底部的「下一个 App」指向 PRODUCTS 里下一个有产品页的，没有就指向作品章的海报墙。
  */
 import Base from '@/layouts/Base.astro';
 import Credits from '@/components/Credits.astro';
-import ComingTag from '@/components/ComingTag.astro';
 import Cta from '@/components/Cta.astro';
 import KeyArt from '@/components/KeyArt.astro';
 import StatusChip from '@/components/StatusChip.astro';
+import HighlightText from '@/components/product/HighlightText.astro';
 import ItemsStill from '@/components/product/ItemsStill.astro';
 import Screens from '@/components/product/Screens.astro';
+import ScreenshotStill from '@/components/product/ScreenshotStill.astro';
 import Spotlight from '@/components/product/Spotlight.astro';
 import VaultStill from '@/components/product/VaultStill.astro';
 import VoiceStill from '@/components/product/VoiceStill.astro';
@@ -23,7 +24,6 @@ import InkRule from '@/components/ink/InkRule.astro';
 import { blobPath } from '@/components/ink/handDrawn';
 import { blogEntriesByProduct, blogPath } from '@/data/blog';
 import { productMdPath } from '@/data/feeds';
-import { guideOf, guidePath } from '@/data/guides';
 import { legalEntries, legalPath } from '@/data/legal';
 import {
   nextWithPage,
@@ -53,9 +53,12 @@ const { theme } = page;
 /** App 是手绘笔迹的才用手绘线条，否则是直细线 */
 const hand = theme?.lines === 'hand';
 
-/** 第一个功能交给那场钉住的戏，列表从第二个开始（编号不变） */
-const staged = page.still ? page.highlights[0] : undefined;
-const listed = page.highlights.map((h, i) => ({ h, i })).slice(staged ? 1 : 0);
+/** 最前面连着的几条带演示的功能，各演一场钉住的戏；列表从剩下的开始（编号不变） */
+const firstListed = page.highlights.findIndex((h) => !h.still);
+const staged = firstListed < 0 ? page.highlights : page.highlights.slice(0, firstListed);
+const listed = page.highlights.map((h, i) => ({ h, i })).slice(staged.length);
+/** 演示在这场戏里从哪演到哪（滚动时间线的 contain 百分比） */
+const scrub = { from: 6, to: 80 };
 
 /** 下一个有产品页的 App；没有就去作品章看空白海报位 */
 const next = nextWithPage(product);
@@ -170,23 +173,29 @@ const specs = [
     <!-- 03 演示与功能 -->
     <section class="highlights" data-scene="03" data-scene-label={t.scenes.highlights} data-scene-accent={product.accent}>
       {
-        page.still && staged && (
-          <div class="act">
-            <div class="act__pin">
-              <div class="act__frame">
-                <div class="act__subject">
-                  {page.still.kind === 'voice' && <VoiceStill still={page.still} lang={lang} scrub={{ from: 6, to: 80 }} compact />}
-                  {page.still.kind === 'items' && <ItemsStill still={page.still} lang={lang} scrub={{ from: 6, to: 80 }} compact />}
-                  {page.still.kind === 'vault' && <VaultStill still={page.still} lang={lang} scrub={{ from: 6, to: 80 }} compact />}
-                </div>
-                <div class="act__text">
-                  <h2 class="display act__title" data-reveal>{staged.title[lang]}</h2>
-                  <p class="lede act__body" data-reveal style="--i:1">{staged.body[lang]}</p>
+        staged.map((highlight) => {
+          const { still } = highlight;
+          return (
+            <div class="act">
+              <div class="act__pin">
+                <div class="act__frame">
+                  <div class="act__subject">
+                    {still?.kind === 'screenshot' && <ScreenshotStill still={still} lang={lang} product={product} scrub={scrub} />}
+                    {still?.kind === 'voice' && <VoiceStill still={still} lang={lang} scrub={scrub} compact />}
+                    {still?.kind === 'items' && <ItemsStill still={still} lang={lang} scrub={scrub} compact />}
+                    {still?.kind === 'vault' && <VaultStill still={still} lang={lang} scrub={scrub} compact />}
+                  </div>
+                  <div class="act__text">
+                    <h2 class="display act__title" data-reveal>{highlight.title[lang]}</h2>
+                    <div class="act__body" data-reveal style="--i:1">
+                      <HighlightText lang={lang} product={product} highlight={highlight} />
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        )
+          );
+        })
       }
 
       <div class="list">
@@ -206,14 +215,7 @@ const specs = [
                 </span>
                 <h2 class="display item__title">{h.title[lang]}</h2>
                 <div class="item__body">
-                  <p class="lede">{h.body[lang]}</p>
-                  {/* 有教程页的功能：说明下面给一个入口（截图记账） */}
-                  {h.guide && <ComingTag lang={lang} product={product.slug} feature={h.guide} />}
-                  {h.guide && (
-                    <Cta class="item__guide" href={href(lang, guidePath(guideOf(product, h.guide)))}>
-                      {t.guide.open}
-                    </Cta>
-                  )}
+                  <HighlightText lang={lang} product={product} highlight={h} />
                 </div>
                 <InkRule hand={hand} seed={`${product.slug}-highlight-rule-${i}`} class="item__rule" />
               </li>
@@ -544,7 +546,8 @@ const specs = [
     grid-column: 8 / span 5;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
+  /* 横着拿的手机太矮，一屏放不下演示和文字：不钉住，演示直接是演完的样子，从上往下排 */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
     @supports (animation-timeline: view()) {
       /* 2.6 屏高，画面钉住 1.6 屏的滚动距离，演示在这段里做完 */
       .act {
@@ -638,10 +641,6 @@ const specs = [
 
   .item__body {
     grid-column: 8 / span 5;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 22px;
   }
 
   /* ---------- 设计 ---------- */
@@ -925,6 +924,18 @@ const specs = [
 
     .spec:last-child {
       grid-column: 1 / -1;
+    }
+  }
+
+  /* 手机上 HUD 底部两个角不显示：钉住的戏文字往下放、间距收紧，把高度让给演示 */
+  @media (max-width: 640px) {
+    .act__frame {
+      gap: 24px;
+      padding-bottom: clamp(24px, 4svh, 40px);
+    }
+
+    .act__text {
+      row-gap: 14px;
     }
   }
 

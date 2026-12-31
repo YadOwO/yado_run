@@ -1,0 +1,46 @@
+---
+/**
+ * 一条功能的说明：正文，下面有才出现的一行小字（会员、Beta 这类）和教程页入口。
+ * 产品页上整屏演示的功能和列表里的功能都用它。
+ */
+import ComingTag from '@/components/ComingTag.astro';
+import Cta from '@/components/Cta.astro';
+import { guideOf, guidePath } from '@/data/guides';
+import type { Highlight, Product } from '@/data/products';
+import { href, strings, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  product: Product;
+  highlight: Highlight;
+}
+
+const { lang, product, highlight } = Astro.props;
+const { body, note, guide } = highlight;
+---
+
+<div class="copy">
+  <p class="lede">{body[lang]}</p>
+  {note && <p class="copy__note">{note[lang]}</p>}
+  {guide && <ComingTag lang={lang} product={product.slug} feature={guide} />}
+  {guide && <Cta class="copy__guide" href={href(lang, guidePath(guideOf(product, guide)))}>{strings[lang].guide.open}</Cta>}
+</div>
+
+<style>
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .copy__note {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+
+  .copy > :global(.copy__guide) {
+    margin-top: 10px;
+  }
+</style>
