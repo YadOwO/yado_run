@@ -1,7 +1,7 @@
 ---
 app: Yado Items
 title: Privacy Policy
-updated: 2026-12-30
+updated: 2026-12-31
 effective: 2026-11-26
 ---
 
@@ -60,12 +60,12 @@ You can export a backup file from the Profile tab. It contains your items, categ
 
 ### Data Linking with Yado Asset (off by default)
 
-If you also use our app Yado Asset, you can authorize it under Profile → Data Linking in Yado Asset to show the value of your items on its Accounts screen. **Nothing is read unless you authorize it in Yado Asset.** Once you do:
+If you also use our app Yado Asset, you can authorize it in Data Linking (under Profile) in Yado Asset to show the value of your items on its Accounts screen. **Nothing is read unless you authorize it in Yado Asset.** Once you do:
 
 - Yado Asset reads, through your Yado account, your **total purchase price of items** (in-use and retired separately) and your **item counts** (with and without a purchase price);
 - **It does not read item names, photos, categories, notes or other details**;
 - Our servers don't store these totals. They keep only the authorization record (when you authorized and revoked) until you delete your account;
-- You can revoke the authorization at any time under Profile → Data Linking in Yado Asset, after which nothing more is read.
+- You can revoke the authorization at any time in Data Linking (under Profile) in Yado Asset, after which nothing more is read.
 
 ### Feedback
 

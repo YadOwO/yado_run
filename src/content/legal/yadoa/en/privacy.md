@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Privacy Policy
-updated: 2026-12-30
+updated: 2026-12-31
 effective: 2026-11-17
 ---
 
@@ -55,7 +55,7 @@ You can turn Sync off or "Delete cloud data" in Settings at any time.
 You can speak, type or send a picture (from your photo library, the camera or the clipboard) and the AI will record, edit or look up entries for you. To do this, the App sends the following to our AI service, which then passes it to a third-party large language model provider for processing:
 
 - The **text** of what you said or typed;
-- **Images** you send (e.g. receipts, bill screenshots), and the screenshot taken for Screenshot Bookkeeping in AI mode (in On device mode, the screenshot is read on your phone and never uploaded);
+- **Images** you send (e.g. receipts, bill screenshots), and the screenshots that Screenshot Bookkeeping hands to AI (your phone reads each screenshot first, and those it can read are never uploaded; when it isn't sure, the screenshot is sent only if "Let AI help when unsure" is on or you choose AI in the pop-up. In version 1.8.1 and earlier, the screenshot is sent in AI mode and never uploaded in On device mode);
 - Your **account list** (name, type, balance, whether inactive) and **category list**, so the AI picks the right ones;
 - The **habits the App remembers for you**: merchant names you have corrected or chosen a category or account for (up to 40), payment methods (such as “Chase (9999)”, up to 20, only when you send images), and the category and account for each, so the AI follows your habits. Amounts and dates are not included. You can view, delete or turn them off in the App under Settings › Remembered Habits;
 - The context of the conversation, including **transactions**, **recurring rules** and **subscriptions** the AI looked up to answer you;
@@ -99,13 +99,13 @@ If your device has diagnostic reports that haven't been sent yet, an "Attach rec
 
 ### Yado Items item value (requires an account, off by default)
 
-If you also use our other app, Yado Items, you can authorize this in Profile → Data Linking so the App shows your item value on the Accounts page. **We read it only after you authorize it, and not by default.** Yado Items currently connects only to our servers in the United States, so this feature works only for accounts on our US servers (App Store region outside mainland China when you signed in or signed up); accounts on our Guangzhou servers (App Store region mainland China) can't sign in to Yado Items with the same account and can't use Data Linking for now. Once you authorize it:
+If you also use our other app, Yado Items, you can authorize this in Data Linking (under Profile) so the App shows your item value on the Accounts page. **We read it only after you authorize it, and not by default.** Yado Items currently connects only to our servers in the United States, so this feature works only for accounts on our US servers (App Store region outside mainland China when you signed in or signed up); accounts on our Guangzhou servers (App Store region mainland China) can't sign in to Yado Items with the same account and can't use Data Linking for now. Once you authorize it:
 
 - Through your Yado account, we read the **total purchase price of your items** in Yado Items (in-service and retired shown separately) and the **number of items** (those with a purchase price and those without, counted separately);
 - We use these totals only to show the item value on the Accounts page and, according to your settings in the App, to include it in your net worth;
 - **We do not read item names, photos, categories or any other item details**;
 - Our servers don't keep these totals; they only fetch them and pass them to the App when it asks. Our servers keep only the authorization record (when you granted it and, if you revoked it, when you revoked it; granting again clears the revocation time), until you delete your account;
-- You can revoke at any time in Profile → Data Linking. After that we stop reading. The totals cached on the device where you revoke are cleared right away; on your other devices they are cleared the next time those devices connect to our services. Signing out also clears the cached totals.
+- You can revoke at any time in Data Linking (under Profile). After that we stop reading. The totals cached on the device where you revoke are cleared right away; on your other devices they are cleared the next time those devices connect to our services. Signing out also clears the cached totals.
 
 ### Subscription icons (requires an account)
 

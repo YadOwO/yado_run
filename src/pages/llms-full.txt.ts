@@ -57,7 +57,7 @@ export const GET: APIRoute = async ({ site }) => {
 - In-app entry: ${g.where.en} / ${g.where.zh}
 - Summary (EN): ${g.description.en}
 - 简介 (ZH): ${g.description.zh}
-${optEn ? `\n**Recognition Modes (EN)**\n${optEn}\n\n**识别方式 (ZH)**\n${optZh}\n` : ''}
+${optEn ? `\n**How It Reads (EN)**\n${optEn}\n\n**怎么识别 (ZH)**\n${optZh}\n` : ''}
 **Setup Steps (EN)**
 ${stepsEn}
 

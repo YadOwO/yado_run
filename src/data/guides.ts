@@ -25,7 +25,7 @@ export interface ProductGuide {
   /** 在 App 里从哪进 */
   where: L10n;
   video: GuideVideo;
-  /** 几种用法二选一（识别方式），排在步骤前面 */
+  /** 几种用法（怎么识别），排在步骤前面 */
   options?: { label: L10n; items: Highlight[]; note?: L10n };
   /** 步骤上面的标题 */
   stepsTitle: L10n;
@@ -54,10 +54,10 @@ export interface GuideStep {
   note?: L10n;
 }
 
-/** 截图记账在 App 里的入口：我的 › 设置 › 记账 › 截图记账（yadoA Features/Profile/SettingsView.swift） */
+/** 截图记账在 App 里的入口：我的 › 记账设置 › 截图记账（yadoA Features/Profile/BookkeepingSettingsView.swift） */
 const SCREENSHOT_WHERE: L10n = {
-  en: 'Profile › Settings › Bookkeeping › Screenshot Bookkeeping',
-  zh: '我的 › 设置 › 记账 › 截图记账',
+  en: 'Profile › Bookkeeping › Screenshot Bookkeeping',
+  zh: '我的 › 记账设置 › 截图记账',
 };
 
 export const GUIDES: ProductGuide[] = [
@@ -74,8 +74,8 @@ export const GUIDES: ProductGuide[] = [
     title: { en: 'Double-tap the back to log a bill', zh: '敲背面两下，截屏自动记账' },
     // 还没上架时末尾自动补一句「更新到 1.5 版后可用」（data/upcoming.ts）
     description: untilShipped({
-      en: `Screenshot Bookkeeping (beta, Yado Asset Plus) in ${YADOA_NAME.en}: on a payment screen, double-tap the back of your iPhone (or press the Action button). A 2-action Shortcut captures the screen and logs the payment in the background without saving to Photos or opening the app, then shows a banner notification. Read it with AI or offline on device. Setup takes about a minute.`,
-      zh: `${YADOA_NAME.zh}的截屏记账（App 内入口为「截图记账」，Beta，会员功能）：在付款结果页敲两下 iPhone 背面（轻点背面两下，或按操作按钮），通过快捷指令后台自动截屏并记账，不存相册也不用打开 App，结果用通知横幅告诉你。支持 AI 识别或本机离线识别，只需设置一次，约 1 分钟。`,
+      en: `Screenshot Bookkeeping (beta, Yado Asset Plus) in ${YADOA_NAME.en}: on a payment screen, double-tap the back of your iPhone (or press the Action button). A 2-action Shortcut captures the screen and logs the payment in the background without saving to Photos or opening the app, then shows a banner notification. Your phone reads it first, and AI helps only when it isn’t sure. Setup takes about a minute.`,
+      zh: `${YADOA_NAME.zh}的截屏记账（App 内入口为「截图记账」，Beta，会员功能）：在付款结果页敲两下 iPhone 背面（轻点背面两下，或按操作按钮），通过快捷指令后台自动截屏并记账，不存相册也不用打开 App，结果用通知横幅告诉你。先在手机上识别，拿不准时才交给 AI，只需设置一次，约 1 分钟。`,
     }, 'yadoa', 'screenshot'),
     where: SCREENSHOT_WHERE,
     video: {
@@ -86,26 +86,26 @@ export const GUIDES: ProductGuide[] = [
       seconds: 66,
     },
     options: {
-      label: { en: 'How to read screenshots', zh: '识别方式' },
+      label: { en: 'How screenshots are read', zh: '怎么识别' },
       items: [
         {
-          title: { en: 'AI', zh: 'AI 识别' },
+          title: { en: 'Your phone reads it first', zh: '先在手机上识别' },
           body: {
-            en: 'Reads almost any payment screenshot, receipt or foreign-currency bill and picks categories more accurately. Needs internet and a sign-in. Every screenshot uses AI points, even when no bill is found. The app shows how many points each screenshot takes; each round is also saved in your local AI chat history.',
-            zh: '大多数付款截图、小票和外币账单都能认，分类更准。要登录、联网。每截一张扣一次 AI 点数，没认出账单也扣；每张扣几点，App 里会写出来，记账记录也会保存在本机 AI 对话历史里。',
+            en: 'Offline, uses no AI points and needs no sign-in. It uses Apple on-device text recognition plus rules. When every detail on a common payment result or bill detail screen is clear, the payment is recorded right away and the screenshot never leaves your phone. It matches accounts by payment method or card last 4 digits, and reuses the category you picked last time for the same merchant.',
+            zh: '不联网、不用点数，也不用登录，用系统文字识别在手机上读取。常见的付款结果页和账单详情页，每一项都认准了就直接记，截图不会上传。按付款方式或银行卡尾号自动匹配账户，同一个商家沿用你上次记的分类。',
           },
         },
         {
-          title: { en: 'On device', zh: '本机识别' },
+          title: { en: 'AI helps when unsure', zh: '拿不准时交给 AI' },
           body: {
-            en: 'Offline, uses no AI points and needs no sign-in. Uses Apple on-device text recognition plus rules so the screenshot never leaves your phone. Reads common payment result and bill detail screens, matches accounts by payment method or card last 4 digits, and reuses the category you picked last time for the same merchant.',
-            zh: '不联网、不用点数，也不用登录，截图只在手机上通过系统文字识别读取，不会上传。支持常见的付款结果页和账单详情页，按付款方式或银行卡尾号自动匹配账户，同一个商家沿用你上次记的分类。',
+            en: 'AI fills in only what your phone isn’t sure about, and reads the whole page if it’s unfamiliar, such as receipts or foreign-currency bills. Needs internet and a sign-in. AI points are used only when AI is asked, even if it finds no bill; the app shows how many each time takes, and that round is saved in your local AI chat history. Turn this off and the app asks you instead.',
+            zh: '手机认准的不变，AI 只补拿不准的几项；没见过的页面，比如小票、外币账单，由 AI 整张看。要登录、联网。交给 AI 才扣点数，没认出账单也扣；每次扣几点，App 里会写出来，这次的记录也会保存在本机 AI 对话历史里。不想用可以关掉，拿不准时改为弹窗问你。',
           },
         },
       ],
       note: {
-        en: 'This is a beta and may misread now and then. You can fix any entry in the app. Switch the method on the Screenshot Bookkeeping page at any time, without adding the shortcut again.',
-        zh: '目前是 Beta 版，偶尔会认错，记好的账可以在 App 里改。识别方式随时可以在截图记账页换，不用重新添加快捷指令。',
+        en: 'This is a beta and may misread now and then. You can fix any entry in the app. Turn “Let AI help when unsure” on or off on the Screenshot Bookkeeping page at any time, without adding the shortcut again.',
+        zh: '目前是 Beta 版，偶尔会认错，记好的账可以在 App 里改。「拿不准时交给 AI」随时可以在截图记账页开关，不用重新添加快捷指令。',
       },
     },
     stepsTitle: { en: 'Set it up once. It takes about a minute.', zh: '只需设置一次，约 1 分钟' },
@@ -158,35 +158,35 @@ export const GUIDES: ProductGuide[] = [
         },
       },
       {
-        question: { en: 'On device didn’t read my screenshot. Why?', zh: '本机识别认不出来怎么办？' },
+        question: { en: 'What if my phone can’t read the screenshot?', zh: '手机认不出来怎么办？' },
         answer: {
-          en: 'On device only reads common payment result and bill detail screens. When it can’t find the payment, or can’t tell which account to use, it asks you to open the app and record it yourself. For other kinds of screenshots, switch to AI.',
-          zh: '本机识别只认常见的付款结果页和账单详情页。认不出付款信息，或者对不上该记到哪个账户时，会请你打开 App 手动记。其他截图可以换成 AI 识别。',
+          en: 'Your phone reads common payment result and bill detail screens. When it isn’t sure and “Let AI help when unsure” is on, the screenshot goes to AI. When it’s off, a pop-up asks you for the missing detail. If it still can’t be read, you can open the app and record it yourself with the screenshot shown.',
+          zh: '手机能认常见的付款结果页和账单详情页。拿不准时，开着「拿不准时交给 AI」就由 AI 接着认；关着就弹窗问你缺的那一项。还是认不出来，可以打开 App 对着截图手动记。',
         },
       },
       {
         question: { en: 'Does it require membership or use AI points?', zh: '需要开通会员吗？扣不扣 AI 点数？' },
         answer: {
-          en: 'Screenshot Bookkeeping (both On device and AI) is part of Yado Asset Plus. Without Plus, each device can try it 10 times for free; only recorded screenshots count. On device uses no AI points and works offline without signing in. AI needs a sign-in and uses points for every screenshot, even when no bill is found (Plus includes 300 AI points every month); the Screenshot Bookkeeping page shows how many points each one takes and how many screenshots your balance covers. A screenshot that was already recorded isn’t recorded again and uses no points.',
-          zh: '截图记账（本机识别和 AI 识别）属于芽豆账本会员功能。不开会员，每台设备也能先免费试 10 次，记成一张才算一次。本机识别不联网、不用登录、不用点数；AI 识别要登录，每截一张扣一次 AI 点数，没认出账单也扣（会员每月含 300 点），截图记账页会写出每张扣几点、余额还能截几张。记过的截图不会重复记，也不再扣点。',
+          en: 'Screenshot Bookkeeping is part of Yado Asset Plus. Without Plus, each device can try it 10 times for free; only recorded screenshots count. Screenshots your phone can read use no AI points and need no internet or sign-in. Points are used only when a screenshot goes to AI, even if no bill is found (Plus includes 300 AI points every month); the Screenshot Bookkeeping page shows how many points that takes. A screenshot that was already recorded isn’t recorded again and uses no points.',
+          zh: '截图记账属于芽豆账本会员功能。不开会员，每台设备也能先免费试 10 次，记成一张才算一次。手机能认准的，不联网、不用登录、不用点数；交给 AI 的才扣点数，没认出账单也扣（会员每月含 300 点），截图记账页会写出每次扣几点。记过的截图不会重复记，也不再扣点。',
         },
       },
       {
         question: { en: 'Do I need to sign in?', zh: '要登录吗？' },
         answer: {
-          en: 'Only for AI. If you aren’t signed in, you’ll be asked to open the app and sign in; that screenshot isn’t recorded, so take it again afterwards. The first time, you also need to agree to the AI bookkeeping notice in the app. On device needs no sign-in.',
-          zh: '只有 AI 识别要登录。没登录时会请你打开 App 登录，这一张不会记，登录后再截一次。第一次用前，还要先在 App 里同意「AI 记账说明」。本机识别不用登录。',
+          en: 'Only when a screenshot goes to AI. If you aren’t signed in then, you’ll be asked to open the app and sign in; that screenshot isn’t recorded, so take it again afterwards. The first time, you also need to agree to the AI bookkeeping notice in the app. Screenshots your phone can read need no sign-in.',
+          zh: '交给 AI 时才要登录。没登录会请你打开 App 登录，这一张不会记，登录后再截一次。第一次用前，还要先在 App 里同意「AI 记账说明」。手机自己能认准的不用登录。',
         },
       },
       {
         question: { en: 'Where does my screenshot go? Does it save to Photos or trigger when locked?', zh: '截屏会存到相册吗？锁屏误敲或连敲两次会怎样？' },
         answer: {
-          en: 'The Shortcut passes the screenshot straight to the app—it is never saved to your Photos library or clipboard. The action requires your iPhone to be unlocked, so a bump in your pocket logs nothing; if the phone is locked, you need to unlock it first. A pixel fingerprint (excluding the status bar) prevents the same screenshot from being logged twice within 24 hours (deleting that entry lets you capture it again). With AI, the image is sent only to read this payment; with On device, it stays on your phone and is never uploaded.',
-          zh: '快捷指令把截屏直接传给 App，不会存到系统相册，也不占剪贴板。运行前要求手机已解锁，放在兜里误敲到背面不会记账；手机锁着时要先解锁才会记；跳过顶部状态栏计算的指纹会在 24 小时内防重，同一张付款页连敲两次不会重复记账也不再扣点（删掉那笔流水后可重新记）。隐私方面，AI 识别时图片只用来读取这一笔；本机识别时截屏只在手机上处理，不会上传。',
+          en: 'The Shortcut passes the screenshot straight to the app—it is never saved to your Photos library or clipboard. The action requires your iPhone to be unlocked, so a bump in your pocket logs nothing; if the phone is locked, you need to unlock it first. A pixel fingerprint (excluding the status bar) prevents the same screenshot from being logged twice within 24 hours (deleting that entry lets you capture it again). Screenshots your phone can read stay on your phone and are never uploaded. When one goes to AI, the image is sent only to read this payment.',
+          zh: '快捷指令把截屏直接传给 App，不会存到系统相册，也不占剪贴板。运行前要求手机已解锁，放在兜里误敲到背面不会记账；手机锁着时要先解锁才会记；跳过顶部状态栏计算的指纹会在 24 小时内防重，同一张付款页连敲两次不会重复记账也不再扣点（删掉那笔流水后可重新记）。隐私方面，手机能认准的截屏只在手机上处理，不会上传；交给 AI 的图片只用来读取这一笔。',
         },
       },
     ],
-    updated: '2026-12-20',
+    updated: '2026-12-31',
   },
 ];
 
