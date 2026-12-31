@@ -31,7 +31,7 @@ export interface ProductGuide {
   stepsTitle: L10n;
   steps: GuideStep[];
   faqs: ProductFaqItem[];
-  /** 内容最近实质更新的日期（YYYY-MM-DD），sitemap 的 lastmod 和视频的上传日期用它 */
+  /** 内容最近实质更新的日期（YYYY-MM-DD），sitemap 的 lastmod 用它 */
   updated: string;
 }
 
