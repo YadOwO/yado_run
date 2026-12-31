@@ -334,7 +334,7 @@ export function guideJsonLd(
       description: guide.description[lang],
       thumbnailUrl: abs(site, video.poster[lang]),
       contentUrl: abs(site, video.src[lang]),
-      uploadDate: guide.updated,
+      uploadDate: video.uploaded,
       duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
       width: video.width,
       height: video.height,

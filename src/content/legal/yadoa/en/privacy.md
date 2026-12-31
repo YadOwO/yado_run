@@ -48,7 +48,7 @@ When you turn it on, we upload your ledger so it can sync across your devices an
 
 **This data is encrypted in transit, but it is not end-to-end encrypted on our servers, which means we are technically able to access it.** We use it only to provide sync and will not view, analyze or use it for anything else, except to investigate a problem you report to us or where the law requires.
 
-You can turn Sync off or "Delete cloud data" in Settings at any time.
+You can turn Sync off or "Delete cloud data" in Data & Sync (under Profile) at any time.
 
 ### AI bookkeeping
 
@@ -57,7 +57,7 @@ You can speak, type or send a picture (from your photo library, the camera or th
 - The **text** of what you said or typed;
 - **Images** you send (e.g. receipts, bill screenshots), and the screenshots that Screenshot Bookkeeping hands to AI (your phone reads each screenshot first, and those it can read are never uploaded; when it isn't sure, the screenshot is sent only if "Let AI help when unsure" is on or you choose AI in the pop-up. In version 1.8.1 and earlier, the screenshot is sent in AI mode and never uploaded in On device mode);
 - Your **account list** (name, type, balance, whether inactive) and **category list**, so the AI picks the right ones;
-- The **habits the App remembers for you**: merchant names you have corrected or chosen a category or account for (up to 40), payment methods (such as “Chase (9999)”, up to 20, only when you send images), and the category and account for each, so the AI follows your habits. Amounts and dates are not included. You can view, delete or turn them off in the App under Settings › Remembered Habits;
+- The **habits the App remembers for you**: merchant names you have corrected or chosen a category or account for (up to 40), payment methods (such as “Chase (9999)”, up to 20, only when you send images), and the category and account for each, so the AI follows your habits. Amounts and dates are not included. You can view, delete or turn them off in the App under Profile › Bookkeeping › Remembered Habits;
 - The context of the conversation, including **transactions**, **recurring rules** and **subscriptions** the AI looked up to answer you;
 - The current time, time zone and App language, so the AI understands phrases like "yesterday".
 
@@ -262,9 +262,9 @@ No system is perfectly secure, and **Sync data is not currently end-to-end encry
 
 ## 6. Your choices and rights
 
-- **Access and copy**: your ledger is always visible in the App, and you can **export a backup file** from Settings for a complete copy.
+- **Access and copy**: your ledger is always visible in the App, and you can **export a backup file** from Data & Sync (under Profile) for a complete copy.
 - **Correct**: edit entries, accounts, nickname and profile photo directly in the App.
-- **Delete**: delete any entry, or erase device data or cloud data in Settings. After erasing device data, the App keeps an undo copy on the device for 7 days, then deletes it automatically.
+- **Delete**: delete any entry, or erase device data or cloud data in Data & Sync (under Profile). After erasing device data, the App keeps an undo copy on the device for 7 days, then deletes it automatically.
 - **Withdraw consent**: turn off Sync, turn off Help Improve AI, withdraw your permission for AI bookkeeping in Profile → AI Points, or revoke permissions in iOS Settings, at any time. This doesn't affect processing done before.
 - **Delete your account**: in the App's Settings. We then delete, or anonymize, your account information (including nickname and profile photo), sync data, AI points, check-ins and Logging Gifts, announcement records, feedback (including images), Data Linking authorization record and content check records. **This cannot be undone, so export anything you want to keep first.** The ledger on your device is not affected unless you choose to erase it too.
 - **Ask and complain**: contact us for an explanation of this policy or how we handle your data.

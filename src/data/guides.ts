@@ -43,6 +43,8 @@ export interface GuideVideo {
   height: number;
   /** 时长（秒） */
   seconds: number;
+  /** 视频上传日期（YYYY-MM-DD），写进 JSON-LD 的 uploadDate；换视频时才改，和教程文字的 updated 分开 */
+  uploaded: string;
 }
 
 export interface GuideStep {
@@ -84,6 +86,7 @@ export const GUIDES: ProductGuide[] = [
       width: 720,
       height: 1280,
       seconds: 66,
+      uploaded: '2026-12-20',
     },
     options: {
       label: { en: 'How screenshots are read', zh: '怎么识别' },

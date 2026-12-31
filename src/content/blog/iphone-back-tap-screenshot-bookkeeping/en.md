@@ -1,5 +1,5 @@
 ---
-title: "Automatic iPhone Expense Tracking with Back Tap & Shortcuts: On-Device OCR vs. AI"
+title: "Automatic iPhone Expense Tracking with Back Tap & Shortcuts: How On-Device OCR and AI Work Together"
 description: "Want to double-tap the back of your iPhone after paying to log an expense without cluttering Photos or risking lock-screen triggers? Here is how Screenshot Bookkeeping in Yado Asset works, and how on-device recognition and AI share the job."
 published: 2026-12-20
 product: yadoa
