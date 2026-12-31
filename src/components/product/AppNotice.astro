@@ -1,0 +1,110 @@
+---
+/**
+ * App 发的一条系统通知横幅：深色 App 图标、标题、「现在」、一句正文。
+ * 订阅的扣费提醒（SubscriptionsStill）和截图记账的结果（ScreenshotStill）共用；
+ * 位置、外边距和跟着滚动的动画由外面定（data-scrub、style 会原样写到这条横幅上，样式用 :global(.app-notice) 选中它）。
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { markInstance, productMarks } from '@/components/productMarks';
+import type { Product } from '@/data/products';
+import { strings, type Lang } from '@/i18n';
+
+interface Props extends Omit<HTMLAttributes<'div'>, 'title'> {
+  lang: Lang;
+  product: Product;
+  title: string;
+  body: string;
+  /** 同一页有好几条横幅时，图标里渐变的 id 靠它区分 */
+  id: string;
+}
+
+const { lang, product, title, body, id, ...rest } = Astro.props;
+const mark = productMarks[product.slug];
+const art = mark && markInstance(mark, `${product.slug}-${id}`);
+---
+
+<div class="app-notice" {...rest}>
+  <span class="icon" aria-hidden="true">
+    {
+      mark && art ? (
+        <svg viewBox={mark.viewBox}>
+          <defs set:html={art.defs} />
+          {art.paths.map((p) => (
+            <path d={p.d} fill={p.fill} />
+          ))}
+        </svg>
+      ) : null
+    }
+  </span>
+  <span class="text">
+    <span class="head">
+      <b class="title">{title}</b>
+      <span class="time">{strings[lang].notice.now}</span>
+    </span>
+    <span class="body">{body}</span>
+  </span>
+</div>
+
+<style>
+  .app-notice {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--ink) 9%, var(--bg-raise));
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--ink) 7%, transparent),
+      0 22px 44px -12px rgb(0 0 0 / 0.6);
+  }
+
+  /* 深色 App 图标：标志占图标的 760/1024 */
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    aspect-ratio: 1;
+    border-radius: 22.5%;
+    background:
+      radial-gradient(ellipse 60% 52% at 26% 0%, rgb(255 255 255 / 0.05), transparent 72%),
+      linear-gradient(
+        150deg,
+        var(--icon-top, color-mix(in srgb, var(--bg-raise) 92%, var(--ink))) 0%,
+        var(--icon-mid, var(--bg-raise)) 38%,
+        var(--bg) 78%
+      );
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+
+  .icon svg {
+    width: 74.2%;
+    height: auto;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .title {
+    font-weight: 600;
+  }
+
+  .time {
+    flex: none;
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+</style>

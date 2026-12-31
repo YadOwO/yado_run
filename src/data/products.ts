@@ -23,15 +23,31 @@ export function isPublicStatus(status: Status): status is PublicStatus {
 export interface Highlight {
   title: L10n;
   body: L10n;
-  /** 有教程页的功能：填教程的 slug（见 data/guides.ts），产品页的功能列表下面给出入口 */
+  /** 说明下面一行小字：会员、Beta 这类 */
+  note?: L10n;
+  /** 有教程页的功能：填教程的 slug（见 data/guides.ts），产品页上这个功能的说明下面给出入口 */
   guide?: string;
+  /** 产品页上把这个功能演一遍：排在最前面、连着的几条带演示的功能，各占一场钉住的戏，其余的照常列出来 */
+  still?: Still;
 }
 
 /**
  * 剧照：在产品页的底色和墨色上，把一个核心动作演一遍；有了真实截图后可换成图片。
  * 每个产品演的动作不同，用 kind 区分，产品页按它挑组件（components/product/）。
  */
-export type Still = VoiceStillData | ItemsStillData | VaultStillData;
+export type Still = ScreenshotStillData | VoiceStillData | ItemsStillData | VaultStillData;
+
+/**
+ * 截图记账（芽豆账本）：停在付款结果页，手机背面敲两下，通知告诉你记了哪一笔。
+ * 画法和 App Store 第 2 张截图一样；付款页是画的，不照任何一家支付 App。
+ */
+export interface ScreenshotStillData {
+  kind: 'screenshot';
+  caption: L10n;
+  pay: { nav: L10n; done: L10n; amount: L10n; merchant: L10n; rows: { label: L10n; value: L10n }[] };
+  /** App 发的通知，句式和 App 里的一样（yadoA Localizable.xcstrings 的 shortcut.screenshot.title、voice.summary.created） */
+  notice: { title: L10n; body: L10n };
+}
 
 /** 语音记账（芽豆账本）：一句话写出来，记成几笔账 */
 export interface VoiceStillData {
@@ -174,7 +190,6 @@ export interface ProductPage {
   /** 规格表里“形态”“账号”两栏，平台和年份取自产品本身 */
   format: L10n;
   account: L10n;
-  still?: Still;
   highlights: Highlight[];
   /** 单独讲的功能，各成一节，排在功能列表后面、截图前面 */
   spotlights?: Spotlight[];
@@ -303,22 +318,57 @@ export const PRODUCTS: Product[] = [
         en: 'On-device first · one Yado account across the series',
         zh: '先在本机用 · 芽豆系列共用一个账号',
       },
-      still: {
-        kind: 'voice',
-        caption: { en: 'Demo — Voice entry', zh: '演示 — 语音记账' },
-        heard: { en: '“Lunch 32, taxi 28”', zh: '「午饭 32，打车 28」' },
-        done: { en: '2 entries logged', zh: '已记 2 笔' },
-        rows: [
-          { label: { en: 'Lunch', zh: '午饭' }, category: { en: 'Dining', zh: '餐饮' }, amount: '−32.00' },
-          { label: { en: 'Taxi', zh: '打车' }, category: { en: 'Transport', zh: '交通' }, amount: '−28.00' },
-        ],
-      },
       highlights: [
+        // 截图记账（Beta，会员）：放在最前面。这里只说一句、演一遍，怎么设置在教程页 /works/yadoa/screenshot/（data/guides.ts）
+        {
+          title: { en: 'Two taps. Recorded.', zh: '敲两下，就记好了' },
+          body: {
+            en: 'Stay on the payment screen and double-tap the back of your iPhone: it’s logged without opening the app. Your phone reads it first; AI helps only when it isn’t sure, and you can turn that off.',
+            zh: '付完款停在结果页，敲两下手机背面，截屏自动记账，不用打开 App。先在手机上识别，拿不准时才交给 AI，也可以关掉。',
+          },
+          note: {
+            en: 'Beta, part of Yado Asset Plus. Without Plus, each device can try it 10 times. iPhone only.',
+            zh: '截图记账（Beta）是会员功能，不开会员每台设备也能先试 10 次。仅限 iPhone。',
+          },
+          guide: 'screenshot',
+          still: {
+            kind: 'screenshot',
+            caption: { en: 'Demo — Screenshot Bookkeeping', zh: '演示 — 截图记账' },
+            pay: {
+              nav: { en: 'Payment', zh: '支付结果' },
+              done: { en: 'Payment Successful', zh: '支付成功' },
+              amount: { en: '$14.00', zh: '¥28.00' },
+              merchant: { en: 'Corner Market', zh: '城市便利店' },
+              rows: [
+                { label: { en: 'Paid with', zh: '付款方式' }, value: { en: 'Debit ••0417', zh: '储蓄卡（0417）' } },
+                { label: { en: 'Item', zh: '商品' }, value: { en: 'Groceries', zh: '便利店消费' } },
+                { label: { en: 'Time', zh: '支付时间' }, value: { en: 'Dec 31, 12:31 PM', zh: '12月31日 12:31' } },
+              ],
+            },
+            notice: {
+              title: { en: 'Screenshot Bookkeeping', zh: '截图记账' },
+              body: {
+                en: 'Recorded 1: Corner Market $14.00 (Debit Card)',
+                zh: '已记 1 笔：城市便利店 ¥28.00（储蓄卡）',
+              },
+            },
+          },
+        },
         {
           title: { en: 'One sentence, several entries', zh: '一句话记好几笔' },
           body: {
             en: 'Hold and say “Lunch 32, taxi 28”: the AI splits it into two entries, picks the categories and files them to the right account. You can also type, or snap a receipt.',
             zh: '按住说「午饭 32，打车 28」，AI 拆成两笔，分好类，记到对应的账户。不方便说话时也可以打字，或者拍一张小票。',
+          },
+          still: {
+            kind: 'voice',
+            caption: { en: 'Demo — Voice entry', zh: '演示 — 语音记账' },
+            heard: { en: '“Lunch 32, taxi 28”', zh: '「午饭 32，打车 28」' },
+            done: { en: '2 entries logged', zh: '已记 2 笔' },
+            rows: [
+              { label: { en: 'Lunch', zh: '午饭' }, category: { en: 'Dining', zh: '餐饮' }, amount: '−32.00' },
+              { label: { en: 'Taxi', zh: '打车' }, category: { en: 'Transport', zh: '交通' }, amount: '−28.00' },
+            ],
           },
         },
         {
@@ -334,15 +384,6 @@ export const PRODUCTS: Product[] = [
             en: 'Cash, debit and credit cards, investments and debts each get their own account. The Accounts tab adds them up into your net worth, and every balance change can be traced to an entry.',
             zh: '现金、储蓄卡、信用卡、投资、负债分开记，账户页自动汇总净资产。每个账户还剩多少、余额为什么变了，都查得到。',
           },
-        },
-        // 截屏记账 / 截图记账（Beta，会员）：教程页在 /works/yadoa/screenshot/（data/guides.ts），这里只说一句、给入口
-        {
-          title: { en: 'Double-tap Screenshot Bookkeeping (beta, Plus)', zh: '敲两下截屏记账（Beta，会员）' },
-          body: {
-            en: 'On a payment screen, double-tap the back of your iPhone (or press the Action button): a Shortcut captures the screen and logs the payment in the background without saving to Photos or opening the app, then shows a notification. Your phone reads it first, offline and without AI points; AI helps only when it isn’t sure, and you can turn that off.',
-            zh: '在付款结果页敲手机背面两下（轻点背面两下，或按操作按钮），快捷指令后台自动截屏并记一笔，不存相册也不用打开 App，结果用通知告诉你。先在手机上识别，不联网、不用点数；拿不准时才交给 AI，也可以关掉。',
-          },
-          guide: 'screenshot',
         },
       ],
       // 订阅管理（yadoA docs/rules/subscription-rules.md）：基础的列表、合计、提醒、自动记账人人都有，
@@ -501,7 +542,7 @@ export const PRODUCTS: Product[] = [
         en: "On-device first. Optional cloud sync is off by default and uses Yado's own servers (not iCloud); encrypted in transit, not end-to-end encrypted.",
         zh: '默认仅存本机。可选云端同步默认关闭，使用芽豆自有服务器（不是 iCloud）；传输中加密，服务端不是端到端加密。',
       },
-      updated: '2026-12-22',
+      updated: '2026-12-31',
       faqs: [
         {
           question: {
@@ -611,29 +652,29 @@ export const PRODUCTS: Product[] = [
         en: 'On-device first · one Yado account across the series',
         zh: '先在本机用 · 芽豆系列共用一个账号',
       },
-      // 和 App 首次引导里的三件示例物品一样（yadoI Features/Onboarding/OnboardingDemoSteps.swift）
-      still: {
-        kind: 'items',
-        caption: { en: 'Demo — Sample items', zh: '演示 — 示例物品' },
-        items: [
-          { name: { en: 'Camera', zh: '相机' }, icon: 'camera', status: 'in-use', price: 6999, days: 428 },
-          { name: { en: 'Headphones', zh: '耳机' }, icon: 'headphones', status: 'retired', price: 1899, days: 1096 },
-          {
-            name: { en: 'Game controller', zh: '游戏手柄' },
-            icon: 'gamepad',
-            status: 'sold',
-            price: 649,
-            salePrice: 300,
-            days: 512,
-          },
-        ],
-      },
       highlights: [
         {
           title: { en: 'Add it now, fill it in later', zh: '先记下，以后再补' },
           body: {
             en: 'Snap a photo or pick an icon to add an item. Price and dates can wait. Photos are cut out on the phone and turned into a sticker.',
             zh: '拍张照或选个图标就能记一件，价格、日期以后再补。照片在手机上抠出主体，做成一张贴纸。',
+          },
+          // 和 App 首次引导里的三件示例物品一样（yadoI Features/Onboarding/OnboardingDemoSteps.swift）
+          still: {
+            kind: 'items',
+            caption: { en: 'Demo — Sample items', zh: '演示 — 示例物品' },
+            items: [
+              { name: { en: 'Camera', zh: '相机' }, icon: 'camera', status: 'in-use', price: 6999, days: 428 },
+              { name: { en: 'Headphones', zh: '耳机' }, icon: 'headphones', status: 'retired', price: 1899, days: 1096 },
+              {
+                name: { en: 'Game controller', zh: '游戏手柄' },
+                icon: 'gamepad',
+                status: 'sold',
+                price: 649,
+                salePrice: 300,
+                days: 512,
+              },
+            ],
           },
         },
         {
@@ -792,25 +833,25 @@ export const PRODUCTS: Product[] = [
         en: 'No account · encrypted on this device, optionally in your own iCloud',
         zh: '不用账号 · 加密存在本机，可选你自己的 iCloud',
       },
-      // 和 App 首页的样子一样：三个空间，只有名字和张数（yadoV docs/ui/home-dark.png）
-      still: {
-        kind: 'vault',
-        caption: { en: 'Demo — Unlock', zh: '演示 — 解锁' },
-        prompt: { en: 'Enter Password', zh: '输入密码' },
-        title: { en: 'Spaces', zh: '空间' },
-        summary: { en: '3 spaces · Only on this iPhone', zh: '3 个空间 · 只在这台手机上' },
-        spaces: [
-          { name: { en: 'Photos', zh: '照片' }, count: { en: '13 photos, 2 videos', zh: '13 张照片、2 段视频' } },
-          { name: { en: 'Travel', zh: '旅行' }, count: { en: '4 photos', zh: '4 张照片' } },
-          { name: { en: 'IDs', zh: '证件' }, count: { en: '2 photos', zh: '2 张照片' } },
-        ],
-      },
       highlights: [
         {
           title: { en: "Your phone's passcode won't open it", zh: '锁屏密码打不开' },
           body: {
             en: 'The Hidden album and locked apps open with the passcode. Yado Vault has a password of its own, and Face ID only works on top of it. Once inside, you see your spaces first, not your photos.',
             zh: '系统的「已隐藏」相簿、上了锁的 App，知道锁屏密码就能打开。芽豆空间有自己的密码，面容 ID 只是在它之上的方便。打开后先看到的是空间，不是照片。',
+          },
+          // 和 App 首页的样子一样：三个空间，只有名字和张数（yadoV docs/ui/home-dark.png）
+          still: {
+            kind: 'vault',
+            caption: { en: 'Demo — Unlock', zh: '演示 — 解锁' },
+            prompt: { en: 'Enter Password', zh: '输入密码' },
+            title: { en: 'Spaces', zh: '空间' },
+            summary: { en: '3 spaces · Only on this iPhone', zh: '3 个空间 · 只在这台手机上' },
+            spaces: [
+              { name: { en: 'Photos', zh: '照片' }, count: { en: '13 photos, 2 videos', zh: '13 张照片、2 段视频' } },
+              { name: { en: 'Travel', zh: '旅行' }, count: { en: '4 photos', zh: '4 张照片' } },
+              { name: { en: 'IDs', zh: '证件' }, count: { en: '2 photos', zh: '2 张照片' } },
+            ],
           },
         },
         {
