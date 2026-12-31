@@ -159,7 +159,7 @@ export function renderProductMarkdown(
     }
   }
 
-  // 功能教程页：识别方式、设置步骤和这个功能自己的问答
+  // 功能教程页：怎么识别、设置步骤和这个功能自己的问答
   for (const g of guides) {
     const version = comingIn(g.product, g.slug);
     const name = `${g.name[lang]}${g.beta ? ' (Beta)' : ''}${version ? ` (${strings[lang].upcoming.label(version)})` : ''}`;

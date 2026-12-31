@@ -1,7 +1,7 @@
 ---
 /**
  * 功能教程页（/works/<产品>/<功能>/，芽豆账本的截图记账）：一个功能怎么开、怎么用，配一段教学视频。
- * 结构：标题、一段说明和视频 → 几种用法（识别方式）→ 设置步骤 → 常见问题 → 下载。
+ * 结构：标题、一段说明和视频 → 几种用法（怎么识别）→ 设置步骤 → 常见问题 → 下载。
  * 沿用产品自己的深色世界（theme、手绘线、系统衬线），和常见问题页一样克制，不加新颜色。
  * 视频不自动播放（有配乐），竖屏视频按屏幕高度限住大小：手机上不撑满一屏，桌面上放在标题旁边。
  */
@@ -152,7 +152,7 @@ const scenes = {
       </div>
     </section>
 
-    <!-- 02 几种用法（识别方式） -->
+    <!-- 02 几种用法（怎么识别） -->
     {
       guide.options && (
         <section class="options" data-scene={scenes.options} data-scene-label={guide.options.label[lang]} data-scene-accent={product.accent}>
@@ -440,7 +440,7 @@ const scenes = {
     color: var(--ink-3);
   }
 
-  /* ---------- 02 识别方式 ---------- */
+  /* ---------- 02 怎么识别 ---------- */
   .options {
     display: grid;
     gap: 28px;

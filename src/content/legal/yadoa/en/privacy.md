@@ -1,7 +1,7 @@
 ---
 app: Yado Asset
 title: Privacy Policy
-updated: 2026-12-30
+updated: 2026-12-31
 effective: 2026-11-17
 ---
 
@@ -55,7 +55,7 @@ You can turn Sync off or "Delete cloud data" in Settings at any time.
 You can speak, type or send a picture (from your photo library, the camera or the clipboard) and the AI will record, edit or look up entries for you. To do this, the App sends the following to our AI service, which then passes it to a third-party large language model provider for processing:
 
 - The **text** of what you said or typed;
-- **Images** you send (e.g. receipts, bill screenshots), and the screenshot taken for Screenshot Bookkeeping in AI mode (in On device mode, the screenshot is read on your phone and never uploaded);
+- **Images** you send (e.g. receipts, bill screenshots), and the screenshots that Screenshot Bookkeeping hands to AI (your phone reads each screenshot first, and those it can read are never uploaded; when it isn't sure, the screenshot is sent only if "Let AI help when unsure" is on or you choose AI in the pop-up. In version 1.8.1 and earlier, the screenshot is sent in AI mode and never uploaded in On device mode);
 - Your **account list** (name, type, balance, whether inactive) and **category list**, so the AI picks the right ones;
 - The **habits the App remembers for you**: merchant names you have corrected or chosen a category or account for (up to 40), payment methods (such as “Chase (9999)”, up to 20, only when you send images), and the category and account for each, so the AI follows your habits. Amounts and dates are not included. You can view, delete or turn them off in the App under Settings › Remembered Habits;
 - The context of the conversation, including **transactions**, **recurring rules** and **subscriptions** the AI looked up to answer you;

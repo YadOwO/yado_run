@@ -1,7 +1,7 @@
 ---
 app: Yado Items
 title: Third-Party Sharing List
-updated: 2026-12-30
+updated: 2026-12-31
 effective: 2026-11-26
 ---
 

@@ -1,7 +1,7 @@
 ---
 app: Yado Items
 title: Privacy Policy
-updated: 2026-12-30
+updated: 2026-12-31
 effective: 2026-11-26
 ---
 
