@@ -45,6 +45,8 @@ export interface GuideVideo {
   seconds: number;
   /** 视频上传日期（YYYY-MM-DD），写进 JSON-LD 的 uploadDate；换视频时才改，和教程文字的 updated 分开 */
   uploaded: string;
+  /** 视频里有和现在的 App 对不上的地方时，在视频下面说明；重录后删掉 */
+  note?: L10n;
 }
 
 export interface GuideStep {
@@ -87,6 +89,11 @@ export const GUIDES: ProductGuide[] = [
       height: 1280,
       seconds: 66,
       uploaded: '2026-12-20',
+      // 视频是 1.5 时录的：入口还是「我的 › 设置」，识别方式还是二选一；1.9 都改了，等重录
+      note: {
+        en: 'Recorded on an earlier version. For where to find it and how screenshots are read, follow the text on this page. The other steps are the same.',
+        zh: '视频录的是旧版：入口和识别方式以本页文字为准，其余步骤一样。',
+      },
     },
     options: {
       label: { en: 'How screenshots are read', zh: '怎么识别' },
