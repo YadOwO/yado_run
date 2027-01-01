@@ -148,9 +148,19 @@ function cue(a: number, b: number) {
     }
   }
 
+  /* 最矮的一档：对勾和「支付成功」收起来，金额往上提，底下也淡得短一点，金额才不会被淡掉 */
   @container (max-height: 206px) {
+    .stage {
+      mask-image: linear-gradient(#000 calc(100% - 20px), transparent);
+    }
+
     .device {
       zoom: 0.6;
+    }
+
+    .ok,
+    .pay__done {
+      display: none;
     }
   }
 
