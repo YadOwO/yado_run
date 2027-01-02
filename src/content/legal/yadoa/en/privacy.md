@@ -132,8 +132,8 @@ Only when the App doesn't recognize the file format, or needs merchant names to 
 
 When you open the App, we may show an announcement: a new feature, an important notice, a holiday greeting, or a gift of points or membership. To get announcements, the App sends our server its version number and language, and never any ledger content. Videos and images in announcements are downloaded from our object storage.
 
-- **Without signing in**: you only receive announcements sent to everyone. We only count how many times each announcement was seen and tapped in total, not who saw it or on which device.
-- **When you're signed in**: we record under your account which announcements you saw, when you first saw them, which button you last tapped and when, and your App version at the time. If you claim a gift, we also record when you claimed it and the points and membership days you received. Some announcements go only to some users (for example, only to members), and we keep a list of the accounts they were sent to.
+- **Without signing in**: you only receive announcements sent to everyone. We only count how many times each announcement was seen, tapped and swiped away in total, not who saw it or on which device.
+- **When you're signed in**: we record under your account which announcements you saw, when you first saw them, which button you last tapped or whether you swiped the announcement away, when you did so, and your App version at the time. If you claim a gift, we also record when you claimed it and the points and membership days you received. Some announcements go only to some users (for example, only to members), and we keep a list of the accounts they were sent to.
 
 We use these records **only to deliver gifts, prevent duplicate claims, and learn whether announcements are seen and useful**. They are not used for advertising or given to third parties, and are deleted with your account.
 
@@ -245,7 +245,7 @@ If you are outside China, data protection laws in China may differ from those wh
 | Sentences kept through Help Improve AI or attached to a thumbs-down | 30 days; when you turn it off, what this phone sent is deleted right away. Whole-disk snapshots of the Guangzhou server may keep them for up to 7 more days |
 | Thumbs up/down choices and rewritten practice questions | Kept long term; they contain none of your information and are not linked to any account |
 | Free trial records without an account (random device identifier, tries used) | Not linked to any account; kept until the free trial is discontinued, to prevent repeat trials |
-| Announcement records (accounts an announcement was sent to, when it was seen, what was tapped, gifts claimed) | Until you delete your account; without an account there are only total counts, not linked to anyone |
+| Announcement records (accounts an announcement was sent to, when it was seen, what was tapped or whether it was swiped away, gifts claimed) | Until you delete your account; without an account there are only total counts, not linked to anyone |
 | Feedback | Text: until you delete your account. Images: 180 days, or until you delete your account if sooner |
 | Data Linking authorization record (when you last granted and revoked it) | Until you delete your account; after you revoke, only these two times are kept |
 | Server logs | 6 months |
@@ -279,7 +279,7 @@ For anything you can't do in the App, contact us using the details below. We wil
 
 ## 8. Additional information for users in the United States
 
-- **Categories of personal information** we collect are described in section 1: identifiers (account ID, device identifier, IP address), personal information you provide (name, email, username), financial information (your ledger, if you use Sync or AI, and the item purchase-price totals and item counts from Yado Items, if you turn on Data Linking), photos you send to the AI and your profile photo, your interactions with announcements in the App (which ones you saw and which button you tapped), feedback content (including images you attach), which of our feedback messages you have read and when, device information and diagnostic reports you choose to attach.
+- **Categories of personal information** we collect are described in section 1: identifiers (account ID, device identifier, IP address), personal information you provide (name, email, username), financial information (your ledger, if you use Sync or AI, and the item purchase-price totals and item counts from Yado Items, if you turn on Data Linking), photos you send to the AI and your profile photo, your interactions with announcements in the App (which ones you saw, and which button you tapped or whether you swiped them away), feedback content (including images you attach), which of our feedback messages you have read and when, device information and diagnostic reports you choose to attach.
 - **We do not sell or "share" personal information** for cross-context behavioral advertising, and we have not done so in the past 12 months. We do not use sensitive personal information to infer characteristics about you.
 - **Your rights**: depending on your state, you may have the right to know, access, correct and delete your personal information, and to obtain a portable copy. You can exercise most of these in the App, or by emailing us. You may use an authorized agent; we may ask you to verify your identity. **We will not discriminate against you for exercising your rights.**
 - **Do Not Track**: the App does not track you across third-party websites or apps, so Do Not Track signals don't change how it works.
