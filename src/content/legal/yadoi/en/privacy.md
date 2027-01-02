@@ -1,7 +1,7 @@
 ---
 app: Yado Items
 title: Privacy Policy
-updated: 2027-01-01
+updated: 2027-01-02
 effective: 2026-11-26
 ---
 
@@ -208,7 +208,7 @@ If we learn that we have collected personal information from a child under 14 wi
 
 ## 8. Additional information for users in the United States
 
-- **Categories of personal information** we collect are described in section 1: identifiers (account ID, IP address), personal information you provide (name, email, username, nickname, feedback messages and the images you attach), device information sent with feedback (device model, iOS and App version, App language), the item records you sync (including purchase and sale prices and notes) and, if you turn on Data Linking in Yado Asset, item purchase-price totals and item counts.
+- **Categories of personal information** we collect are described in section 1: identifiers (account ID, IP address), personal information you provide (name, email, username, nickname, feedback messages and the images you attach), device information sent with feedback (device model, iOS and App version, App language), which of our feedback messages you have read and when, the item records you sync (including purchase and sale prices and notes) and, if you turn on Data Linking in Yado Asset, item purchase-price totals and item counts.
 - **We do not sell or "share" personal information** for cross-context behavioral advertising, and we have not done so in the past 12 months. We do not use sensitive personal information to infer characteristics about you.
 - **Your rights**: depending on your state, you may have the right to know, access, correct and delete your personal information, and to obtain a portable copy. You can exercise most of these in the App, or by emailing us. You may use an authorized agent; we may ask you to verify your identity. **We will not discriminate against you for exercising your rights.**
 - **Do Not Track**: the App does not track you across third-party websites or apps, so Do Not Track signals don't change how it works.
