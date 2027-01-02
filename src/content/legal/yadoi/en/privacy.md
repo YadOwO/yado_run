@@ -1,7 +1,7 @@
 ---
 app: Yado Items
 title: Privacy Policy
-updated: 2026-12-31
+updated: 2027-01-01
 effective: 2026-11-26
 ---
 
@@ -70,6 +70,8 @@ If you also use our app Yado Asset, you can authorize it in Data Linking (under 
 ### Feedback
 
 When you are signed in and send us feedback in the App, we receive what you write, along with the App version, iOS version, device model and App language, so we can look into the problem and reply. **Your item data is not attached automatically.**
+
+**We may also message you first in the feedback chat**, for example to ask about a problem you ran into or to tell you how it was resolved. We don't use it for advertising. When you open the feedback page and see our messages, we record which ones have been read and when, so we know whether you have seen them.
 
 You can attach images to your feedback (up to 4 per message). We only receive the ones you pick. They are compressed on your device before upload, which also removes extra information such as where a photo was taken. Images are stored in our database with no public link; only you and we can view them, and we use them only to look into the problem you reported. **Screenshots may show prices or notes, so please cover anything you don't want us to see before sending.**
 
