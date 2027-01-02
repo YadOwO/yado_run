@@ -173,7 +173,7 @@ Exception: **Yado accounts registered before December 3, 2026** (very few) tempo
 | Items and categories synced to our servers (including deleted records) | Until you delete your account |
 | Account information, nickname and profile photo | Until you delete your account |
 | Content checks on nicknames (mainland China accounts only) | 180 days; deleted with your account |
-| Feedback | Text: until you delete your account. Images: 180 days, or until you delete your account if sooner |
+| Feedback | Text and read records: until you delete your account. Images: 180 days, or until you delete your account if sooner |
 | Data Linking authorization record | Until you delete your account |
 | Server logs | 6 months |
 

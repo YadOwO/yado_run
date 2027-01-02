@@ -246,7 +246,7 @@ If you are outside China, data protection laws in China may differ from those wh
 | Thumbs up/down choices and rewritten practice questions | Kept long term; they contain none of your information and are not linked to any account |
 | Free trial records without an account (random device identifier, tries used) | Not linked to any account; kept until the free trial is discontinued, to prevent repeat trials |
 | Announcement records (accounts an announcement was sent to, when it was seen, what was tapped or whether it was swiped away, gifts claimed) | Until you delete your account; without an account there are only total counts, not linked to anyone |
-| Feedback | Text: until you delete your account. Images: 180 days, or until you delete your account if sooner |
+| Feedback | Text and read records: until you delete your account. Images: 180 days, or until you delete your account if sooner |
 | Data Linking authorization record (when you last granted and revoked it) | Until you delete your account; after you revoke, only these two times are kept |
 | Server logs | 6 months |
 
